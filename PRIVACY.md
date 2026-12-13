@@ -1,13 +1,19 @@
 SearchSwitch — Privacy Policy
 Last updated: December 13, 2026
+
 1. General Information
+   
 SearchSwitch is an independent browser extension that provides a customizable new tab page with convenient access to search engines, AI services and other online resources.
 This policy applies to SearchSwitch and describes how the extension handles user information.
+
 2. Information Processed by the Extension
+   
 SearchSwitch processes search queries entered by the user to open the selected search service. It also handles preferences, website shortcuts, custom provider addresses and images that users voluntarily configure.
 SearchSwitch does not operate a dedicated data collection server or include advertising or analytics trackers.
 The extension does not independently collect browsing history, passwords, payment information or precise location data.
+
 3. Local Storage
+   
 SearchSwitch uses local browser storage to retain:
 - Interface preferences and themes.
 - Selected, enabled and disabled search providers.
@@ -18,10 +24,13 @@ SearchSwitch uses local browser storage to retain:
 - Interface transparency settings.
 - Interface visibility preferences.
 These preferences and images are stored locally on the user's device and are not sent to the developer by the extension.
+
 4. Search Providers and Third-Party Services
+   
 When the user submits a search query, SearchSwitch opens the corresponding address of the selected provider over HTTPS.
 The query is included in that address, as required by the provider's search interface.
 SearchSwitch does not send the query to a developer-operated intermediary server.
+
 Web Search Services
 - Google
 - Yandex
@@ -83,18 +92,18 @@ Uninstalling SearchSwitch normally removes its locally stored extension data.
 SearchSwitch does not maintain its own search history database.
 Browser history and information retained by third-party services are managed separately and may need to be deleted through the browser or the relevant service.
 
-10. Limited Use
+9. Limited Use
 
 SearchSwitch's use of information obtained through Google APIs complies with the Chrome Web Store User Data Policy, including its Limited Use requirements.
 
-11. Changes to This Privacy Policy
+10. Changes to This Privacy Policy
 
 This privacy policy will be reviewed and updated when changes to SearchSwitch materially affect the collection, use, storage or sharing of user information.
 Future updates may introduce new search providers, personalization options and additional functionality.
 Material changes to data handling practices will be disclosed as required by applicable rules.
 The date at the top of this document identifies the latest revision.
 
-12. Contact and Support
+11. Contact and Support
 
 For privacy questions, bug reports, requests or suggestions, please contact the project maintainer through the official SearchSwitch GitHub repository.
 Official repository:
