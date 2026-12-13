@@ -2,7 +2,7 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.5.0-blue)
+![Version](https://img.shields.io/badge/version-1.6.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -19,7 +19,7 @@ SearchSwitch combines simplicity, personalization and convenience in one lightwe
 ✨ Key Features
 
 - Instant search engine switching.
-- 13 built-in search services.
+- 14 built-in search services.
 - Custom search engines with personalized icons.
 - Individual incognito search requests.
 - Customizable website shortcuts.
@@ -44,6 +44,7 @@ Yahoo| Web Search
 ChatGPT| AI
 Gemini| AI
 Grok| AI
+Claude| AI
 Perplexity| AI Search
 YouTube| Video Search
 Wikipedia| Encyclopedia
