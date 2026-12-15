@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "SearchSwitch",
+  "version": "1.6.0",
+  "description": "Новая вкладка с быстрым переключением поисковых систем, ярлыками, обоями и расширенной персонализацией.",
+  "permissions": [
+    "storage"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

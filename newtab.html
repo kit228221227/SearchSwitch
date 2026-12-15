@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новая вкладка</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="pageBackground" class="page-background" aria-hidden="true"></div>
+<div class="page-overlay" aria-hidden="true"></div>
+
+<header>
+  <a id="brandLink" class="brand brand-link" href="https://github.com/kit228221227/SearchSwitch" target="_blank" rel="noopener noreferrer" aria-label="Открыть GitHub проекта SearchSwitch">
+    <img src="icons/32.png" alt="SearchSwitch">
+    <span>SearchSwitch</span>
+  </a>
+  <button class="quiet settings-button" id="settingsOpen" title="Настройки" aria-label="Настройки">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8 3.5 1-2-2-3-2.2.3-1.6-.9-.8-2.1h-3.8l-.8 2.1-1.6.9L6 7l-2 3 1 2-1 2 2 3 2.2-.3 1.6.9.8 2.1h3.8l.8-2.1 1.6-.9L19 17l2-3-1-2Z"/></svg>
+    <span>Настройки</span>
+  </button>
+</header>
+
+<main>
+  <div class="hero">
+    <div id="heroVisual" class="hero-visual"></div>
+    <p id="tagline">Одна строка. Любой поиск.</p>
+  </div>
+
+  <div class="search-area">
+    <form id="searchForm" class="searchbar" role="search">
+      <svg class="searchicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input id="query" type="text" autocomplete="off" placeholder="Поиск в Google" aria-label="Поисковый запрос" spellcheck="false">
+      <span class="separator"></span>
+      <button type="button" class="engine-button" id="engineToggle" aria-label="Выбрать поисковую систему" aria-expanded="false" aria-controls="engineMenu">
+        <span id="engineMark" class="mark"></span>
+        <span id="engineName">Google</span>
+        <svg id="privateMark" viewBox="0 0 24 24" hidden aria-label="Инкогнито"><path d="M3 11h18M6 11l2-7h8l2 7M10 15h4"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <button type="submit" class="go" title="Найти" aria-label="Найти"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </form>
+
+    <p id="searchError" class="error search-error" role="alert"></p>
+  </div>
+
+  <div class="shortcuts" id="shortcuts"></div>
+  <p class="hint" id="bottomHints"><kbd>Alt</kbd> + <kbd>↓</kbd> выбрать поиск <span>·</span> <kbd>Enter</kbd> найти</p>
+</main>
+
+<div id="engineMenu" class="menu" hidden inert>
+  <div class="menu-top">
+    <label class="switch-row">
+      <span class="private-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18M6 11l2-7h8l2 7M10 15h4"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>Инкогнито запроса</span>
+      <input id="incognito" class="switch" type="checkbox" role="switch">
+    </label>
+  </div>
+  <div class="menu-divider"></div>
+  <div class="menu-label">ПОИСКОВАЯ СИСТЕМА</div>
+  <div id="engineList"></div>
+  <div class="menu-divider"></div>
+  <button id="manageEngines" class="manage-engines" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="17" r="2"/></svg>Настроить поисковики</button>
+</div>
+
+<dialog id="settings">
+  <div class="dialog-head"><h2>Настройки</h2><button class="quiet close" data-close="settings" aria-label="Закрыть">×</button></div>
+
+  <h3 class="section-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg><span>Основные</span></h3>
+  <div class="setting"><label for="theme" class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg><span>Режим интерфейса</span></label><select id="theme"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option><option value="oled">OLED — чёрная</option></select></div>
+  <div class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="m10 11 4 1-4 1z"/></svg><span>Официальные темы Chrome</span></span><button id="openChromeThemes" class="secondary inline-button" type="button">Открыть</button></div>
+  <div class="setting"><label for="defaultEngine" class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg><span>Основной поиск</span></label><select id="defaultEngine"></select></div>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13c5-8 11-8 16 0"/><path d="M12 7v10"/></svg><span>Запоминать последний поисковик</span></span><input id="remember" class="switch" type="checkbox" role="switch"></label>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M7 10h4M7 14h7"/></svg><span>Показывать ярлыки</span></span><input id="showShortcuts" class="switch" type="checkbox" role="switch"></label>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M9 6H6v3M15 18h3v-3"/></svg><span>Показывать подсказки снизу</span></span><input id="showHints" class="switch" type="checkbox" role="switch"></label>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Анимации интерфейса</span></span><input id="animations" class="switch" type="checkbox" role="switch"></label>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c2-4 6-8 16-8"/><path d="M4 8c2 4 6 8 16 8"/></svg><span>Прозрачность интерфейса</span></span><input id="transparency" class="switch" type="checkbox" role="switch"></label>
+  <p class="setting-help">Полупрозрачные панели с размытием фона. При отключении панели становятся непрозрачными.</p>
+
+  <h3 class="section-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c5-7 11-7 16 0"/><path d="M4 10c3-4 5-6 8-6s5 2 8 6"/></svg><span>Обои</span></h3>
+  <p class="setting-help">Встроенные минималистичные фоны работают независимо от настроек страницы Chrome.</p>
+  <div id="wallpaperGrid" class="wallpaper-grid"></div>
+  <div class="wallpaper-actions">
+    <input id="wallpaperFile" type="file" accept="image/*" hidden>
+    <button id="uploadWallpaperButton" class="secondary" type="button">Выбрать свой файл</button>
+    <button id="clearCustomWallpaper" class="secondary subtle" type="button">Убрать свой файл</button>
+  </div>
+  <p id="wallpaperStatus" class="setting-help"></p>
+  <p id="wallpaperError" class="error" role="alert"></p>
+
+  <h3 id="visibilityHeading" class="section-heading" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span>Поисковые системы</span></h3>
+  <p class="setting-help">Выбери, какие поисковики показывать в меню. Хотя бы один должен оставаться включённым.</p>
+  <div id="visibilityList"></div>
+  <p id="visibilityError" class="error" role="alert"></p>
+
+  <h3 class="section-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>Свои поисковые системы</span></h3>
+  <div id="customList"></div>
+  <form id="customForm" class="stack">
+    <input id="customName" required maxlength="30" placeholder="Название" aria-label="Название поисковика">
+    <input id="customUrl" required placeholder="https://example.com/search?q=%s" aria-label="URL поиска">
+    <small>Вставь %s туда, где должен быть запрос. Используй HTTPS.</small>
+    <div class="custom-icon-panel">
+      <span id="customIconPreview" aria-hidden="true"></span>
+      <div class="custom-icon-controls"><span class="custom-icon-title">Иконка поисковика</span>
+      <div class="custom-icon-actions"><button id="chooseCustomIcon" class="secondary" type="button">Выбрать файл</button><button id="clearCustomIcon" class="secondary subtle" type="button" disabled>Сбросить</button></div>
+      <small id="customIconStatus" role="status">Без файла используется первая буква названия.</small></div>
+      <input id="customIconFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/x-icon,image/vnd.microsoft.icon,image/bmp,.ico" hidden>
+    </div>
+    <button class="primary" id="customSubmit" type="submit">Добавить поисковик</button>
+    <p class="error" id="customError" role="alert"></p>
+  </form>
+
+  <h3 class="section-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v12H5z"/><path d="M8 9h8M8 15h6"/></svg><span>Ярлыки</span></h3>
+  <div id="shortcutList"></div>
+  <button id="addShortcut" class="secondary" type="button">Добавить ярлык</button>
+  <p class="privacy">Настройки хранятся на устройстве. Пользовательские фоны автоматически уменьшаются перед сохранением, чтобы не перегружать хранилище. Запрос отправляется выбранному поисковику только после нажатия Enter или стрелки.</p>
+</dialog>
+
+<dialog id="shortcutDialog">
+  <div class="dialog-head"><h2>Новый ярлык</h2><button class="quiet close" data-close="shortcutDialog" aria-label="Закрыть">×</button></div>
+  <form id="shortcutForm" class="stack">
+    <input id="shortcutName" required maxlength="30" placeholder="Название" aria-label="Название ярлыка">
+    <input id="shortcutUrl" required placeholder="https://example.com" aria-label="Адрес сайта">
+    <div class="custom-icon-panel">
+      <span id="shortcutIconPreview" aria-hidden="true"></span>
+      <div class="custom-icon-controls"><span class="custom-icon-title">Иконка ярлыка</span>
+      <div class="custom-icon-actions"><button id="chooseShortcutIcon" class="secondary" type="button">Выбрать файл</button><button id="clearShortcutIcon" class="secondary subtle" type="button" disabled>Сбросить</button></div>
+      <small id="shortcutIconStatus" role="status">Без файла используется первая буква названия.</small></div>
+      <input id="shortcutIconFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/x-icon,image/vnd.microsoft.icon,image/bmp,.ico" hidden>
+    </div>
+    <p id="shortcutError" class="error" role="alert"></p>
+    <button class="primary" id="shortcutSubmit" type="submit">Сохранить</button>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
