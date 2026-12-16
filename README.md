@@ -1,25 +1,58 @@
-# 🔍 SearchSwitch
+🔍 SearchSwitch
 
-### One bar. Any search.
+One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.9.0-blue)
-![Status](https://img.shields.io/badge/status-stable-green)
-![Platform](https://img.shields.io/badge/platform-Chrome-4285F4)
-![Manifest](https://img.shields.io/badge/Manifest-V3-orange)
-![Price](https://img.shields.io/badge/price-free-green)
+![Version](https://img.shields.io/badge/version-1.10.0-blue)
+![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
+![Platform](https://img.shields.io/badge/platform-Chrome-green)
+![Manifest](https://img.shields.io/badge/manifest-V3-blue)
+![Price](https://img.shields.io/badge/price-Free-success)
+
 
 ## About SearchSwitch
 
 SearchSwitch is a customizable Chrome extension that transforms the default new tab page into a modern, minimalist and personalized search experience.
-
 Switch between search engines, AI assistants and online services directly from a single search bar.
-
 SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
+## ✨ What’s new
+
+### 🎙️ Voice input
+
+Choose a service and click the microphone beside the search button. Select **Start dictation** and allow microphone access if Chrome asks. Speak once, then review the text in the search bar. Press Enter or click the arrow when you’re ready to search.
+
+- Dictation appends text to your current query. It never submits automatically.
+- Stop recording with **Stop** or dismiss the dialog to cancel.
+- Recognition uses the interface language. Availability depends on Chrome, language support and network access. The keyboard remains available.
+
+### 🤖 Assistant shortcuts
+
+| Selected service | Destination |
+| --- | --- |
+| Yandex | [Alice AI](https://alice.yandex.ru/) |
+| ChatGPT | [ChatGPT](https://chatgpt.com/) |
+| Claude | [Claude](https://claude.ai/) |
+
+Open the microphone menu and choose the service link. The site opens without your search text. Start voice mode on the site if available. Sign-in, device and account restrictions may apply.
+
+### 🌍 Language selection
+
+Choose **Settings → Language**. The first launch follows a supported browser language and otherwise uses Russian. A manual selection is saved locally.
+
+🇷🇺 Русский · 🇺🇦 Українська · 🇬🇧 English · 🇵🇱 Polski · 🇧🇾 Беларуская  
+🇩🇪 Deutsch · 🇫🇷 Français · 🇦🇲 Հայերեն · 🇰🇿 Қазақша · 🇨🇳 简体中文
+
+### 💬 Random messages
+
+Six new quotes bring the collection to 22. Choose **Settings → Text below the logo → Random message** to see a message when you open a tab.
+
+### 🔒 Voice privacy
+
+Chrome may send audio to a remote recognition service, including when private search is selected. SearchSwitch does not save audio or transcripts. The selected search service receives your query only when you submit it. Assistant sites handle their own microphone access and data. No new manifest permissions.
+
 
 ## ✨ Key Features
 
 ### 🔍 Search Experience
-
 - Instant search engine switching.
 - Support for Chrome's default search engine.
 - 15 integrated search and AI services.
@@ -29,9 +62,7 @@ SearchSwitch combines simplicity, flexibility, privacy and advanced personalizat
 - Automatic favorite and recently used ordering.
 - Individual incognito search requests.
 - Convenient keyboard shortcuts.
-
 ### 🎨 Personalization
-
 - Light, Dark, OLED and System themes.
 - Built-in minimalist wallpapers.
 - Custom static wallpapers.
@@ -45,51 +76,42 @@ SearchSwitch combines simplicity, flexibility, privacy and advanced personalizat
 
 ## 🌐 Supported Search Services
 
-| Service | Category |
-| --- | --- |
-| Chrome Default | Browser Search |
-| Google | Web Search |
-| Yandex | Web Search |
-| DuckDuckGo | Web Search |
-| Bing | Web Search |
-| Brave Search | Web Search |
-| Yahoo | Web Search |
-| ChatGPT | Artificial Intelligence |
-| Gemini | Artificial Intelligence |
-| Grok | Artificial Intelligence |
-| Claude | Artificial Intelligence |
-| Perplexity | AI Search |
-| YouTube | Video Search |
-| Wikipedia | Encyclopedia |
-| Ozon | Shopping |
-| Kinopoisk | Movies & TV Series |
+Service | Category
+--- | ---
+Google| Web Search
+Yandex| Web Search
+DuckDuckGo| Web Search
+Bing| Web Search
+Brave Search| Web Search
+Yahoo| Web Search
+ChatGPT| AI
+Gemini| AI
+Grok| AI
+Claude| AI
+Perplexity| AI Search
+YouTube| Video Search
+Wikipedia| Encyclopedia
+Ozon| Shopping
+Kinopoisk| Film and TV
+
 
 Users can enable, disable and rearrange individual services or add their own search providers.
 
 ## 🎬 Animated Wallpapers
 
 Bring your new tab to life with animated backgrounds.
-
-| Parameter | Specification |
-| --- | --- |
-| Animated images | GIF |
-| Video formats | MP4, WebM |
-| Maximum GIF size | 10 MB |
-| Maximum video size | 50 MB |
-| Maximum frame resolution | 9 megapixels |
-| Video playback | Silent loop |
-| Reduced motion | Static frame fallback |
-
+Format | Limit | Playback
+--- | --- | ---
+JPEG, PNG, BMP, WebP | 10 MB | Still image
+GIF | 10 MB | Animated
+MP4, WebM | 50 MB | Muted loop
 Video compatibility depends on the codecs supported by Chrome.
-
 Custom wallpapers remain saved when switching between built-in backgrounds.
-
 Animations can be disabled at any time.
 
 ## 🖼️ Custom Tab Icons
 
 Personalize the appearance of your SearchSwitch browser tab.
-
 - Upload PNG, JPEG, WebP, GIF or ICO files.
 - Maximum upload size of 10 MB.
 - Automatic conversion to a static 128 × 128 PNG.
@@ -97,13 +119,11 @@ Personalize the appearance of your SearchSwitch browser tab.
 - Switch between preset and custom icons.
 - Preserve custom uploads when changing presets.
 - Remove or replace uploaded icons at any time.
-
 The final appearance of tab icons is controlled by Chrome.
 
 ## ↕️ Search Service Management
 
 Organize search services according to your preferences.
-
 - Drag and drop services to change their position.
 - Reorder services using the keyboard arrow keys.
 - Restore automatic ordering at any time.
@@ -121,9 +141,7 @@ Organize search services according to your preferences.
 7. Click Load unpacked.
 8. Select the folder containing manifest.json.
 9. Open a new tab.
-
 [Download SearchSwitch](https://github.com/kit228221227/SearchSwitch/releases/latest)
-
 SearchSwitch is currently distributed through GitHub. Chrome Web Store availability is planned for the future.
 
 ## 🔄 Updating
@@ -133,13 +151,11 @@ SearchSwitch is currently distributed through GitHub. Chrome Web Store availabil
 3. Replace the extension files in your existing installation folder.
 4. Open chrome://extensions/.
 5. Reload SearchSwitch.
-
 Keep the original installation folder to help preserve your existing settings.
 
 ## 🔒 Privacy & Security
 
 SearchSwitch is designed with privacy in mind.
-
 - Local storage of user preferences.
 - Local storage of custom wallpapers and icons.
 - No built-in advertising.
@@ -147,12 +163,9 @@ SearchSwitch is designed with privacy in mind.
 - No mandatory SearchSwitch account.
 - No paid SearchSwitch subscriptions.
 - Search queries are sent directly to the selected provider.
-- Minimal browser permissions.
-
+- Storage and search permissions. Dictation uses browser microphone consent and may involve cloud processing.
 Third-party services operate under their own privacy policies and may require separate accounts or subscriptions.
-
 Incognito search requires the appropriate Chrome permission.
-
 [Read the Privacy Policy](PRIVACY.md)
 
 ## 🛠️ Technologies
@@ -168,15 +181,12 @@ Incognito search requires the appropriate Chrome permission.
 ## 🤖 Development
 
 SearchSwitch is actively developed using AI-assisted development workflows.
-
 The project includes an AGENTS.md file containing development guidelines, architectural requirements, testing procedures and compatibility rules for Codex.
-
 All changes should be reviewed and tested before public release.
 
 ## 🚀 Roadmap
 
 ### Completed
-
 - [x] Multiple search engines
 - [x] AI search integration
 - [x] Custom search engines
@@ -191,13 +201,11 @@ All changes should be reviewed and tested before public release.
 - [x] Custom tab icons
 - [x] Manual search service reordering
 - [x] Codex development integration
-- [x] First stable release
-
+- [x] First public beta
+- [x] Voice dictation
+- [x] Assistant shortcuts
+- [x] Multilingual interface
 ### Planned
-
-- [ ] Voice search
-- [ ] Voice assistant integration
-- [ ] Multilingual interface
 - [ ] Settings import and export
 - [ ] Additional search services
 - [ ] Advanced personalization
@@ -209,34 +217,29 @@ All changes should be reviewed and tested before public release.
 ## 🐛 Feedback & Support
 
 Found a bug or have an idea for a new feature?
-
 Use GitHub Issues to report problems, request improvements or share your suggestions.
-
 [Report a bug or suggest a feature](https://github.com/kit228221227/SearchSwitch/issues)
 
 ## 📦 Releases
 
-The latest stable release is SearchSwitch 1.9.0 — Animated Wallpapers & Personalization Update.
-
+[SearchSwitch 1.10.0 — Voice & Languages](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
-
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
 ## 📌 Development Status
 
-SearchSwitch is a stable project under active development.
-
+SearchSwitch is a public beta under active development.
 New features, improvements, search providers and personalization options will be introduced in future releases.
-
 Some functionality may depend on Chrome versions, browser settings and third-party service availability.
-
 SearchSwitch is an independent project and is not officially affiliated with Google, Microsoft, OpenAI or any other supported service provider.
-
----
-
 SearchSwitch © 2026
-
 One bar. Any search.
+Designed for simplicity. Built for flexibility.
+⭐ Star this repository if you enjoy SearchSwitch!
+
+## Local checks
+
+Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. Test the unpacked extension separately in an isolated Chrome profile.
 
 *Designed for simplicity. Built for flexibility.*
 
