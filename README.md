@@ -2,7 +2,7 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.10.0-blue)
+![Version](https://img.shields.io/badge/version-1.11.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -24,30 +24,40 @@ Choose a service and click the microphone beside the search button. Select **Sta
 - Stop recording with **Stop** or dismiss the dialog to cancel.
 - Recognition uses the interface language. Availability depends on Chrome, language support and network access. The keyboard remains available.
 
-### 🤖 Assistant shortcuts
+### 🎙️ Voice conversations
 
-| Selected service | Destination |
-| --- | --- |
-| Yandex | [Alice AI](https://alice.yandex.ru/) |
-| ChatGPT | [ChatGPT](https://chatgpt.com/) |
-| Claude | [Claude](https://claude.ai/) |
+Open the microphone menu and choose **Voice conversation · Gemini Nano** when available. Speak for up to 30 seconds or select **Stop** to finish a turn. Chrome’s built-in model processes the recording, and a local voice reads the answer. Press the button again for a follow-up. Close the dialog or leave the tab to end the session.
 
-Open the microphone menu and choose the service link. The site opens without your search text. Start voice mode on the site if available. Sign-in, device and account restrictions may apply.
+- This is a separate Chrome assistant, independent of the selected search service. It never receives your search field.
+- The button requires an installed, audio-capable model and a local voice. It shows the response language and can fall back to English. SearchSwitch does not download the model.
+- Links that only opened the home pages of Alice, ChatGPT and Claude have been removed. There is no direct launch of those providers’ voice modes.
+- Dictation still adds editable text to the search field without submitting it.
+
+### ❄️ Snow controls
+
+Under **Settings → Wallpaper**, enable New Year snow. Adjust the sliders to preview changes. Select **Restore defaults** to reset both sliders.
+
+| Setting | Range | Default |
+| --- | --- | --- |
+| Snowflake count | 1–150 | 36 |
+| Snowflake size | 50–300% | 100% |
+
+Animations must be enabled and the system reduced motion preference must be off for snow to appear.
 
 ### 🌍 Language selection
 
 Choose **Settings → Language**. The first launch follows a supported browser language and otherwise uses Russian. A manual selection is saved locally.
 
-🇷🇺 Русский · 🇺🇦 Українська · 🇬🇧 English · 🇵🇱 Polski · 🇧🇾 Беларуская  
-🇩🇪 Deutsch · 🇫🇷 Français · 🇦🇲 Հայերեն · 🇰🇿 Қазақша · 🇨🇳 简体中文
+🇷🇺 Русский · 🇺🇦 Українська · 🇬🇧 English (UK) · 🇺🇸 English (US) · 🇵🇱 Polski · 🇧🇾 Беларуская  
+🇩🇪 Deutsch · 🇫🇷 Français · 🇦🇲 Հայերեն · 🇰🇿 Қазақша · 🇨🇳 简体中文 · 🇵🇹 Português · 🇪🇸 Español · 🇯🇵 日本語
 
 ### 💬 Random messages
 
-Six new quotes bring the collection to 22. Choose **Settings → Text below the logo → Random message** to see a message when you open a tab.
+The collection includes 22 messages. Choose **Settings → Text below the logo → Random message** to see a message when you open a tab.
 
 ### 🔒 Voice privacy
 
-Chrome may send audio to a remote recognition service, including when private search is selected. SearchSwitch does not save audio or transcripts. The selected search service receives your query only when you submit it. Assistant sites handle their own microphone access and data. No new manifest permissions.
+Chrome may send audio to a remote recognition service, including when private search is selected. SearchSwitch does not save audio or transcripts. The selected search service receives your query only when you submit it. The separate Gemini Nano conversation runs on the device. No new manifest permissions.
 
 
 ## ✨ Key Features
@@ -203,7 +213,7 @@ All changes should be reviewed and tested before public release.
 - [x] Codex development integration
 - [x] First public beta
 - [x] Voice dictation
-- [x] Assistant shortcuts
+- [x] Local voice conversations on compatible devices
 - [x] Multilingual interface
 ### Planned
 - [ ] Settings import and export
@@ -222,7 +232,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.10.0 — Voice & Languages](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.11.0 — Voice Conversations & Snow Controls](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -241,6 +251,3 @@ Designed for simplicity. Built for flexibility.
 
 Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. Test the unpacked extension separately in an isolated Chrome profile.
 
-*Designed for simplicity. Built for flexibility.*
-
-⭐ Star this repository if you enjoy SearchSwitch!
