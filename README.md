@@ -2,7 +2,7 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.12.0-blue)
+![Version](https://img.shields.io/badge/version-1.13.1-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -15,6 +15,28 @@ SearchSwitch is a customizable Chrome extension that transforms the default new 
 Switch between search engines, AI assistants and online services directly from a single search bar.
 SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
 ## ✨ What’s new
+
+### 🎄 Winter details
+
+The magnifying glass and blue arrows now wear a small Santa hat. With snow enabled, flakes collect along the bottom of the tab and gradually melt. Turn off **Snow accumulation** under **New Year snow** to hide the snowbank while snow keeps falling. Reduced motion is respected.
+
+### 🎨 Settings and accent colour
+
+Each of the eight colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Appearance**, pick a swatch or a custom colour for buttons, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.13.1 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
+
+### 📷 Drop or paste files
+
+Drop a photo onto the search bar or paste it with Ctrl+V (⌘V on macOS). Review the preview before selecting **Send to Google Lens**. Ordinary text paste still works. Image search remains unavailable in private search mode.
+
+Drop files on the larger upload buttons for tab icons, service icons, shortcuts, wallpapers, music and image search. You can also focus an upload button and paste a compatible file. The same file limits apply as in the picker.
+
+### 🌍 Six new languages
+
+🇳🇱 Nederlands · 🇹🇭 ไทย · 🇰🇷 한국어 · 🇹🇷 Türkçe · 🇿🇦 Afrikaans · 🇧🇮 Ikirundi
+
+Choose from 20 locales in **General → Language**. No additional Chrome permissions.
+
+## More features
 
 ### 🕒 Scheduled themes
 
@@ -37,7 +59,7 @@ Music starts disabled. Turn it on or choose an instrumental loop. The visible ta
 | ❄ Midnight Bells | New Year bells over warm chords |
 | ❄ Sleigh Ride | Bright winter melody and sleigh percussion |
 
-Upload one compatible audio file up to 50 MB. It stays in local IndexedDB until replaced or removed. Adjust volume and speed or restore 25% volume and 1× speed. A spectrum at the bottom follows the audio when animations are enabled.
+Upload one compatible audio file up to 50 MB. It stays in local IndexedDB until replaced or removed. Adjust volume and speed or restore 25% volume and 1× speed. Turn off **Music visualizer** to hide the spectrum without stopping playback.
 
 ### 📷 Image search
 
@@ -87,7 +109,8 @@ Animations must be enabled and the system reduced motion preference must be off 
 Choose **Settings → Language**. The first launch follows a supported browser language and otherwise uses Russian. A manual selection is saved locally.
 
 🇷🇺 Русский · 🇺🇦 Українська · 🇬🇧 English (UK) · 🇺🇸 English (US) · 🇵🇱 Polski · 🇧🇾 Беларуская  
-🇩🇪 Deutsch · 🇫🇷 Français · 🇦🇲 Հայերեն · 🇰🇿 Қазақша · 🇨🇳 简体中文 · 🇵🇹 Português · 🇪🇸 Español · 🇯🇵 日本語
+🇩🇪 Deutsch · 🇫🇷 Français · 🇦🇲 Հայերեն · 🇰🇿 Қазақша · 🇨🇳 简体中文 · 🇵🇹 Português · 🇪🇸 Español · 🇯🇵 日本語  
+🇳🇱 Nederlands · 🇹🇭 ไทย · 🇰🇷 한국어 · 🇹🇷 Türkçe · 🇿🇦 Afrikaans · 🇧🇮 Ikirundi
 
 ### 💬 Random messages
 
@@ -273,7 +296,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.12.0 — Winter, Music & Image Search](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -291,5 +314,3 @@ Designed for simplicity. Built for flexibility.
 ## Local checks
 
 Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. Test the unpacked extension separately in an isolated Chrome profile.
-
-
