@@ -1,8 +1,8 @@
-🔍 SearchSwitch
+# 🔍 SearchSwitch
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.11.0-blue)
+![Version](https://img.shields.io/badge/version-1.12.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -15,6 +15,43 @@ SearchSwitch is a customizable Chrome extension that transforms the default new 
 Switch between search engines, AI assistants and online services directly from a single search bar.
 SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
 ## ✨ What’s new
+
+### 🕒 Scheduled themes
+
+Choose **Settings → Appearance → Scheduled** to use a light theme from 07:00 to 18:00 and a dark theme at other times. Both local times are adjustable. Overnight schedules work too. Existing theme choices stay in place.
+
+### ❄️ Winter effects
+
+- Turn on Blizzard to send snow diagonally from the upper right. Set speed from 25% to 400%, independently of size and count.
+- Screen frost starts after 9 minutes 30 seconds from opening the tab and gradually covers it over 30 seconds. Left-click anywhere to shatter it. It appears once per tab load, with no countdown. Turn it off under Wallpaper.
+- Reduced motion and disabled animations suppress moving snow and falling shards.
+
+### 🎵 Music
+
+Music starts disabled. Turn it on or choose an instrumental loop. The visible tab tries to play on entry. If Chrome blocks playback, click Play music. Switching tabs or opening voice input pauses playback.
+
+| Track | Sound |
+| --- | --- |
+| Blue Hour | Slow electric keys and soft chords |
+| Afterglow | Syncopated keys and a bass pulse |
+| ❄ Midnight Bells | New Year bells over warm chords |
+| ❄ Sleigh Ride | Bright winter melody and sleigh percussion |
+
+Upload one compatible audio file up to 50 MB. It stays in local IndexedDB until replaced or removed. Adjust volume and speed or restore 25% volume and 1× speed. A spectrum at the bottom follows the audio when animations are enabled.
+
+### 📷 Image search
+
+Click the camera and preview a JPEG, PNG or WebP up to 10 MB. Only **Send to Google Lens** submits the resized JPEG to Google, regardless of the text search provider. The image is not saved by SearchSwitch. The upload is disabled for private searches. Google can change its web upload form.
+
+### 🎧 Music search
+
+Enable Spotify, Apple Music or Yandex Music under Search services. All three are initially hidden, including on upgrade. SearchSwitch opens the service’s search page. Playback and availability depend on the service and region.
+
+### ⚙️ Settings
+
+The installed version appears at the bottom of Settings. No new extension permissions.
+
+## 🎤 Voice and language
 
 ### 🎙️ Voice input
 
@@ -35,12 +72,13 @@ Open the microphone menu and choose **Voice conversation · Gemini Nano** when a
 
 ### ❄️ Snow controls
 
-Under **Settings → Wallpaper**, enable New Year snow. Adjust the sliders to preview changes. Select **Restore defaults** to reset both sliders.
+Under **Settings → Wallpaper**, enable New Year snow. Adjust the sliders to preview changes. Select **Restore defaults** to reset all three sliders.
 
 | Setting | Range | Default |
 | --- | --- | --- |
 | Snowflake count | 1–150 | 36 |
 | Snowflake size | 50–300% | 100% |
+| Snow speed | 25–400% | 100% |
 
 Animations must be enabled and the system reduced motion preference must be off for snow to appear.
 
@@ -65,7 +103,7 @@ Chrome may send audio to a remote recognition service, including when private se
 ### 🔍 Search Experience
 - Instant search engine switching.
 - Support for Chrome's default search engine.
-- 15 integrated search and AI services.
+- 18 integrated search, music and AI services.
 - Custom search engines with personalized icons.
 - Enable or disable individual search services.
 - Manual search service reordering.
@@ -103,6 +141,9 @@ YouTube| Video Search
 Wikipedia| Encyclopedia
 Ozon| Shopping
 Kinopoisk| Film and TV
+Spotify| Music
+Apple Music| Music
+Yandex Music| Music
 
 
 Users can enable, disable and rearrange individual services or add their own search providers.
@@ -232,7 +273,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.11.0 — Voice Conversations & Snow Controls](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.12.0 — Winter, Music & Image Search](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -250,4 +291,5 @@ Designed for simplicity. Built for flexibility.
 ## Local checks
 
 Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. Test the unpacked extension separately in an isolated Chrome profile.
+
 
