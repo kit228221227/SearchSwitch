@@ -1,5 +1,5 @@
 SearchSwitch — Privacy Policy
-Last updated: December 16, 2026
+Last updated: December 17, 2026
 
 1. General Information
    
@@ -21,6 +21,8 @@ SearchSwitch uses local browser storage to retain:
 - Website shortcuts and their icons.
 - Custom tab icons, service order, wallpapers and background preferences.
 - Uploaded GIFs and videos are stored locally in IndexedDB. The original video may include an audio track. Playback is muted. Replacing or removing an animated wallpaper deletes its stored file. Selecting a built-in wallpaper keeps the upload for reuse.
+- Theme schedule, snow and frost preferences, background music selection, volume and playback speed.
+- One uploaded music file and its name are stored locally. Replacing or removing it deletes the stored audio. The visualizer analyzes playback on the device and does not use the microphone.
 - Animation settings.
 - Interface transparency settings.
 - Interface visibility preferences.
@@ -51,6 +53,9 @@ Other Online Services
 - Wikipedia
 - Ozon
 - Kinopoisk
+- Spotify
+- Apple Music
+- Yandex Music
 
 Custom and Future Services
 Users may configure their own HTTPS search providers.
@@ -59,11 +64,15 @@ The selected provider receives the search query and may process additional infor
 SearchSwitch is not responsible for the independent data handling practices of third-party services.
 Opening a website shortcut, the official project repository or the Chrome theme catalog connects the browser to the destination website under that website's policies.
 
-Voice Input and Assistant Links
+Image Search
+
+The camera button opens a local file picker and preview. Only an explicit submission sends a resized JPEG to Google Lens over HTTPS. This action is independent of the selected text provider. Google may process the image and ordinary connection data under its own policies. SearchSwitch does not store the image. Uploads are unavailable while private search is selected.
+
+Voice Input and Local Conversations
 
 Dictation starts only after the user selects Start dictation and the browser allows microphone access. Chrome’s Web Speech API may transmit audio to a remote speech recognition service. This can occur before a search is submitted and also applies when incognito search is selected. SearchSwitch keeps recognized text in the input field for review and does not store audio or transcripts. Submitting the query sends it to the selected provider as described above.
 
-The microphone dialog can also open Alice AI (Yandex), ChatGPT or Claude without including the current query. The destination receives normal connection information and manages its own sign-in, microphone permissions, processing and retention.
+Voice conversation is a separate, optional feature. With microphone consent, each deliberate press records one turn for up to 30 seconds. The recording is passed to the installed Gemini Nano model through Chrome’s Prompt API. A local speech synthesis voice reads the reply. The selected provider receives neither the recording nor the search field. SearchSwitch keeps conversation context only for the open session and releases it on closing the dialog or hiding the tab. It does not store audio, transcripts or replies.
 
 5. Purpose of Data Use
 
