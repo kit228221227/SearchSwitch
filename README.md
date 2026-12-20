@@ -2,7 +2,7 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.13.1-blue)
+![Version](https://img.shields.io/badge/version-1.14.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -14,7 +14,25 @@ One bar. Any search.
 SearchSwitch is a customizable Chrome extension that transforms the default new tab page into a modern, minimalist and personalized search experience.
 Switch between search engines, AI assistants and online services directly from a single search bar.
 SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
-## ✨ What’s new
+## ✨ What’s new in 1.14.0
+
+### 🖱️ Edit shortcuts in place
+
+Right-click a shortcut or focus it and press **Shift + F10**. Choose **Edit** to change its name, HTTPS address or icon, or **Delete shortcut** to remove it. Editing keeps the shortcut in its original position, even when all 12 slots are full.
+
+### 🌐 Automatic icons
+
+Uploaded icons take priority. Choose **Reset** to return to automatic selection. YouTube and Ozon use bundled logos. For other sites, the new `favicon` permission lets SearchSwitch look up the site icon in Chrome using the site origin. If Chrome has no icon, it may show a generic symbol. A failed lookup leaves the shortcut’s initials or mark in place.
+
+### ✨ A cleaner new tab
+
+Under **Settings → Shortcuts**, hide the **Add shortcut** button while keeping existing shortcuts visible. You can still add shortcuts in Settings.
+
+### 💬 Labels and messages
+
+The private search switch has a shorter label. The random message collection now includes 23 messages, with one revised quote and a new line about a diffractometer.
+
+## More features
 
 ### 🎄 Winter details
 
@@ -22,7 +40,7 @@ The magnifying glass and blue arrows now wear a small Santa hat. With snow enabl
 
 ### 🎨 Settings and accent colour
 
-Each of the eight colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Appearance**, pick a swatch or a custom colour for buttons, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.13.1 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
+Each of the eight colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Appearance**, pick a swatch or a custom colour for buttons, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.14.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
 
 ### 📷 Drop or paste files
 
@@ -34,7 +52,7 @@ Drop files on the larger upload buttons for tab icons, service icons, shortcuts,
 
 🇳🇱 Nederlands · 🇹🇭 ไทย · 🇰🇷 한국어 · 🇹🇷 Türkçe · 🇿🇦 Afrikaans · 🇧🇮 Ikirundi
 
-Choose from 20 locales in **General → Language**. No additional Chrome permissions.
+Choose from 20 locales in **General → Language**.
 
 ## More features
 
@@ -71,7 +89,7 @@ Enable Spotify, Apple Music or Yandex Music under Search services. All three are
 
 ### ⚙️ Settings
 
-The installed version appears at the bottom of Settings. No new extension permissions.
+The installed version appears at the bottom of Settings.
 
 ## 🎤 Voice and language
 
@@ -89,7 +107,7 @@ Open the microphone menu and choose **Voice conversation · Gemini Nano** when a
 
 - This is a separate Chrome assistant, independent of the selected search service. It never receives your search field.
 - The button requires an installed, audio-capable model and a local voice. It shows the response language and can fall back to English. SearchSwitch does not download the model.
-- Links that only opened the home pages of Alice, ChatGPT and Claude have been removed. There is no direct launch of those providers’ voice modes.
+- Links that only opened the home pages of Alice, ChatGPT and Claude have been removed. Direct launch of Alice, Google Search Live and Gemini Live is unavailable in this extension.
 - Dictation still adds editable text to the search field without submitting it.
 
 ### ❄️ Snow controls
@@ -108,17 +126,17 @@ Animations must be enabled and the system reduced motion preference must be off 
 
 Choose **Settings → Language**. The first launch follows a supported browser language and otherwise uses Russian. A manual selection is saved locally.
 
-🇷🇺 Русский · 🇺🇦 Українська · 🇬🇧 English (UK) · 🇺🇸 English (US) · 🇵🇱 Polski · 🇧🇾 Беларуская  
-🇩🇪 Deutsch · 🇫🇷 Français · 🇦🇲 Հայերեն · 🇰🇿 Қазақша · 🇨🇳 简体中文 · 🇵🇹 Português · 🇪🇸 Español · 🇯🇵 日本語  
+🇷🇺 Русский · 🇺🇦 Українська · 🇬🇧 English (UK) · 🇺🇸 English (US) · 🇵🇱 Polski · 🇧🇾 Беларуская<br>
+🇩🇪 Deutsch · 🇫🇷 Français · 🇦🇲 Հայերեն · 🇰🇿 Қазақша · 🇨🇳 简体中文 · 🇵🇹 Português · 🇪🇸 Español · 🇯🇵 日本語<br>
 🇳🇱 Nederlands · 🇹🇭 ไทย · 🇰🇷 한국어 · 🇹🇷 Türkçe · 🇿🇦 Afrikaans · 🇧🇮 Ikirundi
 
 ### 💬 Random messages
 
-The collection includes 22 messages. Choose **Settings → Text below the logo → Random message** to see a message when you open a tab.
+The collection includes 23 messages. Choose **Settings → Text below the logo → Random message** to see a message when you open a tab.
 
 ### 🔒 Voice privacy
 
-Chrome may send audio to a remote recognition service, including when private search is selected. SearchSwitch does not save audio or transcripts. The selected search service receives your query only when you submit it. The separate Gemini Nano conversation runs on the device. No new manifest permissions.
+Chrome may send audio to a remote recognition service, including when private search is selected. SearchSwitch does not save audio or transcripts. The selected search service receives your query only when you submit it. The separate Gemini Nano conversation runs on the device.
 
 
 ## ✨ Key Features
@@ -237,7 +255,7 @@ SearchSwitch is designed with privacy in mind.
 - No mandatory SearchSwitch account.
 - No paid SearchSwitch subscriptions.
 - Search queries are sent directly to the selected provider.
-- Storage and search permissions. Dictation uses browser microphone consent and may involve cloud processing.
+- Storage, search and favicon permissions. Dictation uses browser microphone consent and may involve cloud processing.
 Third-party services operate under their own privacy policies and may require separate accounts or subscriptions.
 Incognito search requires the appropriate Chrome permission.
 [Read the Privacy Policy](PRIVACY.md)
@@ -296,7 +314,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -314,3 +332,4 @@ Designed for simplicity. Built for flexibility.
 ## Local checks
 
 Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. Test the unpacked extension separately in an isolated Chrome profile.
+
