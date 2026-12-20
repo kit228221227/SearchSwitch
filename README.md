@@ -2,7 +2,7 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.14.2-blue)
+![Version](https://img.shields.io/badge/version-1.14.3-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -14,7 +14,25 @@ One bar. Any search.
 SearchSwitch is a customizable Chrome extension that transforms the default new tab page into a modern, minimalist and personalized search experience.
 Switch between search engines, AI assistants and online services directly from a single search bar.
 SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
-## ✨ What’s new in 1.14.2
+## ✨ What’s new in 1.14.3
+
+### 🌦️ A separate city for the weather widget
+
+**Settings → Widgets → Automatic location** starts on and uses the city saved under **General**. Turn it off to search for a different city in any country. Press **Find** and choose a result. Both selections are saved locally, so you can switch back without changing your main city.
+
+Selecting the forecast heading opens the active location settings. **Hide city in forecast** and the location blur apply to either mode. No device location or IP lookup is used.
+
+### 🧩 Service icons
+
+The Google and Yandex panels and their settings now use bundled service artwork. Yandex Documents uses the Yandex 360 favicon published by the service. Opening the panel does not request icons from the network.
+
+### 🎨 Appearance
+
+The Settings gear has a round outline. Custom accent colours now follow the theme’s visual hierarchy. Active switches use the selected colour, primary controls keep a subtle tint and secondary buttons retain their neutral backgrounds.
+
+No new Chrome permissions.
+
+## Layout and privacy
 
 ### 🌍 Flags and consistent menus
 
@@ -42,11 +60,11 @@ Open **Settings → Widgets** to choose a centred clock above the forecast or a 
 
 Under **Settings → General**, select a region, enter a city, press **Find** and choose a result. Enable **Weather** in **Widgets**. Show one to seven days with daily highs, then choose whether to include lows, precipitation probability and maximum wind speed. Select the city on the forecast to change it.
 
-Weather starts off. City search sends the entered city, interface language and country code to Open-Meteo. Forecast requests use rounded city coordinates and your selected time zone. Forecasts are cached locally for 30 minutes. Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with place names from [GeoNames](https://www.geonames.org/). The widget formats and rounds values for display.
+Weather starts off. City search sends the entered city and interface language to Open-Meteo. The General form also includes the region code. Forecast requests use rounded city coordinates and your selected time zone. Forecasts are cached locally for 30 minutes. Weather data by [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with place names from [GeoNames](https://www.geonames.org/). The widget formats and rounds values for display.
 
 ### 🌍 Regional preferences
 
-Choose from 20 regions separately from the interface language. SearchSwitch uses the browser locale for the initial selection, with Russia as the fallback. No IP lookup or device location permission is needed. General settings include time zone, 12/24-hour time, date and number formats, and Celsius or Fahrenheit. The default time zone follows your device. Changing regions clears the city selection.
+Choose from 20 regions separately from the interface language. SearchSwitch uses the browser locale for the initial selection, with Russia as the fallback. No IP lookup or device location permission is needed. General settings include time zone, 12/24-hour time, date and number formats, and Celsius or Fahrenheit. The default time zone follows your device. Changing regions clears the General city and keeps the separate weather city.
 
 ### 🌈 Two new wallpapers
 
@@ -77,7 +95,7 @@ The magnifying glass and blue arrows now wear a small Santa hat. With snow enabl
 
 ### 🎨 Settings and accent colour
 
-Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Appearance**, pick a swatch or a custom colour for buttons, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.14.2 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
+Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Appearance**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.14.3 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
 
 ### 📷 Drop or paste files
 
@@ -351,7 +369,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -373,3 +391,5 @@ Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. 
 ### Flag assets
 
 Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](icons/flags-LICENSE.md).
+
+See [service icon sources](logos/services/SOURCES.md) for attribution.
