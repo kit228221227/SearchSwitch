@@ -1,5 +1,5 @@
 SearchSwitch — Privacy Policy
-Last updated: December 17, 2026
+Last updated: December 20, 2026
 
 1. General Information
    
@@ -15,7 +15,7 @@ The extension does not independently collect browsing history, passwords, paymen
 3. Local Storage
    
 SearchSwitch uses local browser storage to retain:
-- Interface language, preferences, themes, snow effects, tab icon selection and custom tagline text. Random messages are bundled locally.
+- Interface language, accent colour, preferences, themes, snow effects, tab icon selection and custom tagline text. Random messages are bundled locally.
 - Selected, enabled and disabled search providers.
 - Custom search engine names, URLs and icons.
 - Website shortcuts and their icons.
@@ -62,11 +62,11 @@ Users may configure their own HTTPS search providers.
 SearchSwitch may support additional search engines, AI platforms and online services in future releases.
 The selected provider receives the search query and may process additional information, such as IP addresses and cookies, under its own privacy policy and terms of service.
 SearchSwitch is not responsible for the independent data handling practices of third-party services.
-Opening a website shortcut, the official project repository or the Chrome theme catalog connects the browser to the destination website under that website's policies.
+Opening a website shortcut, the GitHub Issues support link, the official project repository or the Chrome theme catalog connects the browser to the destination website under that website's policies.
 
 Image Search
 
-The camera button opens a local file picker and preview. Only an explicit submission sends a resized JPEG to Google Lens over HTTPS. This action is independent of the selected text provider. Google may process the image and ordinary connection data under its own policies. SearchSwitch does not store the image. Uploads are unavailable while private search is selected.
+The camera button, a photo dropped onto the search bar or an explicit paste opens a local preview. File controls accept compatible files by selection, drag and drop or paste. SearchSwitch uses the file supplied by the user action and does not poll the clipboard. Only an explicit submission sends a resized JPEG to Google Lens over HTTPS. This action is independent of the selected text provider. Google may process the image and ordinary connection data under its own policies. SearchSwitch does not store the image. Uploads are unavailable while private search is selected.
 
 Voice Input and Local Conversations
 
@@ -84,6 +84,9 @@ The extension does not sell user data or use it for:
 - Lending purposes.
 
 6. Browser Permissions
+
+Favicon
+For shortcuts without a custom icon, SearchSwitch uses a bundled logo where available or requests an icon from Chrome’s local favicon service. The lookup uses the site origin only and excludes the shortcut path, query and fragment. SearchSwitch does not contact the shortcut website or an external icon provider to fetch icons.
 
 Search
 The search permission lets SearchSwitch send submitted queries to Chrome’s default search provider. SearchSwitch does not change browser search settings.
