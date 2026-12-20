@@ -19,6 +19,7 @@ SearchSwitch uses local browser storage to retain:
 - Selected, enabled and disabled search providers.
 - Custom search engine names, URLs and icons.
 - Website shortcuts and their icons.
+- Region, time zone, display formats, clock and weather preferences, selected city name and city coordinates rounded to two decimal places. A local forecast cache stores the latest response and uses it for up to 30 minutes.
 - Custom tab icons, service order, wallpapers and background preferences.
 - Uploaded GIFs and videos are stored locally in IndexedDB. The original video may include an audio track. Playback is muted. Replacing or removing an animated wallpaper deletes its stored file. Selecting a built-in wallpaper keeps the upload for reuse.
 - Theme schedule, snow and frost preferences, background music selection, volume and playback speed.
@@ -68,6 +69,10 @@ Image Search
 
 The camera button, a photo dropped onto the search bar or an explicit paste opens a local preview. File controls accept compatible files by selection, drag and drop or paste. SearchSwitch uses the file supplied by the user action and does not poll the clipboard. Only an explicit submission sends a resized JPEG to Google Lens over HTTPS. This action is independent of the selected text provider. Google may process the image and ordinary connection data under its own policies. SearchSwitch does not store the image. Uploads are unavailable while private search is selected.
 
+Region and Weather
+
+The initial region is derived locally from the browser locale. SearchSwitch does not use IP geolocation or request device location. Selecting Find in the city form sends the typed city name, country code and interface language to Open-Meteo's geocoding service, even if the forecast is off. City results use GeoNames data. Once a city is selected and Weather is enabled, SearchSwitch sends its rounded coordinates and the chosen time zone to api.open-meteo.com for the forecast. This service can see the connection IP address. See https://open-meteo.com/en/terms for its data practices. Turning off Weather stops forecast requests and clears the local forecast cache. Changing the region also clears the saved city.
+
 Voice Input and Local Conversations
 
 Dictation starts only after the user selects Start dictation and the browser allows microphone access. Chrome’s Web Speech API may transmit audio to a remote speech recognition service. This can occur before a search is submitted and also applies when incognito search is selected. SearchSwitch keeps recognized text in the input field for review and does not store audio or transcripts. Submitting the query sends it to the selected provider as described above.
@@ -86,7 +91,10 @@ The extension does not sell user data or use it for:
 6. Browser Permissions
 
 Favicon
-For shortcuts without a custom icon, SearchSwitch uses a bundled logo where available or requests an icon from Chrome’s local favicon service. The lookup uses the site origin only and excludes the shortcut path, query and fragment. SearchSwitch does not contact the shortcut website or an external icon provider to fetch icons.
+Chrome's favicon service provides a local fallback for shortcuts without an uploaded, bundled or saved site icon.
+
+Optional HTTPS site access
+When saving a shortcut without one of those icons, SearchSwitch requests permission for the chosen HTTPS host to retrieve /favicon.ico. Sites can be chosen at runtime, so the manifest declares optional HTTPS access. Only the selected host is requested. The site sees the connection IP address. The request omits credentials, referrer, shortcut path, query and fragment, and does not follow redirects. SearchSwitch requests removal of the temporary permission after the attempt and stores a successfully processed icon locally. Declining access still allows saving the shortcut. Opening new tabs does not trigger site icon downloads.
 
 Search
 The search permission lets SearchSwitch send submitted queries to Chrome’s default search provider. SearchSwitch does not change browser search settings.
@@ -136,3 +144,4 @@ https://github.com/kit228221227/SearchSwitch/issues
 Please avoid including personal or sensitive information in public issue reports.
 SearchSwitch © 2026
 One bar. Any search.
+
