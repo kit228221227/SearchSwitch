@@ -19,6 +19,7 @@ SearchSwitch uses local browser storage to retain:
 - Selected, enabled and disabled search providers.
 - Custom search engine names, URLs and icons.
 - Website shortcuts and their icons.
+- Widget positions, visual privacy switches, the selected service catalogue and the order and visibility of its links.
 - Region, time zone, display formats, clock and weather preferences, selected city name and city coordinates rounded to two decimal places. A local forecast cache stores the latest response and uses it for up to 30 minutes.
 - Custom tab icons, service order, wallpapers and background preferences.
 - Uploaded GIFs and videos are stored locally in IndexedDB. The original video may include an audio track. Playback is muted. Replacing or removing an animated wallpaper deletes its stored file. Selecting a built-in wallpaper keeps the upload for reuse.
@@ -68,6 +69,12 @@ Opening a website shortcut, the GitHub Issues support link, the official project
 Image Search
 
 The camera button, a photo dropped onto the search bar or an explicit paste opens a local preview. File controls accept compatible files by selection, drag and drop or paste. SearchSwitch uses the file supplied by the user action and does not poll the clipboard. Only an explicit submission sends a resized JPEG to Google Lens over HTTPS. This action is independent of the selected text provider. Google may process the image and ordinary connection data under its own policies. SearchSwitch does not store the image. Uploads are unavailable while private search is selected.
+
+Services Panel and Visual Privacy
+
+The optional Google and Yandex panels use local icons and a fixed list of links. SearchSwitch does not access account details, email, documents, files or notifications. Selecting a link opens the service under its own policies. Region and time zone flags are bundled locally.
+
+Hiding the forecast city and blurring location or website fields are visual protections for screen sharing. They do not encrypt or remove the underlying values, prevent accessibility tools from reading fields or change how external services process requests.
 
 Region and Weather
 
@@ -144,4 +151,3 @@ https://github.com/kit228221227/SearchSwitch/issues
 Please avoid including personal or sensitive information in public issue reports.
 SearchSwitch © 2026
 One bar. Any search.
-
