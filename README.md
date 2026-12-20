@@ -2,7 +2,7 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.14.3-blue)
+![Version](https://img.shields.io/badge/version-1.15.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -14,7 +14,31 @@ One bar. Any search.
 SearchSwitch is a customizable Chrome extension that transforms the default new tab page into a modern, minimalist and personalized search experience.
 Switch between search engines, AI assistants and online services directly from a single search bar.
 SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
-## ✨ What’s new in 1.14.3
+## ✨ What’s new in 1.15.0
+
+### 🍎 Apple services
+
+Select **Settings → Services → Apple** for iCloud, Apple Music, Apple TV, Apple Podcasts, Apple Maps and the App Store. Apple Account is also available. Each tile opens a website. SearchSwitch does not access your Apple account.
+
+### 🧩 Build your own panel
+
+Choose **Custom** to combine Google, Yandex and Apple services. Use **Add service** for your own HTTPS link and an optional icon. Custom links use a static thumbnail or the first letter of the name. You can rename, edit, hide or remove them.
+
+Drag tiles directly in the nine-dot panel, or focus a tile and press **Shift + arrow keys**. Each panel keeps a separate order. Reset restores the default layout and keeps your added services.
+
+### 📁 Organise shortcuts
+
+Use **Create folder** on the new tab or under **Settings → Shortcuts**. Drag a shortcut onto another to change its position on the new tab, in Settings or inside a folder. You can also use Shift + arrow keys. Drop a shortcut onto a folder to move it inside. Open the folder to launch a site, add a shortcut, rename the folder or delete it. Deleting a folder returns its shortcuts to the home screen.
+
+You can also select a folder when editing a shortcut. Choose **Home** to move it back, or drag it to the Home section in Settings. Folders share the existing limit of 12 website shortcuts.
+
+### 🎞️ Animated shortcut icons
+
+Upload a GIF up to 10 MB and choose **Circle** or **Square** for each shortcut. The original GIF stays in local IndexedDB. A static frame is used in the settings list, when animations are disabled or when reduced motion is requested.
+
+No new Chrome permissions.
+
+## Weather and appearance
 
 ### 🌦️ A separate city for the weather widget
 
@@ -24,7 +48,7 @@ Selecting the forecast heading opens the active location settings. **Hide city i
 
 ### 🧩 Service icons
 
-The Google and Yandex panels and their settings now use bundled service artwork. Yandex Documents uses the Yandex 360 favicon published by the service. Opening the panel does not request icons from the network.
+The Google, Yandex and Apple panels and their settings now use bundled service artwork. Yandex Documents uses the Yandex 360 favicon published by the service. Opening the panel does not request icons from the network.
 
 ### 🎨 Appearance
 
@@ -48,7 +72,7 @@ Hide the city on the forecast from **Widgets** or **Privacy**. The Privacy secti
 
 ### 🧩 Quick access to services
 
-The nine-dot button beside Settings opens Gmail, Google Sites, Google Drive, Google Docs, Chrome Web Store and YouTube by default. Choose **Settings → Services** to switch between Google and Yandex, enable more links, hide the panel or reorder entries with the handles or arrow keys. Each catalogue remembers its own choices. The panel uses local artwork and ordinary links. It does not read accounts, messages or files. No new Chrome permissions.
+The nine-dot button beside Settings opens Gmail, Google Sites, Google Drive, Google Docs, Chrome Web Store and YouTube by default. Choose **Settings → Services** to choose Google, Yandex, Apple or Custom, enable more links, hide the panel or reorder entries with the handles or arrow keys. Each catalogue remembers its own choices. The panel uses local artwork and ordinary links. It does not read accounts, messages or files. No new Chrome permissions.
 
 ## Widget settings
 
@@ -81,7 +105,7 @@ Right-click a shortcut or focus it and press **Shift + F10**. Choose **Edit** to
 
 ### ✨ A cleaner new tab
 
-Under **Settings → Shortcuts**, hide the **Add shortcut** button while keeping existing shortcuts visible. You can still add shortcuts in Settings.
+Under **Settings → Shortcuts**, hide the **Add shortcut** and **Create folder** buttons while keeping existing shortcuts visible. You can still add shortcuts in Settings.
 
 ### 💬 Labels and messages
 
@@ -95,7 +119,7 @@ The magnifying glass and blue arrows now wear a small Santa hat. With snow enabl
 
 ### 🎨 Settings and accent colour
 
-Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Appearance**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.14.3 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
+Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Appearance**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.15.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
 
 ### 📷 Drop or paste files
 
@@ -369,7 +393,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -389,6 +413,10 @@ Designed for simplicity. Built for flexibility.
 Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. Test the unpacked extension separately in an isolated Chrome profile.
 
 ### Flag assets
+
+Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](icons/flags-LICENSE.md).
+
+See [service icon sources](logos/services/SOURCES.md) for attribution.
 
 Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](icons/flags-LICENSE.md).
 
