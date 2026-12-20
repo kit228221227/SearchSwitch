@@ -18,7 +18,8 @@ SearchSwitch uses local browser storage to retain:
 - Interface language, accent colour, preferences, themes, snow effects, tab icon selection and custom tagline text. Random messages are bundled locally.
 - Selected, enabled and disabled search providers.
 - Custom search engine names, URLs and icons.
-- Website shortcuts and their icons.
+- Website shortcuts, folder names, folder assignments, icon shapes and icons. Uploaded animated shortcut GIFs stay in IndexedDB alongside a static preview in settings. Replacing an animated icon or deleting its shortcut removes the corresponding GIF after the settings update succeeds.
+- Custom service names, HTTPS links and optional static icons.
 - Widget positions, visual privacy switches, the selected service catalogue and the order and visibility of its links.
 - Region, time zone, display formats, clock and weather preferences, the main and optional separate forecast city names and their coordinates rounded to two decimal places. A local forecast cache stores the latest response and uses it for up to 30 minutes.
 - Custom tab icons, service order, wallpapers and background preferences.
@@ -72,7 +73,7 @@ The camera button, a photo dropped onto the search bar or an explicit paste open
 
 Services Panel and Visual Privacy
 
-The optional Google and Yandex panels use local icons and a fixed list of links. SearchSwitch does not access account details, email, documents, files or notifications. Selecting a link opens the service under its own policies. Region and time zone flags are bundled locally.
+The Google, Yandex and Apple panels use bundled icons and links. The Custom panel combines built-in services with links and icons added by the user. The panel does not fetch remote icons or contact these services when displayed. SearchSwitch does not access account details, email, documents, files or notifications. Selecting a link opens the chosen website under its own policies. Region and time zone flags are bundled locally.
 
 Hiding the forecast city and blurring location or website fields are visual protections for screen sharing. They do not encrypt or remove the underlying values, prevent accessibility tools from reading fields or change how external services process requests.
 
@@ -151,4 +152,3 @@ https://github.com/kit228221227/SearchSwitch/issues
 Please avoid including personal or sensitive information in public issue reports.
 SearchSwitch © 2026
 One bar. Any search.
-
