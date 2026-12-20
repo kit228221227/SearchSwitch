@@ -20,7 +20,7 @@ SearchSwitch uses local browser storage to retain:
 - Custom search engine names, URLs and icons.
 - Website shortcuts and their icons.
 - Widget positions, visual privacy switches, the selected service catalogue and the order and visibility of its links.
-- Region, time zone, display formats, clock and weather preferences, selected city name and city coordinates rounded to two decimal places. A local forecast cache stores the latest response and uses it for up to 30 minutes.
+- Region, time zone, display formats, clock and weather preferences, the main and optional separate forecast city names and their coordinates rounded to two decimal places. A local forecast cache stores the latest response and uses it for up to 30 minutes.
 - Custom tab icons, service order, wallpapers and background preferences.
 - Uploaded GIFs and videos are stored locally in IndexedDB. The original video may include an audio track. Playback is muted. Replacing or removing an animated wallpaper deletes its stored file. Selecting a built-in wallpaper keeps the upload for reuse.
 - Theme schedule, snow and frost preferences, background music selection, volume and playback speed.
@@ -78,7 +78,7 @@ Hiding the forecast city and blurring location or website fields are visual prot
 
 Region and Weather
 
-The initial region is derived locally from the browser locale. SearchSwitch does not use IP geolocation or request device location. Selecting Find in the city form sends the typed city name, country code and interface language to Open-Meteo's geocoding service, even if the forecast is off. City results use GeoNames data. Once a city is selected and Weather is enabled, SearchSwitch sends its rounded coordinates and the chosen time zone to api.open-meteo.com for the forecast. This service can see the connection IP address. See https://open-meteo.com/en/terms for its data practices. Turning off Weather stops forecast requests and clears the local forecast cache. Changing the region also clears the saved city.
+The initial region is derived locally from the browser locale. SearchSwitch does not use IP geolocation or request device location. Selecting Find in either city form sends the typed city name and interface language to Open-Meteo's geocoding service, even if the forecast is off. General searches include the selected country code. The optional weather city search covers all countries. City results use GeoNames data. Once a city is selected and Weather is enabled, SearchSwitch sends its rounded coordinates and the chosen time zone to api.open-meteo.com for the forecast. This service can see the connection IP address. See https://open-meteo.com/en/terms for its data practices. Turning off Weather stops forecast requests and clears the local forecast cache. Changing the region clears the General city. The optional weather city remains saved. Automatic location uses the General city, and disabling it uses only the separate weather city.
 
 Voice Input and Local Conversations
 
@@ -151,3 +151,4 @@ https://github.com/kit228221227/SearchSwitch/issues
 Please avoid including personal or sensitive information in public issue reports.
 SearchSwitch © 2026
 One bar. Any search.
+
