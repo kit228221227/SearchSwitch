@@ -2,7 +2,7 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.15.0-blue)
+![Version](https://img.shields.io/badge/version-1.16.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -14,7 +14,35 @@ One bar. Any search.
 SearchSwitch is a customizable Chrome extension that transforms the default new tab page into a modern, minimalist and personalized search experience.
 Switch between search engines, AI assistants and online services directly from a single search bar.
 SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
-## ✨ What’s new in 1.15.0
+
+## ✨ What’s new in 1.16.0
+
+### 🌧️ Rain and lightning
+
+Open **Settings → Wallpaper → Rain** to adjust the number, size and speed of drops. Wind sends the rain diagonally from the upper right. Rain starts at 200% speed and goes up to 800%. It does not accumulate.
+
+Enable **Thunderstorm** to see a branching bolt and a soft glow across the sky immediately. Lightning then strikes every 10 seconds, with an adjustable interval of 5 to 120 seconds. This update fixes an issue that kept the bolt hidden even while the animation was running.
+
+A short crack and a low rumble follow each flash. Switch off **Thunder sound** to keep the visual effect alone. SearchSwitch generates thunder locally, independently of music. Chrome may require a click or key press on a new tab before sound can play.
+
+Rain and lightning are off by default and pause when the tab is hidden, animations are off or reduced motion is enabled. Snow keeps its own settings.
+
+### ✏️ Arrange settings
+
+General and Interface now appear first. Click the version at the bottom of Settings five times to unlock **Developer mode** under **General**. Select the pencil to rearrange sections by dragging or using the up and down arrow keys. Changes save automatically. Select the check mark to finish, or restore the default order while editing.
+
+Turning off Developer mode hides the pencil and keeps your layout. This setting only affects SearchSwitch.
+
+### 📁 Move folders and shortcuts
+
+Drag folders among shortcuts on the new tab or in **Settings → Shortcuts**. You can also focus a folder and press **Shift + arrow keys**.
+
+Inside a folder, use **↗** to return a shortcut to the home screen. Or drag it outside the window, hold the mouse button down and drop it on another folder, a shortcut or empty space. Release over empty space to return it to the home screen. Press Escape during a drag to cancel.
+
+No new Chrome permissions.
+
+## 1.15.0
+
 
 ### 🍎 Apple services
 
@@ -115,11 +143,11 @@ The private search switch has a shorter label. The random message collection now
 
 ### 🎄 Winter details
 
-The magnifying glass and blue arrows now wear a small Santa hat. With snow enabled, flakes collect along the bottom of the tab and gradually melt. Turn off **Snow accumulation** under **New Year snow** to hide the snowbank while snow keeps falling. Reduced motion is respected.
+The magnifying glass and blue arrows now wear a small Santa hat. With snow enabled, flakes collect along the bottom of the tab and gradually melt. Turn off **Snow accumulation** under **New Year mode** to hide the snowbank while snow keeps falling. Reduced motion is respected.
 
 ### 🎨 Settings and accent colour
 
-Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Appearance**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.15.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
+Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Interface**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.16.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
 
 ### 📷 Drop or paste files
 
@@ -137,7 +165,7 @@ Choose from 20 locales in **General → Language**.
 
 ### 🕒 Scheduled themes
 
-Choose **Settings → Appearance → Scheduled** to use a light theme from 07:00 to 18:00 and a dark theme at other times. Both local times are adjustable. Overnight schedules work too. Existing theme choices stay in place.
+Choose **Settings → Interface → Scheduled** to use a light theme from 07:00 to 18:00 and a dark theme at other times. Both local times are adjustable. Overnight schedules work too. Existing theme choices stay in place.
 
 ### ❄️ Winter effects
 
@@ -191,7 +219,7 @@ Open the microphone menu and choose **Voice conversation · Gemini Nano** when a
 
 ### ❄️ Snow controls
 
-Under **Settings → Wallpaper**, enable New Year snow. Adjust the sliders to preview changes. Select **Restore defaults** to reset all three sliders.
+Under **Settings → New Year mode**, enable snow. Adjust the sliders to preview changes. Select **Restore defaults** to reset all three sliders.
 
 | Setting | Range | Default |
 | --- | --- | --- |
@@ -393,7 +421,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -413,10 +441,6 @@ Designed for simplicity. Built for flexibility.
 Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. Test the unpacked extension separately in an isolated Chrome profile.
 
 ### Flag assets
-
-Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](icons/flags-LICENSE.md).
-
-See [service icon sources](logos/services/SOURCES.md) for attribution.
 
 Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](icons/flags-LICENSE.md).
 
