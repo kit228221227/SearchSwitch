@@ -2,7 +2,7 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.16.0-blue)
+![Version](https://img.shields.io/badge/version-1.17.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -15,7 +15,45 @@ SearchSwitch is a customizable Chrome extension that transforms the default new 
 Switch between search engines, AI assistants and online services directly from a single search bar.
 SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
 
-## ✨ What’s new in 1.16.0
+## ✨ What’s new in 1.17.0
+
+### ✨ 1.17.0 refinements
+
+Suggestions now open above floating widgets. The tagline adjusts its text colour to the background, including uploaded images and moving wallpapers. Steam uses the official store favicon, bundled locally.
+
+A valid one-time promo code also unlocks **New Year 2026** outside the December event. Use **Settings → General → Enter promo code** at the bottom of the page, then choose the wallpaper in **Wallpaper**. Redemption is checked locally per browser profile. A profile that already owns the wallpaper cannot redeem it again.
+
+### 🔎 Search as you type
+
+Start typing for local suggestions from built-in phrases, enabled service names and shortcut names. Use ↑ and ↓ to highlight a suggestion, Enter to submit or Escape to dismiss. SearchSwitch sends no keystrokes to a suggestion service. Chrome remains the default search option.
+
+Under **Settings → General**, turn suggestions and recent searches on or off independently. Recent searches are off by default. When enabled, the last 20 distinct regular queries of up to 256 characters stay on this device. Focus the empty field to see recent searches. Clear the list or switch it off to erase it. Private searches skip both features.
+
+### 🎄 New Year 2026
+
+Click the tree in the lower right on seven different days in December 2026. A daily wish appears and is read aloud if speech synthesis is available. The tree extends above accumulating snow. Hide it in **New Year mode**.
+
+On **31 December 2026**, click the tree after collecting all seven wishes. If that day brings your seventh wish, click again to light the tree. The yellow **Limited** badge marks your new winter landscape in **Wallpaper**. The sun and moon move with local time. The event closes at midnight as 1 January begins.
+
+### 🌱 Spring Forest
+
+Before **1 June 2027**, enable rain, thunderstorm, snow and snow accumulation together. Set all six sliders for drop and snowflake count, size and speed to their maximum values. The lightning interval and sound do not matter.
+
+Select **Spring Forest** in **Wallpaper**. It follows current conditions for your forecast city, independently of time of day. With the widget off, selecting the wallpaper asks for confirmation before using Open-Meteo. Without a city or forecast, the forest shows a neutral sky. Both earned wallpapers remain available after their deadlines.
+
+### 🔑 Take your settings with you
+
+Open **General → Transfer settings → Generate key**. Copy the selected text or download the key as a TXT file. Large keys are available by download. On the other device, paste the text or select the file and choose **Load settings**.
+
+The key includes preferences, cities, shortcuts, custom services, uploaded media, event progress and earned wallpapers. It excludes recent queries. Keep this unencrypted key private and import only trusted copies. Loading replaces settings. Save a backup first.
+
+### 🎮 Steam
+
+Enable **Steam** under **Search engines** to search the Steam store. It starts hidden for new and existing users.
+
+No additional extension permissions.
+
+## 1.16.0
 
 ### 🌧️ Rain and lightning
 
@@ -147,7 +185,7 @@ The magnifying glass and blue arrows now wear a small Santa hat. With snow enabl
 
 ### 🎨 Settings and accent colour
 
-Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Interface**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.16.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
+Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Interface**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.17.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
 
 ### 📷 Drop or paste files
 
@@ -289,6 +327,7 @@ YouTube| Video Search
 Wikipedia| Encyclopedia
 Ozon| Shopping
 Kinopoisk| Film and TV
+Steam| Game store
 Spotify| Music
 Apple Music| Music
 Yandex Music| Music
@@ -421,7 +460,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -445,3 +484,4 @@ Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. 
 Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](icons/flags-LICENSE.md).
 
 See [service icon sources](logos/services/SOURCES.md) for attribution.
+
