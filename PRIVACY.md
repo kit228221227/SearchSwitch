@@ -162,3 +162,4 @@ Please avoid including personal or sensitive information in public issue reports
 SearchSwitch © 2026
 One bar. Any search.
 
+
