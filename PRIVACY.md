@@ -1,5 +1,5 @@
 SearchSwitch — Privacy Policy
-Last updated: December 20, 2026
+Last updated: December 22, 2026
 
 1. General Information
    
@@ -20,6 +20,7 @@ SearchSwitch uses local browser storage to retain:
 - Custom search engine names, URLs and icons.
 - Website shortcuts, folder names, folder assignments, icon shapes and icons. Uploaded animated shortcut GIFs stay in IndexedDB alongside a static preview in settings. Replacing an animated icon or deleting its shortcut removes the corresponding GIF after the settings update succeeds.
 - Custom service names, HTTPS links and optional static icons.
+- Personal calendar dates and titles, calendar display preferences and static folder covers. The extension calculates selected holidays locally from your region. It does not access external calendars.
 - Widget positions, visual privacy switches, the selected service catalogue and the order and visibility of its links.
 - Region, time zone, display formats, clock and weather preferences, the main and optional separate forecast city names and their coordinates rounded to two decimal places. A local forecast cache stores the latest response and uses it for up to 30 minutes.
 - Custom tab icons, service order, wallpapers and background preferences.
@@ -56,6 +57,8 @@ Other Online Services
 - Wikipedia
 - Ozon
 - Kinopoisk
+- Steam
+- VK Music
 - Spotify
 - Apple Music
 - Yandex Music
@@ -79,7 +82,7 @@ Hiding the forecast city and blurring location or website fields are visual prot
 
 Region and Weather
 
-The initial region is derived locally from the browser locale. SearchSwitch does not use IP geolocation or request device location. Selecting Find in either city form sends the typed city name and interface language to Open-Meteo's geocoding service, even if the forecast is off. General searches include the selected country code. The optional weather city search covers all countries. City results use GeoNames data. Once a city is selected and Weather is enabled, SearchSwitch sends its rounded coordinates and the chosen time zone to api.open-meteo.com for the forecast. This service can see the connection IP address. See https://open-meteo.com/en/terms for its data practices. Turning off Weather stops forecast requests and clears the local forecast cache. Changing the region clears the General city. The optional weather city remains saved. Automatic location uses the General city, and disabling it uses only the separate weather city.
+The initial region is derived locally from the browser locale. SearchSwitch does not use IP geolocation or request device location. Selecting Find in either city form sends the typed city name and interface language to Open-Meteo's geocoding service, even if the forecast is off. General searches include the selected country code. The optional weather city search covers all countries. City results use GeoNames data. Once a city is selected and Weather or the Spring Forest wallpaper is enabled, SearchSwitch sends its rounded coordinates and the chosen time zone to api.open-meteo.com for the forecast. This service can see the connection IP address. See https://open-meteo.com/en/terms for its data practices. To stop forecast requests, switch away from Spring Forest and disable Weather. Changing the region clears the General city. The optional weather city remains saved. Automatic location uses the General city, and disabling it uses only the separate weather city.
 
 Voice Input and Local Conversations
 
@@ -127,8 +130,14 @@ Incognito mode does not guarantee anonymity from external websites, search provi
 8. Data Retention and Deletion
    
 Local settings remain in browser storage until changed, removed or cleared.
+Reset all settings removes your saved settings, local searches, calendar events, shortcuts, uploads and cached forecast. It keeps the unlock status of both Limited wallpapers. Previously exported copies are independent.
+
 Uninstalling SearchSwitch normally removes its locally stored extension data.
-SearchSwitch does not maintain its own search history database.
+Recent searches are off by default. If enabled, up to 20 distinct submitted regular queries of up to 256 characters are kept in local extension storage for suggestions. Clear searches or disable the feature in General to erase them. Private searches bypass this list. Suggestions are generated locally from bundled words, provider names, shortcut names and optionally this list.
+
+The extension stores December wish days and wallpaper awards locally. Promo codes are checked locally. Only the wallpaper unlock is saved. Clicking the tree uses browser speech synthesis for a bundled message. An installed local voice is preferred. The browser may use an online voice if no suitable local voice is available. No microphone is needed.
+
+An optional transfer key holds unencrypted preferences including city coordinates, URLs, custom search templates, uploaded media, folder covers, calendar events, wish progress and awards. Recent queries are excluded. Export and import run locally. Keep key files and clipboard copies private. Imported settings can enable network features including weather and change the selected search service. Only import a trusted key.
 Browser history and information retained by third-party services are managed separately and may need to be deleted through the browser or the relevant service.
 
 9. Limited Use
@@ -152,3 +161,4 @@ https://github.com/kit228221227/SearchSwitch/issues
 Please avoid including personal or sensitive information in public issue reports.
 SearchSwitch © 2026
 One bar. Any search.
+
