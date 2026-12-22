@@ -2,7 +2,7 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.17.0-blue)
+![Version](https://img.shields.io/badge/version-1.18.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -15,7 +15,33 @@ SearchSwitch is a customizable Chrome extension that transforms the default new 
 Switch between search engines, AI assistants and online services directly from a single search bar.
 SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
 
-## ✨ What’s new in 1.17.0
+## ✨ What’s new in 1.18.0
+
+### 📅 Your week on the new tab
+
+Enable **Settings → Widgets → Calendar** and choose one to seven upcoming dates. Pick the weekdays you want to see. For example, select five days and turn off Saturday and Sunday for a workweek view. Today's date is highlighted when included. Drag the calendar using the widget layout editor.
+
+The calendar follows your region and time zone. It marks New Year's Day and selected fixed-date celebrations for all 20 supported regions. It does not list every public holiday or substitute day off. Event and holiday markers appear next to the relevant dates. The optional New Year theme adds a snowflake and seasonal colours. All three widgets follow the extension theme and respect the clock colour override.
+
+Enter a date and title under **Widgets** to add an event. Use **Delete** next to an event to remove it. Hiding the widget keeps your events. They stay local and are included in settings transfers.
+
+### 📁 Folder previews and icons
+
+Folders show the first nine shortcuts in their current order. Right-click a folder, press **Shift + F10** on it or choose **Edit** beside its name under **Shortcuts**. Rename it or choose, paste or drop an image up to 10 MB for a static cover. Restore the default to show the preview grid again.
+
+### 🔎 Search controls and VK Music
+
+**Search suggestions** is now in **Settings → Search engines**. Recent searches remain a separate control under **General**. Existing choices are preserved.
+
+Enable **VK Music** under **Search engines** to open VK audio search. It is hidden on new installs and upgrades. VK may require sign-in before displaying results.
+
+### ↩️ Reset settings
+
+At the bottom of **General**, choose **Reset all settings**. Read the warning and wait ten seconds before confirming. Cancelling leaves everything in place. Reset removes preferences, recent searches, events, shortcuts, custom providers and uploaded files. Earned Limited wallpapers stay unlocked. Save a private transfer key first if you need a backup.
+
+No new Chrome permissions.
+
+## 1.17.0
 
 ### ✨ 1.17.0 refinements
 
@@ -27,7 +53,7 @@ A valid one-time promo code also unlocks **New Year 2026** outside the December 
 
 Start typing for local suggestions from built-in phrases, enabled service names and shortcut names. Use ↑ and ↓ to highlight a suggestion, Enter to submit or Escape to dismiss. SearchSwitch sends no keystrokes to a suggestion service. Chrome remains the default search option.
 
-Under **Settings → General**, turn suggestions and recent searches on or off independently. Recent searches are off by default. When enabled, the last 20 distinct regular queries of up to 256 characters stay on this device. Focus the empty field to see recent searches. Clear the list or switch it off to erase it. Private searches skip both features.
+Turn suggestions on or off under **Settings → Search engines** and manage recent searches separately under **General**. Recent searches are off by default. When enabled, the last 20 distinct regular queries of up to 256 characters stay on this device. Focus the empty field to see recent searches. Clear the list or switch it off to erase it. Private searches skip both features.
 
 ### 🎄 New Year 2026
 
@@ -185,7 +211,7 @@ The magnifying glass and blue arrows now wear a small Santa hat. With snow enabl
 
 ### 🎨 Settings and accent colour
 
-Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Interface**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.17.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
+Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Interface**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.18.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
 
 ### 📷 Drop or paste files
 
@@ -230,7 +256,7 @@ Click the camera and preview a JPEG, PNG or WebP up to 10 MB. Only **Send to Goo
 
 ### 🎧 Music search
 
-Enable Spotify, Apple Music or Yandex Music under Search services. All three are initially hidden, including on upgrade. SearchSwitch opens the service’s search page. Playback and availability depend on the service and region.
+Enable VK Music, Spotify, Apple Music or Yandex Music under Search engines. All four are initially hidden, including on upgrade. SearchSwitch opens the service’s search page. Playback and availability depend on the service and region.
 
 ### ⚙️ Settings
 
@@ -328,6 +354,7 @@ Wikipedia| Encyclopedia
 Ozon| Shopping
 Kinopoisk| Film and TV
 Steam| Game store
+VK Music| Music
 Spotify| Music
 Apple Music| Music
 Yandex Music| Music
@@ -460,7 +487,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -484,4 +511,3 @@ Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. 
 Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](icons/flags-LICENSE.md).
 
 See [service icon sources](logos/services/SOURCES.md) for attribution.
-
