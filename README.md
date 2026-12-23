@@ -2,20 +2,42 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.19.0-blue)
+![Version](https://img.shields.io/badge/version-1.20.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
 ![Price](https://img.shields.io/badge/price-Free-success)
 
 
+[Download 1.20.0 for Chrome](https://github.com/kit228221227/SearchSwitch/releases/download/v1.20.0/SearchSwitch-1.20.0.zip) · [Release notes](releases/1.20.0.md) · [Privacy policy](PRIVACY.md)
+
 ## About SearchSwitch
 
-SearchSwitch is a customizable Chrome extension that transforms the default new tab page into a modern, minimalist and personalized search experience.
-Switch between search engines, AI assistants and online services directly from a single search bar.
-SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
+SearchSwitch puts web search, AI assistants and online services in one search bar on your Chrome new tab. Pick a provider for each query, organize shortcuts into folders and customize your page with widgets, music and animated wallpapers.
 
-## ✨ What’s new in 1.19.0
+## ✨ What’s new in 1.20.0
+
+### 🌕 Activate once, keep your wallpaper offline
+
+Open **Settings → General → Enter promo code** and enter a Luna code while online. The server accepts the first successful claim. A signed receipt lets SearchSwitch display that edition offline. If the connection drops during activation, enter the same code again in the same profile.
+
+### 🔑 Save your recovery key
+
+After activation, open **Luna recovery keys** in the promo dialog. Keep a private copy of each key before uninstalling or changing profiles. To restore an edition on another device, enter its recovery key in the same field while online. Anyone with that key can restore the wallpaper. Keep it separate from the settings transfer key.
+
+Resetting preferences keeps the receipts. Exported settings exclude the receipts, recovery keys and installation identifier. Old settings files cannot unlock Luna editions. Existing seasonal Limited wallpapers keep their previous behaviour.
+
+### 📦 Upgrading from 1.19.0
+
+Earlier versions used local flags and could not establish global ownership. If you already have a legacy edition, use the recovery key issued by the maintainer, or redeem your original code if it is still unclaimed. Old builds remain offline and cannot be remotely revoked.
+
+### 🔒 Privacy
+
+Luna contacts the SearchSwitch service on Cloudflare only during activation or recovery. It uses a random installation identifier. No account, payment details, email address, search query or location is needed. The service does not collect donations. Blocking a code stops future redemption or recovery. Existing offline receipts continue to work.
+
+No new Chrome permissions.
+
+## 1.19.0
 
 ### 🌕 Luna · Eleven numbered editions
 
@@ -23,7 +45,7 @@ Each private code unlocks one palette, numbered **1/10 through 10/10** or **0/10
 
 A 4096 × 2048 lunar map wraps around a shaded sphere. The illuminated fraction follows an approximate lunar model. The Moon's position is projected into the visible wallpaper using the forecast city's coordinates, or a geocentric view when no city is set. The composition keeps the Moon visible even below the horizon. Position updates once a minute while the tab is visible. This is a decorative sky, not a precision sky chart.
 
-Unlocks survive settings reset and travel with your private transfer key. Redemption is local to each profile. There is no global redemption server or protection against sharing codes or exported unlocks.
+Version 1.19.0 used profile-local redemption. Since 1.20.0, use the separate Luna recovery key for each edition.
 
 ### ⭐ Independent bookmarks bar
 
@@ -101,7 +123,7 @@ Select **Spring Forest** in **Wallpaper**. It follows current conditions for you
 
 Open **General → Transfer settings → Generate key**. Copy the selected text or download the key as a TXT file. Large keys are available by download. On the other device, paste the text or select the file and choose **Load settings**.
 
-The key includes preferences, cities, shortcuts, custom services, uploaded media, event progress and earned wallpapers. It excludes recent queries. Keep this unencrypted key private and import only trusted copies. Loading replaces settings. Save a backup first.
+The key includes preferences, cities, shortcuts, custom services, uploaded media, event progress and seasonal awards. It excludes recent queries and Luna licences. Keep this unencrypted key private and import only trusted copies. Loading replaces settings. Save a backup first.
 
 ### 🎮 Steam
 
@@ -241,7 +263,7 @@ The magnifying glass and blue arrows now wear a small Santa hat. With snow enabl
 
 ### 🎨 Settings and accent colour
 
-Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Interface**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.19.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
+Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Interface**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.20.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
 
 ### 📷 Drop or paste files
 
@@ -434,8 +456,9 @@ Organize search services according to your preferences.
 5. Navigate to chrome://extensions/.
 6. Enable Developer Mode.
 7. Click Load unpacked.
-8. Select the folder containing manifest.json.
+8. Select the extracted `SearchSwitch` folder containing `manifest.json`.
 9. Open a new tab.
+
 [Download SearchSwitch](https://github.com/kit228221227/SearchSwitch/releases/latest)
 SearchSwitch is currently distributed through GitHub. Chrome Web Store availability is planned for the future.
 
@@ -517,7 +540,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.20.0 — One-time Luna codes](releases/1.20.0.md) · [SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -541,4 +564,3 @@ Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. 
 Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](icons/flags-LICENSE.md).
 
 See [service icon sources](logos/services/SOURCES.md) for attribution.
-

@@ -1,0 +1,6 @@
+/SearchSwitch-*-private.txt
+/SearchSwitch-*.zip
+/updated/**/SearchSwitch-*.zip
+
+# Deployment tools and private Luna provisioning data stay local.
+/server/

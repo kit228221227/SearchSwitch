@@ -109,5 +109,9 @@ If a browser, network, login or microphone is unavailable, state what could not 
 - Read existing repository conventions first. Use a task branch / pull request for changes where available; do not force-push, rewrite history, merge, publish a release or submit to the Chrome Web Store without maintainer approval.
 - Do not bump versions for documentation-only changes unless requested. For a requested release use consistent `MAJOR.MINOR.PATCH` versioning (major: breaking change; minor: new feature; patch: fixes), synchronize manifest and release documentation, and describe all user-visible changes.
 - Keep source archives and Store packages distinct. For a Store ZIP, put `manifest.json` directly at archive root, include required runtime files/assets, and exclude `.git`, developer instructions, tests, secrets and unnecessary development files. Verify archive contents. Do not commit generated ZIPs to the source root unless requested.
+- For every version, provide a SearchSwitch-MAJOR.MINOR.PATCH.zip copy with the extension folder in chat. Preserve the original project and exclude unrelated files and secrets.
+- For every version, update the main README.md and README.txt and write a separate GitHub release description in releases/MAJOR.MINOR.PATCH.md. Include links to both descriptions in the handoff.
 - Update documentation for changed behavior; never overwrite the maintainer's edited privacy policy with an older copy.
 - At handoff summarize what changed, affected files, checks run and outcomes, remaining issues, and manual testing needed. If asked only to audit or plan, do not edit the project.
+
+- When the maintainer requests a new service, ask immediately for permission to download its official logo. Bundle approved assets locally and verify each service has an icon before packaging updates.

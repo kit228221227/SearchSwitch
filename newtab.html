@@ -5,38 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Новая вкладка</title>
 <link rel="stylesheet" href="style.css">
+<link id="tabIcon" rel="icon" href="icons/32.png">
 </head>
 <body>
+<div class="storage-warning" role="alert" hidden><span></span> <button type="button">Перезагрузить</button></div>
 <div id="pageBackground" class="page-background" aria-hidden="true"></div>
+<div id="motionLayer" aria-hidden="true"></div>
+<canvas id="landscape" hidden aria-hidden="true"></canvas>
 <div class="page-overlay" aria-hidden="true"></div>
 
+<button type="button" id="wishTree" hidden aria-label="Пожелание дня"><span>★</span><i></i></button>
+<div id="awardNotice" role="status" hidden></div>
+<div id="snowBank" aria-hidden="true" hidden></div>
+<div id="rain" aria-hidden="true" hidden>
+  <div id="lightning" hidden>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M56 -1 49 10 51 12 38 25 43 24 31 39 36 38 26 52 33 49 17 70 21 68 9 86 13 84 4 100"/>
+      <path class="forks" d="M38 25 29 28 24 37 15 42 M31 39 44 43 50 53 60 57 67 72 M50 53 60 51 73 58 M49 10 65 15 71 24 82 29 95 43 M17 70 9 73 0 84"/>
+    </svg>
+  </div>
+</div>
+<div id="snow" aria-hidden="true" hidden></div>
+<nav id="bookmarkBar" hidden aria-label="Закладки"></nav>
+<div id="bookmarkPopup" popover></div>
+<dialog id="bookmarkEditor">
+  <form class="stack" id="bookmarkForm">
+    <h2>Закладки</h2>
+    <input id="bookmarkName" maxlength="160" placeholder="Название" aria-label="Название">
+    <input id="bookmarkUrl" type="url" required placeholder="https://" aria-label="URL">
+    <select id="bookmarkParent" aria-label="Папка"></select>
+    <button class="primary" type="submit">Сохранить</button>
+    <button class="secondary" type="button" data-close="bookmarkEditor">Отмена</button>
+  </form>
+</dialog>
 <header>
   <a id="brandLink" class="brand brand-link" href="https://github.com/kit228221227/SearchSwitch" target="_blank" rel="noopener noreferrer" aria-label="Открыть GitHub проекта SearchSwitch">
     <img src="icons/32.png" alt="SearchSwitch">
     <span>SearchSwitch</span>
   </a>
+  <div id="clockCorner"></div>
+  <button id="servicesOpen" class="quiet" popovertarget="servicesPanel" aria-label="Сервисы" title="Сервисы" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="5" r="1.25"/><circle cx="5" cy="12" r="1.25"/><circle cx="5" cy="19" r="1.25"/><circle cx="12" cy="5" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="12" cy="19" r="1.25"/><circle cx="19" cy="5" r="1.25"/><circle cx="19" cy="12" r="1.25"/><circle cx="19" cy="19" r="1.25"/></svg>
+  </button>
+  <nav id="servicesPanel" popover aria-label="Сервисы">
+    <div id="serviceGrid"></div>
+    <button class="secondary" id="configureServices">Настройки</button>
+  </nav>
   <button class="quiet settings-button" id="settingsOpen" title="Настройки" aria-label="Настройки">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8 3.5 1-2-2-3-2.2.3-1.6-.9-.8-2.1h-3.8l-.8 2.1-1.6.9L6 7l-2 3 1 2-1 2 2 3 2.2-.3 1.6.9.8 2.1h3.8l.8-2.1 1.6-.9L19 17l2-3-1-2Z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path transform="rotate(0 12 12)" d="M10.5 4.5V2.6Q12 2.2 13.5 2.6V4.5"/><path transform="rotate(45 12 12)" d="M10.5 4.5V2.6Q12 2.2 13.5 2.6V4.5"/><path transform="rotate(90 12 12)" d="M10.5 4.5V2.6Q12 2.2 13.5 2.6V4.5"/><path transform="rotate(135 12 12)" d="M10.5 4.5V2.6Q12 2.2 13.5 2.6V4.5"/><path transform="rotate(180 12 12)" d="M10.5 4.5V2.6Q12 2.2 13.5 2.6V4.5"/><path transform="rotate(225 12 12)" d="M10.5 4.5V2.6Q12 2.2 13.5 2.6V4.5"/><path transform="rotate(270 12 12)" d="M10.5 4.5V2.6Q12 2.2 13.5 2.6V4.5"/><path transform="rotate(315 12 12)" d="M10.5 4.5V2.6Q12 2.2 13.5 2.6V4.5"/></svg>
     <span>Настройки</span>
   </button>
 </header>
 
+<div id="floatingWidgets"></div>
+<div id="layoutTools" hidden>
+  <button id="resetLayout" type="button">Сбросить</button>
+  <button id="cancelLayout" type="button">Закрыть</button>
+  <button class="primary" id="saveLayout" type="button">Сохранить</button>
+</div>
 <main>
+  <div id="clockCenter">
+    <div id="clockWidget" role="group" aria-label="Часы" hidden><time id="clockDigits"></time><div id="clockDate"></div></div>
+  </div>
+  <div id="calendarCenter"><section id="calendarWidget" aria-label="Календарь" hidden></section></div>
+  <div id="weatherCenter"></div>
+  <section id="weatherWidget" aria-label="Погода" hidden>
+    <div class="weather-head"><button type="button" id="weatherCity"></button><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo ↗</a></div>
+    <div id="forecast"></div>
+  </section>
   <div class="hero">
     <div id="heroVisual" class="hero-visual"></div>
     <p id="tagline">Одна строка. Любой поиск.</p>
   </div>
 
-  <div class="search-area">
+  <div class="search-area" id="searchArea">
+    <div id="queryOptions" popover="manual" role="listbox" hidden></div>
     <form id="searchForm" class="searchbar" role="search">
       <svg class="searchicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-      <input id="query" type="text" autocomplete="off" placeholder="Поиск в Google" aria-label="Поисковый запрос" spellcheck="false">
+      <input id="query" role="combobox" aria-controls="queryOptions" aria-expanded="false" aria-autocomplete="list" type="text" autocomplete="off" placeholder="Поиск через Chrome" aria-label="Поисковый запрос" spellcheck="false">
       <span class="separator"></span>
       <button type="button" class="engine-button" id="engineToggle" aria-label="Выбрать поисковую систему" aria-expanded="false" aria-controls="engineMenu">
         <span id="engineMark" class="mark"></span>
-        <span id="engineName">Google</span>
+        <span id="engineName">Chrome</span>
         <svg id="privateMark" viewBox="0 0 24 24" hidden aria-label="Инкогнито"><path d="M3 11h18M6 11l2-7h8l2 7M10 15h4"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <button id="photo" type="button" class="quiet" title="Поиск по фото" aria-label="Поиск по фото" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+      <button type="button" class="quiet" id="voice" title="Голосовой ввод" aria-label="Голосовой ввод" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
       </button>
       <button type="submit" class="go" title="Найти" aria-label="Найти"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
     </form>
@@ -45,13 +101,13 @@
   </div>
 
   <div class="shortcuts" id="shortcuts"></div>
-  <p class="hint" id="bottomHints"><kbd>Alt</kbd> + <kbd>↓</kbd> выбрать поиск <span>·</span> <kbd>Enter</kbd> найти</p>
+  <p class="hint" id="bottomHints"><kbd>Alt</kbd> · <kbd>↑ ↓</kbd> выбрать поиск <span>·</span> <kbd>Enter</kbd> найти</p>
 </main>
 
 <div id="engineMenu" class="menu" hidden inert>
   <div class="menu-top">
     <label class="switch-row">
-      <span class="private-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18M6 11l2-7h8l2 7M10 15h4"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>Инкогнито запроса</span>
+      <span class="private-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18M6 11l2-7h8l2 7M10 15h4"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>инкогнито запрос</span>
       <input id="incognito" class="switch" type="checkbox" role="switch">
     </label>
   </div>
@@ -62,41 +118,272 @@
   <button id="manageEngines" class="manage-engines" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="17" r="2"/></svg>Настроить поисковики</button>
 </div>
 
-<dialog id="settings">
-  <div class="dialog-head"><h2>Настройки</h2><button class="quiet close" data-close="settings" aria-label="Закрыть">×</button></div>
+<canvas id="spectrum" width="960" height="90" hidden aria-hidden="true"></canvas>
+<button id="resumeMusic" hidden class="secondary" type="button">Включить музыку</button>
+<dialog id="photoDialog" aria-labelledby="photoTitle">
+  <div class="dialog-head"><h2 id="photoTitle">Google Lens</h2><button class="quiet close" data-close="photoDialog" aria-label="Закрыть">×</button></div>
+  <button id="pickPhoto" type="button" class="secondary">Выбрать файл</button>
+  <input hidden id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Поиск по фото">
+  <p class="setting-help">JPG · PNG · WebP ≤ 10 MB</p>
+  <img id="photoPreview" alt="" hidden>
+  <p role="alert" id="photoError"></p>
+  <form id="lensForm" method="post" enctype="multipart/form-data" action="https://lens.google.com/v3/upload">
+    <input id="photoData" name="encoded_image" hidden type="file">
+    <button class="primary" id="sendPhoto" disabled>Отправить в Google Lens</button>
+  </form>
+</dialog>
+<dialog id="voiceDialog" aria-labelledby="voiceHeading">
+  <div class="dialog-head"><h2 id="voiceHeading">Голосовой ввод</h2><button class="quiet close" id="voiceClose" aria-label="Закрыть">×</button></div>
+  <p class="setting-help">Chrome может отправлять аудио в облако. Проверь текст перед отправкой.</p>
+  <button class="primary" id="dictate"></button>
+  <p id="voiceStatus" role="status"></p>
+  <section id="assistantBox" hidden>
+    <button class="secondary" id="assistantLink" type="button"></button>
+    <p class="setting-help" id="assistantHelp">Говори до 30 секунд. Ответ озвучивается на устройстве. Закрой окно, чтобы завершить разговор.</p>
+    <p role="status" id="assistantReply"></p>
+  </section>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<div class="storage-warning" role="alert" hidden><span></span> <button type="button">Перезагрузить</button></div>
+  <div class="dialog-head">
+    <button id="settingsBack" type="button" class="quiet" aria-label="Назад" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="settingsTitle">Настройки</h2>
+    <button class="quiet close" data-close="settings" aria-label="Закрыть">×</button>
+  </div>
+  <div id="settingsIndex">
 
-  <h3 class="section-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg><span>Основные</span></h3>
-  <div class="setting"><label for="theme" class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg><span>Режим интерфейса</span></label><select id="theme"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option><option value="oled">OLED — чёрная</option></select></div>
-  <div class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="m10 11 4 1-4 1z"/></svg><span>Официальные темы Chrome</span></span><button id="openChromeThemes" class="secondary inline-button" type="button">Открыть</button></div>
-  <div class="setting"><label for="defaultEngine" class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg><span>Основной поиск</span></label><select id="defaultEngine"></select></div>
-  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13c5-8 11-8 16 0"/><path d="M12 7v10"/></svg><span>Запоминать последний поисковик</span></span><input id="remember" class="switch" type="checkbox" role="switch"></label>
-  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M7 10h4M7 14h7"/></svg><span>Показывать ярлыки</span></span><input id="showShortcuts" class="switch" type="checkbox" role="switch"></label>
-  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M9 6H6v3M15 18h3v-3"/></svg><span>Показывать подсказки снизу</span></span><input id="showHints" class="switch" type="checkbox" role="switch"></label>
-  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>Анимации интерфейса</span></span><input id="animations" class="switch" type="checkbox" role="switch"></label>
-  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c2-4 6-8 16-8"/><path d="M4 8c2 4 6 8 16 8"/></svg><span>Прозрачность интерфейса</span></span><input id="transparency" class="switch" type="checkbox" role="switch"></label>
+  <button type="button" class="prefs section-heading" style="--tile:#737985" aria-controls="generalPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg><span>Основные</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#8551dc" aria-controls="appearancePage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 3v18m3-16v14m3-12v10"/></svg><span>Интерфейс</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#2868d9" aria-controls="providersPage" id="visibilityHeading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><span>Поисковые системы</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#ef8b21" aria-controls="customProvidersPage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>Свои поисковые системы</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#7056dd" aria-controls="linksPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Ярлыки</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#0298bc" aria-controls="widgetsPage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>Виджеты</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#4775ec" aria-controls="servicesPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Сервисы</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#e94a60" aria-controls="audioPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 9l11-3M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Музыка</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#219969" aria-controls="backgroundPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l5-5 4 4 4-6 5 7M7 8h1"/></svg><span>Обои</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#2583e6" aria-controls="winterPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg><span>Новогодний режим</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#06a981" aria-controls="privacyPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11Q4 18 4 11V5zM9 12l2 2 4-5"/></svg><span>Конфиденциальность</span></button>
+  <a class="support section-heading" href="https://github.com/kit228221227/SearchSwitch/issues" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-5M3 12h4v6H3zM21 12h-4v6h4z"/></svg><span>Техническая поддержка</span> ↗</a>
+  <p class="privacy">Настройки хранятся на устройстве. Пользовательские фоны автоматически уменьшаются перед сохранением, чтобы не перегружать хранилище. Запрос отправляется выбранному поисковику только после нажатия Enter или стрелки.</p>
+  <div class="order-tools">
+    <button id="resetSectionOrder" class="secondary" type="button" hidden>По умолчанию</button>
+    <button id="editOrder" type="button" class="secondary" hidden aria-pressed="false" aria-label="Порядок разделов" title="Порядок разделов">✎</button>
+  </div>
+  <button type="button" id="version" class="privacy">SearchSwitch 1.20.0</button>
+  </div>
+  <section class="prefs-body" id="generalPage" aria-labelledby="generalPageTitle" hidden>
+    <h3 id="generalPageTitle">Основные</h3>
+    <label class="setting"><span>Недавние запросы (локально)</span><input id="rememberQueries" class="switch" type="checkbox" role="switch"></label>
+    <button class="secondary" type="button" id="clearQueries">Очистить запросы</button>
+    <details id="transfer"><summary>Перенос настроек</summary>
+      <p class="privacy">Ключ содержит личные данные и файлы. Не публикуйте его. Загрузка заменит настройки.</p>
+      <textarea id="transferText" aria-label="Ключ настроек" spellcheck="false"></textarea>
+      <button type="button" class="secondary" id="generateKey">Создать ключ</button>
+      <button type="button" class="secondary" id="saveKey" hidden>Скачать</button>
+      <input type="file" id="keyFile" accept=".txt">
+      <button type="button" class="secondary" id="loadKey">Загрузить настройки</button>
+      <p id="transferStatus" role="status"></p>
+    </details>
+    <label class="setting" id="developerRow" hidden><span>Режим разработчика</span><input id="developerMode" type="checkbox" class="switch" role="switch"></label>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Язык</span></span><select id="language"></select></label>
+    <label class="setting"><span>Регион</span><select id="region"></select></label>
+    <label class="setting"><span>Часовой пояс</span><select id="timeZone"></select></label>
+    <label class="setting"><span>Время</span><select id="timeFormat"></select></label>
+    <label class="setting"><span>Дата</span><select id="dateFormat"></select></label>
+    <label class="setting"><span>Числа</span><select id="numberFormat"></select></label>
+    <label class="setting"><span>Температура</span><select id="temperature"></select></label>
+    <form id="cityForm">
+      <label for="cityInput">Город</label>
+      <div class="city-row"><input id="cityInput" required minlength="2" maxlength="70" autocomplete="off"><button type="submit" class="primary">Найти</button></div>
+      <small>Open-Meteo · GeoNames</small>
+      <div id="cityResults" role="status"></div>
+    </form>
+    <button id="openPromo" type="button" class="secondary">Ввести промокод</button>
+    <button id="openReset" type="button" class="secondary">Сбросить все настройки</button>
+  </section>
+  <section class="prefs-body" id="widgetsPage" aria-labelledby="widgetsPageTitle" hidden>
+    <h3 id="widgetsPageTitle">Виджеты</h3>
+    <button class="primary" type="button" id="editLayout">Изменить положение</button>
+    <label class="setting"><span>Календарь</span><input id="calendarEnabled" type="checkbox" class="switch" role="switch"></label>
+    <div id="calendarControls" hidden>
+      <label class="setting"><span>Количество дней</span><select id="calendarDays"></select></label>
+      <div id="calendarWeekdays" role="group" aria-label="Дни недели"></div>
+      <label class="setting"><span>Новогоднее оформление</span><input id="calendarWinter" type="checkbox" class="switch" role="switch"></label>
+      <form class="stack" id="eventForm">
+        <input id="eventDate" type="date" required min="1000-01-01" max="9999-12-31" aria-label="Дата">
+        <input id="eventName" required maxlength="100" placeholder="Название события" aria-label="Название события">
+        <button type="submit" class="secondary">Добавить событие</button>
+      </form>
+      <div id="eventList"></div>
+    </div>
+    <label class="setting"><span>Часы</span><input class="switch" type="checkbox" role="switch" id="clockEnabled"></label>
+    <label class="setting"><span>Вытянутые цифры</span><input class="switch" type="checkbox" role="switch" id="tallClock"></label>
+    <label class="setting"><span>Рядом с логотипом</span><input class="switch" type="checkbox" role="switch" id="cornerClock"></label>
+    <label class="setting"><span>Цвет часов</span><input type="color" id="clockColor"></label>
+    <button type="button" class="secondary" id="resetClockColor">Сбросить</button>
+    <label class="setting"><span>Погода</span><input class="switch" type="checkbox" role="switch" id="weatherEnabled"></label>
+    <label class="setting"><span>Авто адрес</span><input id="autoAddress" type="checkbox" class="switch" role="switch" aria-controls="weatherLocationForm"></label>
+    <button class="secondary" id="editCity" type="button">Основные</button>
+    <form id="weatherLocationForm" hidden>
+      <label for="weatherLocationInput">Город</label>
+      <div class="city-row"><input id="weatherLocationInput" required minlength="2" maxlength="70" autocomplete="off"><button type="submit" class="primary">Найти</button></div>
+      <div id="weatherLocationResults" role="status"></div>
+    </form>
+    <label class="setting"><span>Положение</span><select id="weatherSide"><option value="center">По центру</option><option value="left">Слева</option><option value="right">Справа</option></select></label>
+    <label class="setting"><span>Скрыть город в прогнозе</span><input id="hideCity" class="switch" type="checkbox" role="switch"></label>
+    <label class="setting"><span>Дней</span><select id="forecastDays"></select></label>
+    <label class="setting"><span>Ветер</span><input class="switch" type="checkbox" role="switch" id="showWind"></label>
+    <label class="setting"><span>Вероятность осадков</span><input class="switch" type="checkbox" role="switch" id="showRain"></label>
+    <label class="setting"><span>Минимальная температура</span><input class="switch" type="checkbox" role="switch" id="showLow"></label>
+    <p class="privacy">Open-Meteo · GeoNames</p>
+  </section>
+  <section class="prefs-body" id="servicesPage" aria-labelledby="servicesPageTitle" hidden>
+    <h3 id="servicesPageTitle">Сервисы</h3>
+    <label class="setting"><span>Сервисы</span><input id="servicesEnabled" class="switch" type="checkbox" role="switch"></label>
+    <label class="setting"><span>Сервисы</span><select id="suite"><option value="google">Google</option><option value="yandex">Яндекс</option><option value="apple">Apple</option><option value="mixed">Кастом</option></select></label>
+    <p class="setting-help">Перетаскивай или нажимай ↑ и ↓</p>
+    <button class="primary" type="button" id="addService" hidden>Добавить сервис</button>
+    <div id="serviceRows"></div>
+    <button class="secondary" id="resetServices" type="button">Сбросить</button>
+  </section>
+  <section class="prefs-body" id="privacyPage" aria-labelledby="privacyPageTitle" hidden>
+    <h3 id="privacyPageTitle">Конфиденциальность</h3>
+    <label class="setting"><span>Скрыть город в прогнозе</span><input id="privacyCity" class="switch" type="checkbox" role="switch"></label>
+    <label class="setting"><span>Размыть местоположение в настройках</span><input id="blurCity" class="switch" type="checkbox" role="switch"></label>
+    <label class="setting"><span>Размыть адреса сайтов</span><input id="blurUrls" class="switch" type="checkbox" role="switch"></label>
+  </section>
+  <section class="prefs-body" id="appearancePage" aria-labelledby="appearancePageTitle" hidden>
+    <h3 id="appearancePageTitle">Интерфейс</h3>
+    <label class="setting"><span>Панель закладок</span><input id="bookmarksEnabled" type="checkbox" class="switch" role="switch"></label>
+    <div id="bookmarkColorControls" hidden>
+      <div class="setting">
+        <label for="bookmarkColor">Цвет панели закладок</label>
+        <input type="color" id="bookmarkColor">
+        <button type="button" class="secondary" id="pickBarColor" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l5 5m-8-2 5 5m-4-4L4 17l-1 4 4-1 8-8m-2-4 5-5a2 2 0 0 1 3 3l-5 5"/></svg><span>Пипетка</span></button>
+        <button type="button" class="secondary" id="resetBarColor">Сбросить</button>
+      </div>
+      <small id="barColorError" role="status"></small>
+    </div>
+    <button class="secondary" type="button" id="manageBookmarks">Закладки</button>
+  <div class="setting"><label for="accentColor">Основной цвет</label><input id="accentColor" type="color" value="#287ee6"><button type="button" class="secondary" id="resetAccent">Сбросить</button></div>
+  <div id="swatches"></div>
+  <div class="setting"><label for="theme" class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 2v20M15 5v14M18 7v10"/></svg><span>Интерфейс</span></label><select id="theme"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option><option value="oled">OLED — чёрная</option><option value="schedule">По расписанию</option></select></div>
+  <div id="scheduleFields" hidden>
+    <label class="setting"><span>Светлая</span><input id="lightStart" type="time" required></label>
+    <label class="setting"><span>Тёмная</span><input id="darkStart" type="time" required></label>
+  </div>
+  <div class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c4 0-1-6 4-6h2c6 0 4-12-6-12M6 12h1m1-4h1m3-2h1m3 3h1"/></svg><span>Официальные темы Chrome</span></span><button id="openChromeThemes" class="secondary inline-button" type="button">Открыть</button></div>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h16v3M12 5v14m-4 0h8"/></svg><span>Подпись под логотипом</span></span><select id="captionMode">
+    <option value="default">Слоган</option><option value="custom">Свой текст</option>
+    <option value="random">Случайное послание</option><option value="off">Скрыть</option>
+  </select></label>
+  <div class="stack" id="captionEditor" hidden><input id="captionText" maxlength="100" placeholder="Свой текст" aria-label="Свой текст"></div>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M6 7.5h2"/></svg><span>Значок вкладки</span></span><select id="favicon">
+    <option value="brand">SearchSwitch</option><option value="active">Текущий сервис</option>
+    <option value="winter">Снежинка</option>
+    <option value="uploaded" id="uploadedOption">Свой значок</option>
+  </select></label>
+  <div class="wallpaper-actions">
+    <img id="iconPreview" width="32" height="32" alt="">
+    <input id="tabIconFile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,.ico" hidden>
+    <button class="secondary" type="button" id="pickTabIcon">Загрузить значок</button>
+    <button class="secondary subtle" type="button" id="removeTabIcon">Удалить значок</button>
+  </div>
+  <p class="error" id="tabIconError" role="alert"></p>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Показывать ярлыки</span></span><input id="showShortcuts" class="switch" type="checkbox" role="switch"></label>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 16h8"/></svg><span>Показывать подсказки снизу</span></span><input id="showHints" class="switch" type="checkbox" role="switch"></label>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l11 7-11 7zM3 8h4m-6 4h6m-4 4h4"/></svg><span>Анимации интерфейса</span></span><input id="animations" class="switch" type="checkbox" role="switch"></label>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h12v12H3zM9 9h12v12H9z"/></svg><span>Прозрачность интерфейса</span></span><input id="transparency" class="switch" type="checkbox" role="switch"></label>
   <p class="setting-help">Полупрозрачные панели с размытием фона. При отключении панели становятся непрозрачными.</p>
 
-  <h3 class="section-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c5-7 11-7 16 0"/><path d="M4 10c3-4 5-6 8-6s5 2 8 6"/></svg><span>Обои</span></h3>
+  </section>
+  <section class="prefs-body" id="backgroundPage" aria-labelledby="backgroundPageTitle" hidden>
+    <h3 id="backgroundPageTitle">Обои</h3>
+    <label class="setting"><span>Дождь</span><input id="rainEnabled" class="switch" type="checkbox" role="switch"></label>
+    <div id="rainControls" hidden>
+      <label for="rainCount"><span>Количество капель</span><output id="rainCountLabel"></output></label>
+      <input id="rainCount" type="range" min="1" max="150">
+      <label for="rainSize"><span>Размер капель</span><output id="rainSizeLabel"></output></label>
+      <input id="rainSize" type="range" min="50" max="300" step="10">
+      <label for="rainSpeed"><span>Скорость</span><output id="rainSpeedLabel"></output></label>
+      <input id="rainSpeed" type="range" min="25" max="800" step="5">
+      <label class="setting"><span>Ветер</span><input id="rainWind" class="switch" type="checkbox" role="switch"></label>
+      <label class="setting"><span>Гроза</span><input id="thunder" class="switch" type="checkbox" role="switch"></label>
+      <div id="thunderControls">
+        <label class="setting"><span>Звук грома</span><input id="thunderSound" class="switch" type="checkbox" role="switch"></label>
+        <label for="strikeInterval"><span>Интервал молний (с)</span><output id="strikeIntervalLabel"></output></label>
+        <input id="strikeInterval" type="range" min="5" max="120">
+      </div>
+      <button class="secondary" type="button" id="resetRain">По умолчанию</button>
+    </div>
   <p class="setting-help">Встроенные минималистичные фоны работают независимо от настроек страницы Chrome.</p>
+  <p class="setting-help">Изображения и GIF до 10 МБ, видео MP4 или WebM до 50 МБ.</p>
+  <div class="wall-tools"><button class="secondary" id="createAlbum" type="button">Создать папку</button></div>
+  <div id="albums"></div>
   <div id="wallpaperGrid" class="wallpaper-grid"></div>
   <div class="wallpaper-actions">
-    <input id="wallpaperFile" type="file" accept="image/*" hidden>
+    <input id="wallpaperFile" type="file" accept="image/*,video/mp4,video/webm" hidden>
     <button id="uploadWallpaperButton" class="secondary" type="button">Выбрать свой файл</button>
     <button id="clearCustomWallpaper" class="secondary subtle" type="button">Убрать свой файл</button>
   </div>
   <p id="wallpaperStatus" class="setting-help"></p>
   <p id="wallpaperError" class="error" role="alert"></p>
 
-  <h3 id="visibilityHeading" class="section-heading" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><span>Поисковые системы</span></h3>
-  <p class="setting-help">Выбери, какие поисковики показывать в меню. Хотя бы один должен оставаться включённым.</p>
+  </section>
+  <section class="prefs-body" id="winterPage" aria-labelledby="winterPageTitle" hidden>
+    <h3 id="winterPageTitle">Новогодний режим</h3>
+    <label class="setting"><span>Пожелание дня</span><input id="treeEnabled" class="switch" type="checkbox" role="switch"></label>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg><span>Новогодний режим</span></span><input id="snowEnabled" type="checkbox" class="switch" role="switch"></label>
+  <div id="snowControls">
+    <label class="setting"><span>Накопление снега</span><input id="snowAccumulation" class="switch" type="checkbox" role="switch"></label>
+    <label for="snowCount"><span>Количество снежинок</span><output id="countLabel" for="snowCount"></output></label>
+    <input id="snowCount" type="range" min="1" max="150" step="1">
+    <label for="snowSize"><span>Размер снежинок</span><output id="sizeLabel" for="snowSize"></output></label>
+    <input id="snowSize" type="range" min="50" max="300" step="10">
+    <label class="setting"><span>Метель</span><input id="blizzard" type="checkbox" class="switch" role="switch"></label>
+    <label for="snowSpeed"><span>Скорость снега</span><output id="speedLabel"></output></label>
+    <input type="range" min="25" max="400" step="5" id="snowSpeed">
+    <button class="secondary" type="button" id="resetSnow">По умолчанию</button>
+  </div>
+  <label class="setting"><span>Обледенение экрана</span><input type="checkbox" class="switch" role="switch" id="iceEnabled"></label>
+  </section>
+  <section class="prefs-body" id="audioPage" aria-labelledby="audioPageTitle" hidden>
+    <h3 id="audioPageTitle">Музыка</h3>
+  <label class="setting"><span>Включить музыку</span><input id="musicEnabled" class="switch" type="checkbox" role="switch"></label>
+  <label class="setting"><span>Визуализатор музыки</span><input id="visualizer" class="switch" type="checkbox" role="switch"></label>
+  <label class="setting"><span>Трек</span><select id="track">
+    <option value="drift">Blue Hour</option><option value="orbit">Afterglow</option>
+    <option value="bells">❄ Midnight Bells</option><option value="sleigh">❄ Sleigh Ride</option>
+    <option id="audioOption" value="upload">Свой файл</option>
+  </select></label>
+  <div class="wallpaper-actions">
+    <input id="musicFile" type="file" hidden accept="audio/mpeg,audio/ogg,audio/wav,audio/x-wav,audio/mp4,audio/flac,audio/webm">
+    <button id="pickMusic" class="secondary" type="button">Загрузить файл</button>
+    <button id="removeMusic" class="secondary" type="button">Убрать свой файл</button>
+  </div>
+  <p class="setting-help">MP3 · M4A · WAV · OGG · FLAC · WebM ≤ 50 MB</p>
+  <p id="musicError" role="alert"></p>
+  <label class="setting"><span>Громкость</span><input type="range" min="0" max="100" id="volume"><output id="volumeValue"></output></label>
+  <label class="setting"><span>Скорость</span><input type="range" min="50" max="200" step="5" id="rate"><output id="rateValue"></output></label>
+  <button id="resetMusic" type="button" class="secondary">По умолчанию</button>
+  </section>
+  <section class="prefs-body" id="providersPage" aria-labelledby="providersPageTitle" hidden>
+    <h3 id="providersPageTitle">Поисковые системы</h3>
+    <label class="setting"><span>Поисковые подсказки</span><input id="suggest" class="switch" type="checkbox" role="switch"></label>
+  <p class="setting-help">Перетащи сервис за ⠿ или используй ↑ и ↓ на этой кнопке. Chrome закреплён первым. Ручной порядок отключает автосортировку.</p>
+  <div class="setting"><label for="defaultEngine" class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3 6 6.5 1-4.8 4.7 1.2 6.3-5.9-3-5.9 3 1.2-6.3L2.5 10 9 9Z"/></svg><span>Избранный сервис</span></label><select id="defaultEngine"></select></div>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg><span>Поднимать последний сервис в меню</span></span><input id="remember" class="switch" type="checkbox" role="switch"></label>
+  <button class="secondary" id="resetOrder" type="button">Вернуть автосортировку</button>
   <div id="visibilityList"></div>
   <p id="visibilityError" class="error" role="alert"></p>
 
-  <h3 class="section-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>Свои поисковые системы</span></h3>
+  </section>
+  <section class="prefs-body" id="customProvidersPage" aria-labelledby="customProvidersPageTitle" hidden>
+    <h3 id="customProvidersPageTitle">Свои поисковые системы</h3>
   <div id="customList"></div>
   <form id="customForm" class="stack">
     <input id="customName" required maxlength="30" placeholder="Название" aria-label="Название поисковика">
-    <input id="customUrl" required placeholder="https://example.com/search?q=%s" aria-label="URL поиска">
+    <input id="customUrl" maxlength="8192" required placeholder="https://example.com/search?q=%s" aria-label="URL поиска">
     <small>Вставь %s туда, где должен быть запрос. Используй HTTPS.</small>
     <div class="custom-icon-panel">
       <span id="customIconPreview" aria-hidden="true"></span>
@@ -109,22 +396,59 @@
     <p class="error" id="customError" role="alert"></p>
   </form>
 
-  <h3 class="section-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v12H5z"/><path d="M8 9h8M8 15h6"/></svg><span>Ярлыки</span></h3>
+  </section>
+  <section class="prefs-body" id="linksPage" aria-labelledby="linksPageTitle" hidden>
+    <h3 id="linksPageTitle">Ярлыки</h3>
+  <label class="setting"><span>Показывать кнопку «Добавить ярлык»</span><input id="showShortcutAdd" class="switch" type="checkbox" role="switch"></label>
+  <button id="newFolder" class="secondary" type="button">Создать папку</button>
   <div id="shortcutList"></div>
   <button id="addShortcut" class="secondary" type="button">Добавить ярлык</button>
-  <p class="privacy">Настройки хранятся на устройстве. Пользовательские фоны автоматически уменьшаются перед сохранением, чтобы не перегружать хранилище. Запрос отправляется выбранному поисковику только после нажатия Enter или стрелки.</p>
+  </section>
 </dialog>
 
-<dialog id="shortcutDialog">
-  <div class="dialog-head"><h2>Новый ярлык</h2><button class="quiet close" data-close="shortcutDialog" aria-label="Закрыть">×</button></div>
+<dialog id="folderEditor" aria-labelledby="folderEditorTitle">
+  <div class="dialog-head"><h2 id="folderEditorTitle">Создать папку</h2><button class="quiet close" data-close="folderEditor" aria-label="Закрыть">×</button></div>
+  <form id="folderForm" class="stack">
+    <img id="folderPreview" width="56" height="56" alt="" hidden>
+    <input type="file" id="folderFile" accept="image/png,image/jpeg,image/webp,image/gif,image/x-icon" hidden>
+    <button type="button" class="secondary" id="pickFolderIcon">Выбрать иконку</button>
+    <button type="button" class="secondary" id="resetFolderIcon">По умолчанию</button>
+    <small id="folderError" role="status"></small>
+    <input id="folderName" required maxlength="30" placeholder="Название" aria-label="Название">
+    <button class="primary" type="submit">Сохранить</button>
+  </form>
+</dialog>
+<dialog id="folderDialog" aria-labelledby="folderTitle">
+  <div class="dialog-head"><h2 id="folderTitle"></h2><button class="quiet close" data-close="folderDialog" aria-label="Закрыть">×</button></div>
+  <div id="folderContents" class="shortcuts"></div>
+  <p class="setting-help" id="folderHint">Перетащите ярлыки на папку</p>
+  <div class="folder-tools">
+    <button id="folderAdd" class="primary">Добавить ярлык</button>
+    <button id="folderRename" class="secondary">Изменить</button>
+    <button id="folderRemove" class="secondary">Удалить папку</button>
+  </div>
+</dialog>
+
+<div id="shortcutActions" popover role="group" aria-label="Ярлыки">
+  <button type="button" id="editShortcut">Изменить</button>
+  <button type="button" id="deleteShortcut">Удалить ярлык</button>
+</div>
+
+<dialog id="shortcutDialog" aria-labelledby="shortcutTitle">
+<div class="storage-warning" role="alert" hidden><span></span> <button type="button">Перезагрузить</button></div>
+  <div class="dialog-head"><h2 id="shortcutTitle">Новый ярлык</h2><button class="quiet close" data-close="shortcutDialog" aria-label="Закрыть">×</button></div>
   <form id="shortcutForm" class="stack">
     <input id="shortcutName" required maxlength="30" placeholder="Название" aria-label="Название ярлыка">
-    <input id="shortcutUrl" required placeholder="https://example.com" aria-label="Адрес сайта">
+    <div id="shortcutOptions">
+      <label class="setting"><span>Форма значка</span><select id="shortcutShape"><option value="circle">Круг</option><option value="square">Квадрат</option></select></label>
+      <label class="setting"><span>Папка</span><select id="shortcutFolder"></select></label>
+    </div>
+    <input id="shortcutUrl" maxlength="8192" required placeholder="https://example.com" aria-label="Адрес сайта">
     <div class="custom-icon-panel">
       <span id="shortcutIconPreview" aria-hidden="true"></span>
-      <div class="custom-icon-controls"><span class="custom-icon-title">Иконка ярлыка</span>
+      <div class="custom-icon-controls"><span class="custom-icon-title" id="shortcutIconLabel">Иконка ярлыка</span>
       <div class="custom-icon-actions"><button id="chooseShortcutIcon" class="secondary" type="button">Выбрать файл</button><button id="clearShortcutIcon" class="secondary subtle" type="button" disabled>Сбросить</button></div>
-      <small id="shortcutIconStatus" role="status">Без файла используется первая буква названия.</small></div>
+      <small id="shortcutIconStatus" role="status">Автоматически подбирать значок сайта</small></div>
       <input id="shortcutIconFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/x-icon,image/vnd.microsoft.icon,image/bmp,.ico" hidden>
     </div>
     <p id="shortcutError" class="error" role="alert"></p>
@@ -132,6 +456,47 @@
   </form>
 </dialog>
 
+<dialog id="resetDialog" aria-labelledby="resetTitle">
+  <h2 id="resetTitle">Сбросить все настройки</h2>
+  <p>Настройки, запросы, события, ярлыки и загруженные файлы будут удалены. Полученные эксклюзивные обои останутся.</p>
+  <button type="button" class="secondary" data-close="resetDialog" autofocus>Отмена</button>
+  <button type="button" class="primary" id="confirmReset" disabled><span>Сбросить</span> <span id="resetTime"></span></button>
+</dialog>
+<dialog id="promoDialog" aria-labelledby="promoTitle">
+  <div class="dialog-head"><h2 id="promoTitle">Промокод</h2><button class="quiet close" data-close="promoDialog" aria-label="Закрыть">×</button></div>
+  <p class="privacy">Введите промокод или ключ восстановления Luna. Для проверки Luna требуется интернет.</p>
+  <form id="promoForm">
+    <input id="promoCode" required maxlength="64" autocomplete="off" spellcheck="false" aria-labelledby="promoTitle" autofocus>
+    <button class="primary" type="submit">Активировать</button>
+    <p id="promoResult" role="status"></p>
+  </form>
+  <details id="lunaBackup" hidden>
+    <summary>Ключи восстановления Luna</summary>
+    <p class="privacy">Сохраните ключи отдельно. Не делитесь ими. Введите ключ на новом устройстве вместо промокода.</p>
+    <div id="lunaKeys"></div>
+  </details>
+</dialog>
+<script src="locales.js"></script>
+<script src="i18n.js"></script>
+<script src="settings.js"></script>
+<script src="media.js"></script>
+<script src="winter.js"></script>
+<script src="music.js"></script>
+<script src="timezones.js"></script>
+<script src="dashboard.js"></script>
+<script src="calendar.js"></script>
+<script src="widgets.js"></script>
+<script src="folders.js"></script>
+<script src="extras.js"></script>
+<script src="luna-config.js"></script>
+<script src="luna.js"></script>
+<script src="moon.js"></script>
+<script src="library.js"></script>
+<script src="bookmarks.js"></script>
 <script src="app.js"></script>
+<script src="photos.js"></script>
+<script src="personalize.js"></script>
+<script src="voice.js"></script>
+<script src="assistant.js"></script>
 </body>
 </html>

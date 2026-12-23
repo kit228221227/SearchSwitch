@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs>
+<radialGradient id="night"><stop stop-color="#292e55"/><stop offset="1" stop-color="#0b1025"/></radialGradient>
+<linearGradient id="light" x2="1" y2=".2"><stop stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="38"/></filter>
+<g id="arc" fill="none" stroke-width="20">
+<path d="M-120 260C400 310 400 1050 1140 860S1640 80 2100 70" stroke="#fa887b"/>
+<path d="M-120 286C400 340 400 1070 1140 886S1640 115 2100 96" stroke="#ffb56a"/>
+<path d="M-120 312C400 370 400 1090 1140 912S1640 150 2100 122" stroke="#ffe290"/>
+<path d="M-120 338C400 400 400 1110 1140 938S1640 185 2100 148" stroke="#87dbb2"/>
+<path d="M-120 364C400 430 400 1130 1140 964S1640 220 2100 174" stroke="#67cdf5"/>
+<path d="M-120 390C400 460 400 1150 1140 990S1640 255 2100 200" stroke="#8290ff"/>
+<path d="M-120 416C400 490 400 1170 1140 1016S1640 290 2100 226" stroke="#bc85f1"/>
+</g></defs>
+<path fill="url(#night)" d="M0 0h1920v1080H0z"/>
+<use href="#arc" filter="url(#glow)" opacity=".7"/>
+<use href="#arc" opacity=".65"/>
+<path d="M-120 242C400 290 400 1030 1140 842S1640 62 2100 52" stroke="url(#light)" stroke-width="2" fill="none"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5592c1"/><stop offset=".68" stop-color="#c1dfec"/><stop offset="1" stop-color="#ffdeb9"/></linearGradient>
+<linearGradient id="mist" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1920v1080H0z"/>
+<circle cx="430" cy="298" r="95" fill="#fff2ca"/>
+<g fill="none" stroke-width="26" opacity=".65" filter="url(#soft)">
+<circle cx="1560" cy="901" r="730" stroke="#fa887b"/>
+<circle cx="1560" cy="901" r="706" stroke="#ffb56a"/>
+<circle cx="1560" cy="901" r="682" stroke="#ffe290"/>
+<circle cx="1560" cy="901" r="658" stroke="#87dbb2"/>
+<circle cx="1560" cy="901" r="634" stroke="#67cdf5"/>
+<circle cx="1560" cy="901" r="610" stroke="#8290ff"/>
+<circle cx="1560" cy="901" r="586" stroke="#bc85f1"/>
+</g>
+<path fill="url(#mist)" d="M0 330h1920v530H0z"/>
+<path fill="#aac5d5" d="M0 550Q200 520 580 720T1360 690T1920 555V1080H0Z"/>
+<path fill="#789bb3" d="M0 760Q300 620 925 810T1920 710V1080H0Z"/>
+<path fill="#54778f" d="M0 900Q430 1040 1240 850T1920 900V1080H0Z"/>
+<path fill="#314e6b" d="M0 845Q300 815 820 970T1920 960V1080H0Z"/>
+</svg>
