@@ -2,7 +2,7 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.18.0-blue)
+![Version](https://img.shields.io/badge/version-1.19.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
@@ -15,7 +15,37 @@ SearchSwitch is a customizable Chrome extension that transforms the default new 
 Switch between search engines, AI assistants and online services directly from a single search bar.
 SearchSwitch combines simplicity, flexibility, privacy and advanced personalization in one extension.
 
-## ✨ What’s new in 1.18.0
+## ✨ What’s new in 1.19.0
+
+### 🌕 Luna · Eleven numbered editions
+
+Each private code unlocks one palette, numbered **1/10 through 10/10** or **0/10** on a crimson badge. Use **General → Enter promo code** and then select your edition under **Wallpaper**. The series is reserved for a future supporter programme for contributions above ₽100. SearchSwitch does not take payments or verify donations.
+
+A 4096 × 2048 lunar map wraps around a shaded sphere. The illuminated fraction follows an approximate lunar model. The Moon's position is projected into the visible wallpaper using the forecast city's coordinates, or a geocentric view when no city is set. The composition keeps the Moon visible even below the horizon. Position updates once a minute while the tab is visible. This is a decorative sky, not a precision sky chart.
+
+Unlocks survive settings reset and travel with your private transfer key. Redemption is local to each profile. There is no global redemption server or protection against sharing codes or exported unlocks.
+
+### ⭐ Independent bookmarks bar
+
+Enable **Interface → Bookmarks bar** to show the bar on SearchSwitch tabs. Use the menu on the right or right-click the bar to create HTTPS bookmarks and nested folders. Leave a bookmark's name blank for an icon-only link. Search by name or URL, drag to reorder, drop onto a folder, edit, cut and paste, sort, open a group or undo the last change. Right-click a link for opening and copying options. Chrome may block multiple windows.
+
+This local bar follows SearchSwitch colours. It does not read, edit or sync Chrome bookmarks, replace Chrome's toolbar, or reproduce browser-only commands and custom Chrome theme assets. Use the settings transfer key to move bookmarks between devices.
+
+Under **Interface**, enable the bookmarks bar and select its background colour. Choose **Eyedropper** to sample a visible pixel from Chrome or elsewhere on screen. Escape cancels the selection. Only the chosen colour is saved. Labels adapt to the background, and **Reset** returns the bar to the current theme. The manual colour picker remains available when the eyedropper is unavailable.
+
+### 🖼️ Wallpaper library
+
+New uploads keep earlier images, GIFs and videos. Create folders under **Wallpaper**. Drag an upload onto a folder or **Home**, or choose a destination and press **→**. Click its thumbnail to use it. Deleting a folder returns its wallpapers to Home. Removing a file deletes that upload. The transfer key includes the library and can become very large. Imports accept up to 330 million characters.
+
+### 🌦️ Motion and service icons
+
+Spring Forest uses a cached tree layer and browser animation frames targeting 60 fps. Actual frame rate depends on display refresh, device load and motion preferences. VK Music now uses its official bundled icon. Built-in search providers are checked for a logo during regression tests.
+
+No new Chrome permissions.
+
+Lunar imagery courtesy of [NASA Goddard's Scientific Visualization Studio, NASA/GSFC/Arizona State University](https://science.nasa.gov/svs/cgi-moon-kit/). The [VK Music icon](https://music.vk.com/favicon.ico) belongs to its owner. No affiliation or endorsement is implied.
+
+## 1.18.0
 
 ### 📅 Your week on the new tab
 
@@ -211,7 +241,7 @@ The magnifying glass and blue arrows now wear a small Santa hat. With snow enabl
 
 ### 🎨 Settings and accent colour
 
-Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Interface**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.18.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
+Each of the eleven colour-coded sections opens on a separate screen. Use the back arrow or Escape to return to the same position in the settings list. Under **Interface**, pick a swatch or a custom colour for accents, switches and sliders. **Reset** restores the original theme colours. The bottom of Settings shows SearchSwitch 1.19.0 and links to [technical support](https://github.com/kit228221227/SearchSwitch/issues).
 
 ### 📷 Drop or paste files
 
@@ -487,7 +517,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -511,3 +541,4 @@ Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. 
 Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](icons/flags-LICENSE.md).
 
 See [service icon sources](logos/services/SOURCES.md) for attribution.
+
