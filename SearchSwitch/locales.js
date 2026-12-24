@@ -6131,3 +6131,25 @@ const translations = {
     "en-US": "Licence verification failed"
   }
 };
+
+for(const [label,en] of Object.entries({
+  "Без входа настройки хранятся на устройстве. После входа доступна зашифрованная облачная копия.": "Settings stay on this device when signed out. Sign in for encrypted cloud backup.",
+  "Пароль (12–128)": "Password (12–128)",
+  "Регион аккаунта": "Account region",
+  "Лицензионный ключ": "Licence key",
+  "После входа настройки, адреса и файлы сохраняются в облаке в зашифрованном виде. История запросов и Luna остаются на устройстве. Восстановления пароля нет.": "Signing in saves encrypted settings, addresses and files in the cloud. Search history and Luna stay local. Password recovery is unavailable.",
+  "Выбрать фото": "Choose photo",
+  "Описание профиля": "Bio",
+  "Обводка профиля": "Profile border",
+  "Выкл.": "Off",
+  "Цвет": "Colour",
+  "Радужное переливание": "Rainbow shimmer",
+  "Белое переливание": "White shimmer",
+  "Цвет обводки": "Border colour",
+  "Сохранить": "Save",
+  "Загрузить из облака": "Load from cloud",
+  "Сохранить в облако": "Save to cloud",
+  "Выйти": "Sign out"
+})){
+  translations[label] ??= Object.fromEntries(Object.keys(languages).filter(k=>k!=="ru").map(k=>[k,en]));
+}

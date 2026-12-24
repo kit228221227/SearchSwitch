@@ -180,6 +180,9 @@ function save() {
       record[wallpaperKey] ??= next.customWallpaper;
       localStorage.setItem('searchswitch',JSON.stringify(record));
     }
+    if (document.createTreeWalker && keys.some(k=>k!=='recentQueries')){
+      try {scheduleBackup();} catch(e){accountError(e);}
+    }
     if (keys.includes('shortcuts')) {
       const retained=new Set(next.shortcuts.map(item=>item.gifId));
       for(const {gifId} of before.shortcuts) if (gifId && !retained.has(gifId))

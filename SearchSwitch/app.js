@@ -855,6 +855,7 @@ settingsDialog.addEventListener('close',()=>{
 });
 
 function renderSettings(){
+  if(document.createTreeWalker)accountBadge();
   $('bookmarksEnabled').checked=settings.bookmarksEnabled;
   renderBookmarkColor();
   renderExtras();
@@ -920,6 +921,7 @@ function showSettingsIndex(restoreFocus = true) {
   const {page,button} = activePage;
   activePage = null;
   page.hidden = true;
+  $('accountOpen').hidden=false;
   $('settingsIndex').hidden = false;
   $('settingsTitle').hidden = false;
   $('settingsBack').hidden = true;
@@ -934,6 +936,7 @@ function showSettingsPage(button) {
   const page = $(button.getAttribute('aria-controls'));
   settingsScroll = $('settingsIndex').scrollTop;
   activePage = {page,button};
+  $('accountOpen').hidden=true;
   $('settingsIndex').hidden = true;
   $('settingsTitle').hidden = true;
   $('settingsBack').hidden = false;

@@ -1,7 +1,7 @@
 'use strict';
 
 // This vault is independent of settings, exports and the preference reset.
-const lunaStore='lunaReceiptsV1';
+const lunaStore='lunaReceiptsV2';
 let lunaVault={records:[]},lunaUnlocked=new Set();
 const lunaHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(16).padStart(2,'0')).join('');
 const recoveryPattern=/^LUNA-[A-F0-9]{48}$/;
@@ -14,7 +14,7 @@ async function verifiedEdition(record,device){
     const bytes=Uint8Array.from(record.signature.match(/../g),v=>parseInt(v,16));
     if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes,new TextEncoder().encode(record.payload)))return null;
     const data=JSON.parse(record.payload);
-    if(data.product==='SearchSwitch-Luna-1' && data.device===device &&
+    if(data.product==='SearchSwitch-Luna-2' && data.device===device &&
        Number.isInteger(data.edition) && data.edition>=0 && data.edition<=10)return data.edition;
   }catch{ /* Ignore damaged or incompatible receipts. */ }
   return null;
@@ -59,7 +59,7 @@ function showLunaKeys(){
 }
 async function lunaRequest(path,data){
   if(!lunaConfig.origin)throw Error('offline');
-  const res=await fetch(lunaConfig.origin+'/'+path,{method:'POST',headers:{'Content-Type':'application/json'},
+  const res=await fetch(lunaConfig.origin+'/v2/'+path,{method:'POST',headers:{'Content-Type':'application/json'},
     credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
     signal:AbortSignal.timeout(12000),body:JSON.stringify(data)});
   if(res.status===409)return null;

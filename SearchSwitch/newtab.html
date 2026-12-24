@@ -150,6 +150,41 @@
     <h2 id="settingsTitle">Настройки</h2>
     <button class="quiet close" data-close="settings" aria-label="Закрыть">×</button>
   </div>
+  <button type="button" id="accountOpen" aria-controls="accountPage">
+    <span id="accountMini" class="accountPhoto"></span>
+    <span><strong id="accountTitle">Войти или зарегистрироваться</strong><small id="accountState">SearchSwitch</small></span><span aria-hidden="true">›</span>
+  </button>
+  <section id="accountPage" class="prefs-body" aria-labelledby="accountPageTitle" hidden>
+    <h3 id="accountPageTitle">Аккаунт</h3>
+    <form id="accountLogin">
+      <label>Username (A–Z, 0–9, _)<input id="accountName" required pattern="[A-Za-z0-9_]{3,32}" minlength="3" maxlength="32" autocomplete="username"></label>
+      <label>Пароль (12–128)<input id="accountPassword" type="password" required minlength="12" maxlength="128" autocomplete="current-password"></label>
+      <div id="accountRegistration" hidden>
+        <label>Регион аккаунта<select id="accountRegion"></select></label>
+        <label>Лицензионный ключ<input id="accountInvite" autocomplete="off" maxlength="48" placeholder="SS-…"></label>
+      </div>
+      <p class="setting-help">После входа настройки, адреса и файлы сохраняются в облаке в зашифрованном виде. История запросов и Luna остаются на устройстве. Восстановления пароля нет.</p>
+      <button class="primary" id="accountSubmit" type="submit">Войти</button>
+      <button class="secondary" id="accountMode" type="button">Регистрация</button>
+    </form>
+    <form id="accountProfile" hidden>
+      <button type="button" id="accountAvatar" class="accountPhoto" aria-label="Выбрать фото"></button>
+      <input type="file" id="accountFile" hidden accept="image/jpeg,image/png,image/webp">
+      <label>Username<input id="profileName" required pattern="[A-Za-z0-9_]{3,32}" maxlength="32" autocomplete="username"></label>
+      <label>ID<input id="profileId" required readonly maxlength="9" pattern="[A-Za-z]{2}[0-9]{7}"></label>
+      <label>Описание профиля<textarea id="profileBio" maxlength="300" rows="3"></textarea></label>
+      <div id="profileExtras" hidden>
+        <label>Обводка профиля<select id="accountFrame"><option value="">Выкл.</option><option value="color">Цвет</option><option value="rainbow">Радужное переливание</option><option value="white">Белое переливание</option></select></label>
+        <input id="frameColor" type="color" aria-label="Цвет обводки" hidden>
+      </div>
+      <button class="primary" type="submit">Сохранить</button>
+      <div class="setting"><span>Регион аккаунта</span><strong id="profileRegion"></strong></div>
+      <button class="secondary" id="accountDownload" type="button">Загрузить из облака</button>
+      <button class="secondary" id="accountUpload" type="button">Сохранить в облако</button>
+      <button class="secondary" id="accountOut" type="button">Выйти</button>
+    </form>
+    <p id="accountNotice" role="status"></p>
+  </section>
   <div id="settingsIndex">
 
   <button type="button" class="prefs section-heading" style="--tile:#737985" aria-controls="generalPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg><span>Основные</span></button>
@@ -164,12 +199,12 @@
   <button type="button" class="prefs section-heading" style="--tile:#2583e6" aria-controls="winterPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg><span>Новогодний режим</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#06a981" aria-controls="privacyPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11Q4 18 4 11V5zM9 12l2 2 4-5"/></svg><span>Конфиденциальность</span></button>
   <a class="support section-heading" href="https://github.com/kit228221227/SearchSwitch/issues" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-5M3 12h4v6H3zM21 12h-4v6h4z"/></svg><span>Техническая поддержка</span> ↗</a>
-  <p class="privacy">Настройки хранятся на устройстве. Пользовательские фоны автоматически уменьшаются перед сохранением, чтобы не перегружать хранилище. Запрос отправляется выбранному поисковику только после нажатия Enter или стрелки.</p>
+  <p class="privacy">Без входа настройки хранятся на устройстве. После входа доступна зашифрованная облачная копия.</p>
   <div class="order-tools">
     <button id="resetSectionOrder" class="secondary" type="button" hidden>По умолчанию</button>
     <button id="editOrder" type="button" class="secondary" hidden aria-pressed="false" aria-label="Порядок разделов" title="Порядок разделов">✎</button>
   </div>
-  <button type="button" id="version" class="privacy">SearchSwitch 1.21.0</button>
+  <button type="button" id="version" class="privacy">SearchSwitch 1.22.0</button>
   </div>
   <section class="prefs-body" id="generalPage" aria-labelledby="generalPageTitle" hidden>
     <h3 id="generalPageTitle">Основные</h3>
@@ -499,5 +534,6 @@
 <script src="personalize.js"></script>
 <script src="voice.js"></script>
 <script src="assistant.js"></script>
+<script src="account.js"></script>
 </body>
 </html>

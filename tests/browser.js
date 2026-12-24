@@ -19,7 +19,7 @@ async function verifyMoonEdition(expect){
     }
     const edition=receipts.get(recovery);
     if(edition===undefined)return Response.json({},{status:409});
-    const payload=JSON.stringify({product:'SearchSwitch-Luna-1',edition,device,id:'test'});
+    const payload=JSON.stringify({product:'SearchSwitch-Luna-2',edition,device,id:'test'});
     const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},keys.privateKey,new TextEncoder().encode(payload));
     const signature=Array.from(new Uint8Array(sig),n=>n.toString(16).padStart(2,'0')).join('');
     return Response.json({payload,signature});
@@ -64,6 +64,33 @@ const heartbeat = setInterval(() => {}, 4);
     node[node.type === 'checkbox' ? 'checked' : 'value'] = value;
     node.dispatchEvent(new Event('change'));
   };
+  {
+  openSettings();
+  await openAccount();
+  expect(!$('accountPage').hidden && $('accountRegion').options.length===regionLocales.size,'account panel');
+  $('accountMode').click();
+  expect(!$('accountRegistration').hidden && $('accountInvite').required,'invite');
+  const realAccountFetch=window.fetch;
+  const parts=[];
+  window.fetch=async (url,options)=>{
+    const b=JSON.parse(options.body),op=url.split('/').pop();
+    if(op==='signup')return Response.json({profile:{name:b.name,region:b.region,public_id:'RU1234567',bio:'',avatar:'',frame:'',revision:'',dev:0},token:'test-session'});
+    if(op==='start')return Response.json({rev:'test-rev'});
+    if(op==='put')parts.push(b.data);
+    return Response.json({});
+  };
+  $('accountName').value='Example';
+  $('accountPassword').value='test-only-password';
+  $('accountInvite').value='SS-'+'0'.repeat(40);
+  await authenticate();
+  expect(parts.length && !$('accountProfile').hidden && $('profileId').readOnly && $('profileExtras').hidden,'account upload and role');
+  const bytes=Uint8Array.fromBase64(parts[0]);
+  const decrypted=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:encodeAccount.encode('test-rev:0:1')},await backupKey(accountSession()),bytes.slice(12));
+  expect(new TextDecoder().decode(decrypted).startsWith(keyPrefix),'encrypted backup');
+  persistAccount(null);
+  window.fetch=realAccountFetch;
+  $('settings').close();
+  }
   expect(ready && $('snow').childElementCount === 36,'startup');
   expect(!$('clockWidget').hidden && $('clockDigits').textContent && $('weatherWidget').hidden,'widget defaults');
   const realFetch=window.fetch;
@@ -594,7 +621,7 @@ const heartbeat = setInterval(() => {}, 4);
   const video = $('motionLayer').querySelector('video');
   expect(video?.muted && video.loop,'video playback');
   await video.play();
-  expect($('version').textContent.includes('1.21.0'),'version');
+  expect($('version').textContent.includes('1.22.0'),'version');
   change('theme','schedule');
   expect(!$('scheduleFields').hidden && $('lightStart').value==='07:00','schedule');
   change('blizzard',true);

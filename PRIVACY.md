@@ -1,6 +1,6 @@
 # SearchSwitch — Privacy Policy
 
-**Extension version 1.21.0**
+**Extension version 1.22.0**
 
 Last updated: December 24, 2026
 
@@ -12,7 +12,7 @@ This policy applies to SearchSwitch and describes how the extension handles user
 ## 2. Information Processed by the Extension
 
 SearchSwitch processes search queries entered by the user to open the selected search service. It also handles preferences, website shortcuts, custom provider addresses and media files that users voluntarily configure.
-SearchSwitch uses a dedicated Cloudflare Worker and D1 database for optional Luna licensing. It does not include advertising or analytics trackers.
+SearchSwitch uses a dedicated Cloudflare Worker and D1 database for optional accounts, backups and Luna licensing. It does not include advertising or analytics trackers.
 The extension does not independently collect browsing history, passwords, payment information or precise location data.
 
 ## 3. Local Storage
@@ -35,7 +35,7 @@ SearchSwitch uses local browser storage to retain:
 - Animation settings.
 - Interface transparency settings.
 - Interface visibility preferences.
-These preferences and media files are stored locally on the user's device and are not sent to the developer by the extension.
+Preferences and media are stored locally. Signing in also enables encrypted backup as described below.
 
 ## 4. Search Providers and Third-Party Services
 
@@ -143,7 +143,17 @@ Recent searches are off by default. If enabled, up to 20 distinct submitted regu
 
 Luna uses the locally stored forecast coordinates and device time for an approximate sky projection. It does not query an astronomy service or request the device location. There is no payment handling. The extension stores December wish days and wallpaper awards locally. The separate New Year promo remains local. Clicking the tree uses browser speech synthesis for a bundled message. An installed local voice is preferred. The browser may use an online voice if no suitable local voice is available. No microphone is needed.
 
+### Optional accounts and encrypted backups
+
+When you register, the extension sends your username, selected region, one-time invitation, random salt and password-derived authentication proof over HTTPS to searchswitch-luna.searchswitch-luna-cloud.workers.dev. The extension derives authentication and backup keys locally with PBKDF2-SHA-256 (600,000 iterations). The password itself is not sent. D1 stores a hashed verifier, salt, invitation hash, role, account ID, region, username, optional biography, avatar, border choice and login retry state. Profile fields are readable by the service operator. Photos are resized. An uploaded developer GIF is stored as supplied and may contain metadata.
+
+Signing in automatically backs up preferences, custom URLs, bookmarks, city coordinates, calendar events, wallpaper uploads, audio and other transfer-key media. The extension encrypts the backup locally with AES-GCM. Recent searches, Luna codes and receipts are excluded. Opening a new tab may retry a pending upload. A device with newer local changes cannot automatically overwrite a newer cloud revision. Cancelling a download at login pauses uploads until you choose a copy.
+
+The browser stores the session token, encryption key and profile preview locally while signed in. Server sessions use hashed tokens and expire after 30 days. Sign out before sharing your device. Signing out clears local account credentials and attempts to revoke the session. It leaves local preferences, files and server data intact. Uninstalling or resetting preferences does not delete the account. Incomplete uploads may remain until the next upload. The service retains the profile and latest backup until deletion. Contact the maintainer to arrange deletion privately. Do not post passwords or keys on GitHub.
+
 ### Luna activation and recovery
+
+Version 1.22.0 retires the previous generation of codes, recovery keys and signed receipts. Earlier local records may remain on disk but are ignored. Old server records are blocked.
 
 SearchSwitch works without Luna activation. When you enter a Luna code, SearchSwitch sends the code, a random installation identifier and a random recovery secret over HTTPS to searchswitch-luna.searchswitch-luna-cloud.workers.dev. Recovery sends the recovery secret and installation identifier. The service stores code and recovery hashes, an edition number, an internal record ID, issue and activation timestamps and block status in D1. These records are retained for the life of the edition to prevent reuse and support restoration. The Worker does not store raw codes, recovery keys, installation identifiers or IP addresses in D1. Removing the extension clears local receipts and recovery keys. It does not release a redeemed code for reuse.
 

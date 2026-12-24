@@ -2,20 +2,40 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.21.0-blue)
+![Version](https://img.shields.io/badge/version-1.22.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
 ![Price](https://img.shields.io/badge/price-Free-success)
 
 
-[Download 1.21.0 for Chrome](https://github.com/kit228221227/SearchSwitch/releases/download/v1.21.0/SearchSwitch-1.21.0.zip) · [Release notes](releases/1.21.0.md) · [Privacy policy](PRIVACY.md)
+[Download 1.22.0 for Chrome](https://github.com/kit228221227/SearchSwitch/releases/download/v1.22.0/SearchSwitch-1.22.0.zip) · [Release notes](releases/1.22.0.md) · [Privacy policy](PRIVACY.md)
 
 ## About SearchSwitch
 
 SearchSwitch puts web search, AI assistants and online services in one search bar on your Chrome new tab. Pick a provider for each query, organize shortcuts into folders and customize your page with widgets, music and animated wallpapers.
 
-## ✨ What’s new in 1.21.0
+## ✨ What’s new in 1.22.0
+
+### 👤 Your SearchSwitch account
+
+Open **Settings → Sign in or register**. Accounts are optional. Registration requires a one-use invitation, a username (3–32 Latin letters, digits or underscores), a password (12–128 characters) and a permanent account region. Save your password securely. There is no password recovery in this version.
+
+Click the avatar or drop a JPEG, PNG or WebP photo on it. Change your username or biography and save the profile. Your ID starts with your region code followed by seven digits. The developer invitation assigns 🇺🇳 World automatically and allows editing the ID, using a GIF up to 750 KiB and choosing a solid, rainbow or white animated border. The existing developer settings switch does not grant these privileges.
+
+### ☁️ Take your settings with you
+
+Signing in enables automatic encrypted backups of the same settings and media included in a transfer key. On a new device, confirm before replacing local data. Cancelling pauses sync. Use the profile buttons to choose which copy to keep. Changes on another device are not silently applied. The existing offline transfer key still works.
+
+Check the save status before closing the tab or signing out. Free hosting has shared storage and request limits. Large media libraries may not fit. Keep an independent transfer key. Signing out leaves local settings in place. The account interface uses Russian or English fallback.
+
+### 🌕 Luna reissue
+
+All eleven Luna editions, including 0/10, require new codes. Previous codes, recovery keys and receipts no longer work in this version. Save your new recovery key separately. Previously installed older builds may still display offline receipts. Other wallpapers, including seasonal rewards, are unaffected.
+
+No new Chrome permissions. See [Privacy](https://github.com/kit228221227/SearchSwitch/blob/main/PRIVACY.md) before signing in.
+
+## 1.21.0
 
 ### 🔎 DeepSeek
 
@@ -559,7 +579,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.21.0 — DeepSeek, quote colours and shortcuts](releases/1.21.0.md) · [SearchSwitch 1.20.0 — One-time Luna codes](releases/1.20.0.md) · [SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.22.0 — Accounts and cloud backup](releases/1.22.0.md) · [SearchSwitch 1.21.0 — DeepSeek, quote colours and shortcuts](releases/1.21.0.md) · [SearchSwitch 1.20.0 — One-time Luna codes](releases/1.20.0.md) · [SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 

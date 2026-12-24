@@ -46,6 +46,7 @@ async function run() {
   const ctx = vm.createContext({setInterval:()=>0,setTimeout:()=>0,clearTimeout(){},CSS:{supports:()=>false},SpeechRecognition,chrome,URL,structuredClone,matchMedia:element,
     navigator:{language:'ru',locks:{request:(key,fn)=>fn()}},
     location:{assign:url=>calls.push(url)},window:element(),console:{error(){}},
+    TextEncoder,TextDecoder,
     document:{...element(),hidden:false,documentElement:element(),createElement:element,
       querySelectorAll:()=>[],getElementById:id=>nodes[id]}});
   const evaluate = code=>vm.runInContext(code,ctx);
