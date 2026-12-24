@@ -1,3 +1,23 @@
+# 🔍 SearchSwitch 1.21.0 — DeepSeek, quote colours and shortcuts
+
+**One bar. Any search.**
+
+### 🔎 DeepSeek
+
+Enable **DeepSeek** under **Settings → Search engines**. Select the whale icon to open DeepSeek Chat with your query and request web search. DeepSeek may require sign-in or manual submission. The official icon is bundled locally. No new Chrome permissions are required.
+
+### 🎨 Quote colours
+
+Choose **Settings → Interface → Quote colour** to change the line below the title, including custom messages and random quotes. Reset restores automatic contrast against the wallpaper.
+
+### 🔖 Your shortcuts
+
+New installations and full resets start with an empty shortcut list. Use **Settings → Shortcuts → Show shortcuts** to hide the entire row without deleting anything. The separate control for the add buttons is still available. Upgrading preserves existing shortcuts, folders and visibility preferences.
+
+### 📦 Installation and updates
+
+The extension now lives in the **SearchSwitch** folder. For a new installation, extract the ZIP and load the folder containing **manifest.json**. For an update, copy its contents into the folder Chrome already loads, then click **Reload** at `chrome://extensions/`. Keep that folder path unchanged to preserve your profile settings.
+
 # 🔍 SearchSwitch 1.20.0 — One-time Luna codes
 
 **One bar. Any search.**

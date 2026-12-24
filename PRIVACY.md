@@ -1,8 +1,8 @@
 # SearchSwitch — Privacy Policy
 
-**Extension version 1.20.0**
+**Extension version 1.21.0**
 
-Last updated: December 23, 2026
+Last updated: December 24, 2026
 
 ## 1. General Information
 
@@ -51,6 +51,7 @@ SearchSwitch does not send the query to a developer-operated intermediary server
 - Yahoo
 
 ### Artificial Intelligence Services
+- DeepSeek (optional). Selecting DeepSeek sends the query in the URL to https://chat.deepseek.com/ and requests web search.
 - ChatGPT
 - Claude
 - Gemini

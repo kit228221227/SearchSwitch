@@ -4,6 +4,8 @@ async function verifyMoonEdition(expect){
   const photo=new Image();
   photo.src=imageLogoPaths.vkmusic;
   await photo.decode();
+  photo.src=imageLogoPaths.deepseek;
+  await photo.decode();
   const keys=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
   lunaConfig.key=await crypto.subtle.exportKey('jwk',keys.publicKey);
   const oldFetch=window.fetch;
@@ -225,6 +227,21 @@ const heartbeat = setInterval(() => {}, 4);
   window.fetch=realFetch;
   await pending;
   expect((await load()).timeZone==='UTC' && (await load()).clockColor==='#1276ce','widget persistence');
+  expect(!settings.shortcuts.length && settings.showShortcuts,'fresh shortcuts');
+  settings.shortcuts=[
+    {name:'YouTube',url:'https://www.youtube.com',mark:'▶',color:'#ef3333'},
+    {name:'Telegram',url:'https://web.telegram.org',mark:'➤',color:'#299ed5'},
+    {name:'GitHub',url:'https://github.com',mark:'GH'},
+    {name:'Ozon',url:'https://www.ozon.ru',mark:'O',color:'#005bff'}
+  ];
+  renderShortcuts();
+  change('showShortcuts',false);
+  expect(getComputedStyle($('shortcuts')).display==='none' && settings.shortcuts.length===4,'hide shortcuts');
+  change('showShortcuts',true);
+  change('quoteColor','#123456');
+  expect($('tagline').style.color==='rgb(18, 52, 86)','quote colour');
+  $('resetQuoteColor').click();
+  expect(!$('tagline').style.color,'auto colour');
   if (location.protocol==='http:' && !chrome.permissions) {
     const siteData=await (await realFetch('icons/32.png')).blob();
     const seen=[];
@@ -577,7 +594,7 @@ const heartbeat = setInterval(() => {}, 4);
   const video = $('motionLayer').querySelector('video');
   expect(video?.muted && video.loop,'video playback');
   await video.play();
-  expect($('version').textContent.includes('1.20.0'),'version');
+  expect($('version').textContent.includes('1.21.0'),'version');
   change('theme','schedule');
   expect(!$('scheduleFields').hidden && $('lightStart').value==='07:00','schedule');
   change('blizzard',true);

@@ -1,4 +1,5 @@
-// Run from the extension root with node tests/regression.cjs.
+// Run from the repository root with node tests/regression.cjs.
+process.chdir(require('node:path').join(__dirname,'..','SearchSwitch'));
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
@@ -125,7 +126,12 @@ async function run() {
   assert.ok(evaluate("builtin.every(e=>imageLogoPaths[e.id] || vectorLogos[e.id])"));
   assert.ok(evaluate("moonEditions.length===11 && typeof moonKeys==='undefined'"));
   assert.ok(evaluate("moonSky(Date.UTC(2024,3,8,18),null).lit<.01 && moonSky(Date.UTC(2024,2,25,7),null).lit>.99"));
-  assert.equal(evaluate('new Set(builtin.map(e=>e.id)).size'),21);
+  assert.equal(evaluate('new Set(builtin.map(e=>e.id)).size'),22);
+  assert.ok(evaluate("defaults.showShortcuts && defaults.shortcuts.length===0"));
+  assert.ok(evaluate("sanitize({searchSettingsVersion:6,hiddenEngines:[]}).hiddenEngines.includes('deepseek')"));
+  assert.ok(evaluate("!sanitize({searchSettingsVersion:7,hiddenEngines:[]}).hiddenEngines.includes('deepseek')"));
+  assert.ok(evaluate("sanitize({quoteColor:'#01eab3'}).quoteColor==='#01eab3' && !sanitize({quoteColor:'invalid'}).quoteColor"));
+  assert.ok(evaluate("!sanitize({showShortcuts:false}).showShortcuts"));
   assert.ok(evaluate("sanitize({searchSettingsVersion:4,hiddenEngines:[]}).hiddenEngines.includes('steam')"));
   assert.ok(evaluate("!sanitize({searchSettingsVersion:5,hiddenEngines:[]}).hiddenEngines.includes('steam')"));
   assert.ok(evaluate("!sanitize({recentQueries:['private']}).recentQueries.length"));

@@ -2,20 +2,38 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-1.20.0-blue)
+![Version](https://img.shields.io/badge/version-1.21.0-blue)
 ![Status](https://img.shields.io/badge/status-Public%20Beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
 ![Price](https://img.shields.io/badge/price-Free-success)
 
 
-[Download 1.20.0 for Chrome](https://github.com/kit228221227/SearchSwitch/releases/download/v1.20.0/SearchSwitch-1.20.0.zip) · [Release notes](releases/1.20.0.md) · [Privacy policy](PRIVACY.md)
+[Download 1.21.0 for Chrome](https://github.com/kit228221227/SearchSwitch/releases/download/v1.21.0/SearchSwitch-1.21.0.zip) · [Release notes](releases/1.21.0.md) · [Privacy policy](PRIVACY.md)
 
 ## About SearchSwitch
 
 SearchSwitch puts web search, AI assistants and online services in one search bar on your Chrome new tab. Pick a provider for each query, organize shortcuts into folders and customize your page with widgets, music and animated wallpapers.
 
-## ✨ What’s new in 1.20.0
+## ✨ What’s new in 1.21.0
+
+### 🔎 DeepSeek
+
+Enable **DeepSeek** under **Settings → Search engines**. Select the whale icon to open DeepSeek Chat with your query and request web search. DeepSeek may require sign-in or manual submission. The official icon is bundled locally. No new Chrome permissions are required.
+
+### 🎨 Quote colours
+
+Choose **Settings → Interface → Quote colour** to change the line below the title, including custom messages and random quotes. Reset restores automatic contrast against the wallpaper.
+
+### 🔖 Your shortcuts
+
+New installations and full resets start with an empty shortcut list. Use **Settings → Shortcuts → Show shortcuts** to hide the entire row without deleting anything. The separate control for the add buttons is still available. Upgrading preserves existing shortcuts, folders and visibility preferences.
+
+### 📦 Installation and updates
+
+The extension now lives in the **SearchSwitch** folder. For a new installation, extract the ZIP and load the folder containing **manifest.json**. For an update, copy its contents into the folder Chrome already loads, then click **Reload** at `chrome://extensions/`. Keep that folder path unchanged to preserve your profile settings.
+
+## 1.20.0
 
 ### 🌕 Activate once, keep your wallpaper offline
 
@@ -396,6 +414,7 @@ DuckDuckGo| Web Search
 Bing| Web Search
 Brave Search| Web Search
 Yahoo| Web Search
+DeepSeek | AI search (optional)
 ChatGPT| AI
 Gemini| AI
 Grok| AI
@@ -540,7 +559,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch 1.20.0 — One-time Luna codes](releases/1.20.0.md) · [SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch 1.21.0 — DeepSeek, quote colours and shortcuts](releases/1.21.0.md) · [SearchSwitch 1.20.0 — One-time Luna codes](releases/1.20.0.md) · [SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 
@@ -561,6 +580,6 @@ Run `node tests/regression.cjs` from the project root. Browser APIs are mocked. 
 
 ### Flag assets
 
-Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](icons/flags-LICENSE.md).
+Time zone country codes come from the public-domain [IANA zone table](https://data.iana.org/time-zones/tzdb/zone.tab) and [time zone aliases](https://data.iana.org/time-zones/tzdb/backward). The bundled [Twemoji Country Flags font](https://github.com/talkjs/country-flag-emoji-polyfill) uses Twemoji artwork under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [bundled licence](SearchSwitch/icons/flags-LICENSE.md).
 
-See [service icon sources](logos/services/SOURCES.md) for attribution.
+See [service icon sources](SearchSwitch/logos/services/SOURCES.md) for attribution.

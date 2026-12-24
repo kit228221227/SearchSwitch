@@ -6,6 +6,8 @@ Repository-wide instructions for Codex and other coding agents. Apply these rule
 
 SearchSwitch is an independent, lightweight Google Chrome new-tab extension. Its purpose is to provide one customizable search bar with explicit provider selection, website shortcuts and personalization. Motto: **One bar. Any search.**
 
+The extension root is `SearchSwitch/`. Keep runtime files there, update them in place and attach versioned ZIPs to GitHub Releases. Documentation, tests and release notes stay outside the extension folder. Run `node tests/regression.cjs` from the repository root.
+
 Baseline: 1.6.0 (Manifest V3, plain HTML, CSS and JavaScript, no build system or runtime dependencies in this version). Official repository: https://github.com/kit228221227/SearchSwitch
 
 - `manifest.json`: extension identity, version, permissions, new-tab override and icon paths.
