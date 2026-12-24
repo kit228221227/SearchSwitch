@@ -3568,6 +3568,27 @@ const translations = {
     "th": "ไม่ได้รับคำตอบ",
     "rn": "Nta nyishu yabonetse."
   },
+  "Цвет цитат": {
+    "uk": "Колір цитат",
+    "en": "Quote colour",
+    "pl": "Kolor cytatów",
+    "be": "Колер цытат",
+    "de": "Zitatfarbe",
+    "fr": "Couleur des citations",
+    "hy": "Մեջբերումների գույն",
+    "kk": "Дәйексөз түсі",
+    "zh": "引语颜色",
+    "en-US": "Quote color",
+    "pt": "Cor das citações",
+    "es": "Color de las citas",
+    "ja": "引用の色",
+    "nl": "Kleur van citaten",
+    "tr": "Alıntı rengi",
+    "ko": "인용문 색상",
+    "af": "Aanhalingskleur",
+    "th": "สีข้อความอ้างอิง",
+    "rn": "Ibara ry’amajambo"
+  },
   "Основной цвет": {
     "uk": "Accent colour",
     "en": "Основний колір",

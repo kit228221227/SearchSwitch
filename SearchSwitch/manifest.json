@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SearchSwitch",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "description": "Новая вкладка с быстрым переключением поисковых систем, ярлыками, обоями и расширенной персонализацией.",
   "optional_host_permissions": ["https://*/*"],
   "permissions": [

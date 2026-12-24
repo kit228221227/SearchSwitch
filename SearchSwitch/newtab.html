@@ -169,7 +169,7 @@
     <button id="resetSectionOrder" class="secondary" type="button" hidden>По умолчанию</button>
     <button id="editOrder" type="button" class="secondary" hidden aria-pressed="false" aria-label="Порядок разделов" title="Порядок разделов">✎</button>
   </div>
-  <button type="button" id="version" class="privacy">SearchSwitch 1.20.0</button>
+  <button type="button" id="version" class="privacy">SearchSwitch 1.21.0</button>
   </div>
   <section class="prefs-body" id="generalPage" aria-labelledby="generalPageTitle" hidden>
     <h3 id="generalPageTitle">Основные</h3>
@@ -266,6 +266,7 @@
     </div>
     <button class="secondary" type="button" id="manageBookmarks">Закладки</button>
   <div class="setting"><label for="accentColor">Основной цвет</label><input id="accentColor" type="color" value="#287ee6"><button type="button" class="secondary" id="resetAccent">Сбросить</button></div>
+  <div class="setting"><label for="quoteColor">Цвет цитат</label><input id="quoteColor" type="color" value="#808080"><button type="button" class="secondary" id="resetQuoteColor">Сбросить</button></div>
   <div id="swatches"></div>
   <div class="setting"><label for="theme" class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 2v20M15 5v14M18 7v10"/></svg><span>Интерфейс</span></label><select id="theme"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option><option value="oled">OLED — чёрная</option><option value="schedule">По расписанию</option></select></div>
   <div id="scheduleFields" hidden>
@@ -290,7 +291,6 @@
     <button class="secondary subtle" type="button" id="removeTabIcon">Удалить значок</button>
   </div>
   <p class="error" id="tabIconError" role="alert"></p>
-  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Показывать ярлыки</span></span><input id="showShortcuts" class="switch" type="checkbox" role="switch"></label>
   <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 16h8"/></svg><span>Показывать подсказки снизу</span></span><input id="showHints" class="switch" type="checkbox" role="switch"></label>
   <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l11 7-11 7zM3 8h4m-6 4h6m-4 4h4"/></svg><span>Анимации интерфейса</span></span><input id="animations" class="switch" type="checkbox" role="switch"></label>
   <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h12v12H3zM9 9h12v12H9z"/></svg><span>Прозрачность интерфейса</span></span><input id="transparency" class="switch" type="checkbox" role="switch"></label>
@@ -399,6 +399,7 @@
   </section>
   <section class="prefs-body" id="linksPage" aria-labelledby="linksPageTitle" hidden>
     <h3 id="linksPageTitle">Ярлыки</h3>
+  <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Показывать ярлыки</span></span><input id="showShortcuts" class="switch" type="checkbox" role="switch"></label>
   <label class="setting"><span>Показывать кнопку «Добавить ярлык»</span><input id="showShortcutAdd" class="switch" type="checkbox" role="switch"></label>
   <button id="newFolder" class="secondary" type="button">Создать папку</button>
   <div id="shortcutList"></div>

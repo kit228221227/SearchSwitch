@@ -1,5 +1,14 @@
 'use strict';
 
+function chooseQuoteColor(color) {
+  settings.quoteColor=color;
+  $('quoteColor').value=color || '#808080';
+  updateQuoteContrast();
+  save();
+}
+$('quoteColor').addEventListener('change',event=>chooseQuoteColor(event.target.value));
+$('resetQuoteColor').addEventListener('click',()=>chooseQuoteColor(''));
+
 const swatches = ['#287ee6','#6756ea','#af45cb','#eb416f','#e94638','#ec820b','#17985e','#008b9b'];
 function chooseAccent(color) {
   settings.accentColor = color;

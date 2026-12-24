@@ -26,7 +26,7 @@ function searchUrl(engine, query) {
 
 function sanitize(old) {
   if (!old || typeof old !== 'object' || Array.isArray(old) ||
-      (old.searchSettingsVersion ?? 1) > 6) throw Error('Unknown settings');
+      (old.searchSettingsVersion ?? 1) > 7) throw Error('Unknown settings');
   const data = structuredClone(defaults);
   for (const key of Object.keys(data)) {
     if (typeof old[key] === typeof data[key] && typeof data[key] !== 'object') data[key] = old[key];
@@ -37,6 +37,7 @@ function sanitize(old) {
   }
   if (!/^#[a-f0-9]{6}$/i.test(data.bookmarkColor)) data.bookmarkColor='';
   if (!/^#[a-f0-9]{6}$/i.test(data.accentColor)) data.accentColor='';
+  if (!/^#[a-f0-9]{6}$/i.test(data.quoteColor)) data.quoteColor='';
   if (!Number.isInteger(data.snowCount) || data.snowCount < 1 || data.snowCount > 150) data.snowCount = defaults.snowCount;
   if (!Number.isInteger(data.snowSize) || data.snowSize < 50 || data.snowSize > 300 || data.snowSize % 10) data.snowSize = defaults.snowSize;
   for (const key of ['lightStart','darkStart']) {
@@ -65,8 +66,9 @@ function sanitize(old) {
     ...((old.searchSettingsVersion ?? 1) < 3 ? ['kinopoisk'] : []),
     ...((old.searchSettingsVersion ?? 1) < 4 ? musicServices : []),
     ...((old.searchSettingsVersion ?? 1) < 5 ? ['steam'] : []),
-    ...((old.searchSettingsVersion ?? 1) < 6 ? ['vkmusic'] : [])])];
-  data.searchSettingsVersion = 6;
+    ...((old.searchSettingsVersion ?? 1) < 6 ? ['vkmusic'] : []),
+    ...((old.searchSettingsVersion ?? 1) < 7 ? ['deepseek'] : [])])];
+  data.searchSettingsVersion = 7;
   sanitizeCalendar(data,old);
   sanitizeLibrary(data,old);
   data.bookmarks=cleanBookmarks(old.bookmarks);

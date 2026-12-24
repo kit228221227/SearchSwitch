@@ -349,7 +349,7 @@ async function restoreTransfer(text){
     chunks.push(chunk);
   }
   const raw=JSON.parse(await new Blob(chunks).text());
-  if(![5,6].includes(raw?.searchSettingsVersion) || !Array.isArray(raw.shortcuts) || !Array.isArray(raw.hiddenEngines) ||
+  if(![5,6,7].includes(raw?.searchSettingsVersion) || !Array.isArray(raw.shortcuts) || !Array.isArray(raw.hiddenEngines) ||
     !Array.isArray(raw.custom) || !raw.theme || typeof raw.wallpaper!=='string') throw Error();
   const data=sanitize(raw),refs=mediaRefs(data);
   if(files.length!==refs.length || raw.shortcuts.length!==data.shortcuts.length || raw.custom.length!==data.custom.length) throw Error();
@@ -449,6 +449,8 @@ function updateQuoteContrast(){
   clearTimeout(quoteTimer);
   const caption=$('tagline');
   delete caption.dataset.tone;
+  caption.style.color=settings.quoteColor;
+  if (settings.quoteColor) return;
   const id=settings.wallpaper;
   const url=id==='custom'?settings.customWallpaper:wallpapers.find(w=>w.id===id)?.file;
   quoteImage=null;
@@ -464,7 +466,7 @@ function sampleQuote(){
   clearTimeout(quoteTimer);
   const caption=$('tagline');
   const animated=!$('landscape').hidden || (settings.wallpaper==='custom' && !!settings.mediaId);
-  if (document.hidden) return;
+  if (settings.quoteColor || document.hidden) return;
   if (animated) quoteTimer=setTimeout(sampleQuote,1200);
   if (caption.hidden) return;
   const media=$('motionLayer').firstElementChild;

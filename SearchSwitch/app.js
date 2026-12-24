@@ -3,6 +3,7 @@ const $ = (id) => document.getElementById(id);
 
 const imageLogoPaths = {
   browser: 'logos/chrome.png',
+  deepseek:'logos/deepseek.ico',
   vkmusic:'logos/vkmusic.ico',
   steam:'logos/steam.ico',
   spotify:'logos/spotify.png',
@@ -36,6 +37,7 @@ const builtin = [
   {id:'bing',name:'Bing',color:'#008373',url:'https://www.bing.com/search?q=%s'},
   {id:'brave',name:'Brave Search',color:'#FB542B',url:'https://search.brave.com/search?q=%s'},
   {id:'perplexity',name:'Perplexity',color:'#168B91',url:'https://www.perplexity.ai/search?q=%s'},
+  {id:'deepseek',name:'DeepSeek',mark:'DS',color:'#4d6bfe',url:'https://chat.deepseek.com/?q=%s&search=1&autosend=1'},
   {id:'chatgpt',name:'ChatGPT',color:'#10A37F',url:'https://chatgpt.com/?q=%s'},
   {id:'gemini',name:'Gemini',color:'#4F46E5',url:'https://gemini.google.com/app?q=%s'},
   {id:'grok',name:'Grok',color:'#111827',url:'https://grok.com/?q=%s'},
@@ -68,18 +70,18 @@ const wallpapers = [
 ];
 
 const musicServices = ['vkmusic','spotify','applemusic','yamusic'];
-const optionalEngines = ['steam',...musicServices,'claude','youtube','wikipedia','ozon','kinopoisk'];
+const optionalEngines = ['deepseek','steam',...musicServices,'claude','youtube','wikipedia','ozon','kinopoisk'];
 const defaults = {
   ...widgetDefaults,
   ...dashboardDefaults,
-  searchSettingsVersion: 6,
+  searchSettingsVersion: 7,
   bookmarksEnabled:false, bookmarks:[], albums:[], gallery:[], activeUpload:'',
   calendarEvents:[], calendarWeekdays:[1,2,3,4,5,6,0],
   suggest:true, rememberQueries:false, recentQueries:[],
   wishDates:[], treeEnabled:true, newYearAward:false, forestAward:false,
   language:'',
   theme:'system',
-  accentColor:'', bookmarkColor:'',
+  accentColor:'', quoteColor:'', bookmarkColor:'',
   lightStart:'07:00',
   darkStart:'18:00',
   iceEnabled:true,
@@ -128,12 +130,7 @@ const defaults = {
   hiddenEngines:[...optionalEngines],
   custom:[],
   shortcutFolders:[],
-  shortcuts:[
-    {name:'YouTube',url:'https://www.youtube.com',mark:'▶',color:'#ef3333'},
-    {name:'Telegram',url:'https://web.telegram.org',mark:'➤',color:'#299ed5'},
-    {name:'GitHub',url:'https://github.com',mark:'GH'},
-    {name:'Ozon',url:'https://www.ozon.ru',mark:'O',color:'#005bff'}
-  ]
+  shortcuts:[]
 };
 
 let settings = structuredClone(defaults);
@@ -867,6 +864,7 @@ function renderSettings(){
   for (const key of ['lightStart','darkStart','snowSpeed']) $(key).value = settings[key];
   for (const key of ['iceEnabled','blizzard','snowAccumulation','visualizer']) $(key).checked = settings[key];
   renderMusicControls();
+  $('quoteColor').value = settings.quoteColor || '#808080';
   $('accentColor').value = settings.accentColor || '#287ee6';
   $('language').value = locale;
   $('snowEnabled').checked = settings.snowEnabled;
