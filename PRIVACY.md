@@ -1,6 +1,6 @@
 # SearchSwitch — Privacy Policy
 
-**Alpha 1.0 (Chrome build 2.0.0)**
+**Alpha 1.5 (Chrome build 2.1.0)**
 
 Last updated: December 27, 2026
 
@@ -26,7 +26,7 @@ SearchSwitch uses local browser storage to retain:
 - Website shortcuts, folder names, folder assignments, icon shapes and icons. Uploaded animated shortcut GIFs stay in IndexedDB alongside a static preview in settings. Replacing an animated icon or deleting its shortcut removes the corresponding GIF after the settings update succeeds.
 - Custom service names, HTTPS links and optional static icons.
 - Personal calendar dates and titles, calendar display preferences and static folder covers. The extension calculates selected holidays locally from your region. It does not access external calendars.
-- Widget positions, visual privacy switches, the selected service catalogue and the order and visibility of its links.
+- Widget positions, automatic sizing, AOD layout and scale, visual privacy switches, the selected service catalogue and the order and visibility of its links.
 - Region, time zone, display formats, clock and weather preferences, the main and optional separate forecast city names and their coordinates rounded to two decimal places. A local forecast cache stores the latest response and uses it for up to 30 minutes.
 - Custom tab icons, service order, wallpapers and background preferences.
 - Uploaded GIFs and videos are stored locally in IndexedDB. The original video may include an audio track. Playback is muted. Uploading another wallpaper keeps older files and previews in the local library. Removing an upload deletes its stored file. Removing a folder retains the files. Selecting a built-in wallpaper keeps the upload for reuse.

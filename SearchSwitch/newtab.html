@@ -196,9 +196,9 @@
   <button type="button" class="prefs section-heading" style="--tile:#7056dd" aria-controls="linksPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Ярлыки</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#0298bc" aria-controls="widgetsPage"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Виджеты</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#4775ec" aria-controls="servicesPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Сервисы</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#2583e6" aria-controls="winterPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg><span>Новогодний режим</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#e94a60" aria-controls="audioPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 9l11-3M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Музыка</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#219969" aria-controls="backgroundPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l5-5 4 4 4-6 5 7M7 8h1"/></svg><span>Обои</span></button>
-  <button type="button" class="prefs section-heading" style="--tile:#2583e6" aria-controls="winterPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg><span>Новогодний режим</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#06a981" aria-controls="privacyPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11Q4 18 4 11V5zM9 12l2 2 4-5"/></svg><span>Конфиденциальность</span></button>
   <a class="support section-heading" href="https://github.com/kit228221227/SearchSwitch/issues" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-5M3 12h4v6H3zM21 12h-4v6h4z"/></svg><span>Техническая поддержка</span> ↗</a>
   <p class="privacy">Без входа настройки хранятся на устройстве. После входа доступна зашифрованная облачная копия.</p>
@@ -206,10 +206,10 @@
     <button id="resetSectionOrder" class="secondary" type="button" hidden>По умолчанию</button>
     <button id="editOrder" type="button" class="secondary" hidden aria-pressed="false" aria-label="Порядок разделов" title="Порядок разделов">✎</button>
   </div>
-  <button id="releaseOpen" type="button" aria-controls="releasePage"><span>Список изменений</span> · Alpha 1.0</button>
-  <button type="button" id="version" class="privacy">SearchSwitch Alpha 1.0</button>
+  <button id="releaseOpen" type="button" aria-controls="releasePage"><span>Список изменений</span> · Alpha 1.5</button>
+  <button type="button" id="version" class="privacy">SearchSwitch Alpha 1.5</button>
   </div>
-  <section class="prefs-body" id="releasePage" hidden><h3 id="releasePageTitle">Alpha 1.0</h3><div id="releaseList"></div></section>
+  <section class="prefs-body" id="releasePage" hidden><h3 id="releasePageTitle">Alpha 1.5</h3><div id="releaseList"></div></section>
   <section class="prefs-body" id="generalPage" aria-labelledby="generalPageTitle" hidden>
     <h3 id="generalPageTitle">Основные</h3>
     <label class="setting"><span>Недавние запросы (локально)</span><input id="rememberQueries" class="switch" type="checkbox" role="switch"></label>
@@ -232,8 +232,20 @@
     <button id="openPromo" type="button" class="secondary">Ввести промокод</button>
     <button id="openReset" type="button" class="secondary">Сбросить все настройки</button>
   </section>
+  <section class="prefs-body" id="aodPage" aria-labelledby="aodPageTitle" hidden>
+    <h3 id="aodPageTitle">Настройки AOD</h3>
+    <button type="button" class="secondary" id="sleepEdit">Ручная настройка</button>
+    <label class="setting"><span>Ожидание</span><input type="range" min="30" max="600" id="aodDelay"><output id="aodDelayOut"></output></label>
+    <label class="setting"><span>Минуты</span><input type="number" step="any" min=".5" max="10" id="aodMinutes"></label>
+    <label class="setting"><span>Виджеты</span><input class="switch" role="switch" type="checkbox" id="aodWidgets"></label><label class="setting"><span>Время</span><input class="switch" role="switch" type="checkbox" id="aodTime"></label><label class="setting"><span>Большие часы</span><input class="switch" role="switch" type="checkbox" id="aodLarge"></label>
+    <label class="setting"><span>Размер часов</span><input type="range" min="32" max="260" id="aodSize"><output id="aodSizeOut"></output></label>
+    <label class="setting"><span>Цвет часов</span><input type="color" id="aodColor"></label>
+    <label class="setting"><span>Выход по движению мыши</span><input class="switch" role="switch" type="checkbox" id="aodMove"></label>
+    <p class="setting-help">Нажмите на экран для выхода.</p>
+  </section>
   <section class="prefs-body" id="widgetsPage" aria-labelledby="widgetsPageTitle" hidden>
     <h3 id="widgetsPageTitle">Виджеты</h3>
+    <label class="setting"><span>Автоадаптация виджетов</span><input type="checkbox" class="switch" id="adaptiveWidgets" role="switch"></label>
     <label class="setting"><span>Часы</span><input type="range" min="50" max="175" id="clockScale"><output id="clockScaleOut"></output></label>
 <label class="setting"><span>Погода</span><input type="range" min="50" max="175" id="weatherScale"><output id="weatherScaleOut"></output></label>
 <label class="setting"><span>Календарь</span><input type="range" min="50" max="175" id="calendarScale"><output id="calendarScaleOut"></output></label>
@@ -296,14 +308,7 @@
   </div>
     <label class="setting"><span>Прямоугольная строка поиска</span><input class="switch" role="switch" type="checkbox" id="squareBar"></label>
     <label class="setting"><span>Always On Display</span><input class="switch" role="switch" type="checkbox" id="aodEnabled"></label>
-    <details id="aodOptions" hidden><summary>Настройки AOD</summary>
-    <label class="setting"><span>Ожидание</span><input type="range" min="30" max="600" id="aodDelay"><output id="aodDelayOut"></output></label>
-    <label class="setting"><span>Минуты</span><input type="number" step="any" min=".5" max="10" id="aodMinutes"></label>
-    <label class="setting"><span>Виджеты</span><input class="switch" role="switch" type="checkbox" id="aodWidgets"></label><label class="setting"><span>Время</span><input class="switch" role="switch" type="checkbox" id="aodTime"></label><label class="setting"><span>Затемнение обоев</span><input class="switch" role="switch" type="checkbox" id="aodDim"></label><label class="setting"><span>Большие часы</span><input class="switch" role="switch" type="checkbox" id="aodLarge"></label>
-    <label class="setting"><span>Размер часов</span><input type="range" min="32" max="260" id="aodSize"><output id="aodSizeOut"></output></label>
-    <label class="setting"><span>Цвет часов</span><input type="color" id="aodColor"></label>
-    <label class="setting"><span>Выход по движению мыши</span><input class="switch" role="switch" type="checkbox" id="aodMove"></label>
-    <p class="setting-help">Нажмите на экран для выхода.</p></details>
+<button type="button" id="aodOptions" class="secondary" aria-controls="aodPage" hidden>Настройки AOD</button>
     <div class="alphaFiles"><button type="button" id="fontPick" class="secondary fileTarget">Загрузить шрифт</button><input id="fontUpload" type="file" accept=".woff2,.woff,.ttf,.otf" hidden><button class="secondary" type="button" id="fontClear">Сбросить</button></div>
     <small id="fontStatus" role="status"></small>
     <label class="setting"><span>Панель закладок</span><input id="bookmarksEnabled" type="checkbox" class="switch" role="switch"></label>
@@ -525,9 +530,13 @@
     <div id="lunaKeys"></div>
   </details>
 </dialog>
-<dialog id="sleepScreen" aria-label="Always On Display"><time id="sleepTime"></time><div id="sleepWidgets"></div></dialog>
+<dialog id="sleepScreen" aria-label="Always On Display"><time id="sleepTime"></time><div id="sleepWidgets"></div>
+  <div id="sleepTools" hidden><button id="sleepDone" type="button">✓ <span>Сохранить</span></button>
+  <button type="button" id="sleepReset">Сбросить</button>
+  <select id="sleepSelection" aria-label="Виджеты"></select><label><input aria-label="Размер часов" type="range" min="50" max="200" id="sleepScale" step="5"><output id="sleepScaleOut"></output></label></div></dialog>
 <script src="locales.js"></script>
 <script src="alpha-locales.js"></script>
+<script src="cis.js"></script>
 <script src="i18n.js"></script>
 <script src="settings.js"></script>
 <script src="media.js"></script>
@@ -550,6 +559,7 @@
 <script src="voice.js"></script>
 <script src="assistant.js"></script>
 <script src="account.js"></script>
+<script src="sleep.js"></script>
 <script src="alpha.js"></script>
 </body>
 </html>

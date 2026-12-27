@@ -8,10 +8,10 @@
 #settingsIndex .section-heading,#settings .prefs-body .setting{background:var(--card);border:0;border-radius:0;margin:0;min-height:54px;padding:10px 14px;box-sizing:border-box;position:relative;gap:12px;font-size:15px;font-weight:500;box-shadow:none}
 #settingsIndex .section-heading svg{border-radius:9px;padding:5px;box-sizing:border-box;stroke-width:1.75;box-shadow:inset 0 1px 2px #fff5;background:linear-gradient(#ffffff29,transparent),var(--tile,#2486fc)}
 #settingsIndex .section-heading:hover{background:var(--hover)}
-#settingsIndex .section-heading:nth-child(3n+1),#settings .prefs-body .setting:not(.setting+.setting){border-start-start-radius:18px;border-start-end-radius:18px;margin-top:14px}
+#settingsIndex .section-heading:nth-child(4n+1),#settings .prefs-body .setting:not(.setting+.setting){border-start-start-radius:18px;border-start-end-radius:18px;margin-top:14px}
 #settingsIndex .section-heading:first-child{margin-top:0}
-#settingsIndex .section-heading:nth-child(3n),#settingsIndex .support,#settings .prefs-body .setting:not(:has(+.setting)){border-end-start-radius:18px;border-end-end-radius:18px;margin-bottom:8px}
-#settingsIndex .section-heading:not(:nth-child(3n)):before,#settings .setting:has(+.setting):before{content:"";position:absolute;inset-inline:56px 0;bottom:0;height:1px;background:var(--rule);z-index:1}
+#settingsIndex .section-heading:nth-child(4n),#settingsIndex .support,#settings .prefs-body .setting:not(:has(+.setting)){border-end-start-radius:18px;border-end-end-radius:18px;margin-bottom:8px}
+#settingsIndex .section-heading:not(:nth-child(4n)):before,#settings .setting:has(+.setting):before{content:"";position:absolute;inset-inline:56px 0;bottom:0;height:1px;background:var(--rule);z-index:1}
 #settings .setting:has(+.setting):before{inset-inline-start:14px}
 #settings .setting :is(select,input:not(.switch)){min-width:0;max-width:55%}
 #settings .setting input[type=number]{width:82px}
@@ -52,7 +52,7 @@
 @keyframes news-in{from{opacity:0;transform:translateY(12px)}}
 :root.custom-type :is(body,button,input,textarea,select,#clockWidget,#settings *){font-family:CountryFlags,UserFont,system-ui,sans-serif!important}
 :root.heavy body *{font-weight:700!important}
-.square .searchbar,.square .searchbar button{border-radius:4px!important}
+.square .searchbar,.square .searchbar button{border-radius:16px!important}
 :is(header,main,#floatingWidgets,#bottomHints,#sleepScreen){user-select:none}
 :is(input,textarea,[contenteditable=true]){user-select:text}
 #shortcuts{width:min(1060px,96vw);max-width:none;margin-inline-start:50%;transform:translateX(-50%);gap:6px;animation:none}
@@ -62,12 +62,36 @@
 @media(max-width:440px){#shortcuts .shortcut{width:calc((100% - 18px)/4)}}
 @media(max-aspect-ratio:4/3),(max-height:650px){body main{margin-top:clamp(12px,4vh,52px)}#clockCorner #clockWidget{max-width:38vw}#clockDigits{font-size:clamp(22px,7vw,60px)}}
 :is(#calendarWidget,#weatherWidget,#clockWidget){max-inline-size:100%;box-sizing:border-box}
-#sleepScreen[open]{position:fixed;inset:0;border:0;border-radius:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background-color:black;background-size:cover;background-position:center;display:grid;place-content:center;justify-items:center;gap:4vh;overflow:hidden;cursor:default}
+#sleepScreen[open]{animation:none!important;opacity:1;transform:none;max-height:100dvh;background:#000!important;backdrop-filter:none!important;position:fixed;inset:0;border:0;border-radius:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background-color:black;background-size:cover;background-position:center;display:grid;place-content:center;justify-items:center;gap:4vh;overflow:hidden;cursor:default}
 #sleepScreen::backdrop{background:black}
 #sleepTime{font-variant-numeric:tabular-nums;font-weight:600;line-height:1.1;text-align:center}
-#sleepWidgets{display:flex;max-width:94vw;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;max-height:42vh;overflow:auto;pointer-events:none}
-#sleepWidgets>*{margin:0;max-width:92vw;zoom:1!important}
 [data-aod=on] body>:not(#sleepScreen){visibility:hidden!important}
 [data-aod=on] *,[data-aod=on] *:before,[data-aod=on] *:after{animation-play-state:paused!important;transition:none!important}
 [dir=rtl] #settingsIndex .prefs:after{margin-left:0;margin-right:auto;transform:rotate(-135deg)}
 @media(prefers-reduced-motion:reduce){#releaseOpen,#settings #releasePage h3,.newsItem{animation:none}}
+
+#sleepScreen[open]::backdrop{animation:none!important;background:#000}
+#sleepWidgets{display:contents}
+#sleepScreen :is(#sleepTime,#calendarWidget,#weatherWidget){
+  position:absolute;inset:auto;left:var(--sleep-x);top:var(--sleep-y);margin:0;
+  transform:scale(var(--sleep-scale,1));transform-origin:0 0;zoom:1!important;pointer-events:none;
+  animation:none!important;opacity:1!important;max-width:calc(96vw / var(--sleep-scale,1));width:max-content
+}
+#sleepTime{white-space:nowrap}
+#sleepTools{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px;color:white;background:#161618}
+#sleepTools label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#sleepTools button,#aodOptions{color:inherit;border:0;border-radius:14px;background:#343438;padding:10px;cursor:pointer}
+#sleepTools #sleepDone{background:#1667ce}
+#sleepScreen:has(#sleepTools:not([hidden])) :is(#sleepTime,#weatherWidget,#calendarWidget){cursor:grab;touch-action:none;outline:1px dashed #fff9;pointer-events:auto}
+#sleepScreen:has(#sleepTools:not([hidden])) .sleepSelected{outline:2px solid #54adff!important;z-index:2}
+#sleepScreen :is(#weatherWidget,#calendarWidget) *{pointer-events:none}
+#settings #aodOptions{width:100%;text-align:start}
+#settings #aodOptions:after{content:'›';float:right}
+.newsItem b{height:38px;width:38px;border-radius:10px;background:linear-gradient(145deg,#399ffb,#3951bb);color:white!important;align-self:center}
+.newsItem:nth-child(3n+2) b{background:linear-gradient(145deg,#bf68fc,#773acb)}
+.newsItem:nth-child(3n) b{background:linear-gradient(145deg,#24baa3,#007674)}
+#settings #releasePage .previousRelease{margin-top:22px;font-size:34px}
+
+#sleepTools select{color:white;background:#343438;max-width:46vw;border-radius:12px;padding:8px}
+#sleepScreen #sleepWidgets>*{min-width:0}
+#sleepTools input{accent-color:#459cff}

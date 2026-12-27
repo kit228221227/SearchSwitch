@@ -27,7 +27,7 @@ function showOptions(){
   const items=recent.filter(matches).slice(0,3);
   if (settings.suggest && q){
     const words=locale==='ru' ? ['погода сегодня','новости сегодня','карта мира','переводчик','курсы валют','музыка','новогодние фильмы','рецепты ужина','расписание поездов','календарь 2027','как сделать скриншот','фото','видео','отзывы'] :
-      ['weather today','world news','world map','music','calendar 2027','recipes','photos','videos','reviews'];
+      cisSuggestions[locale] || ['weather today','world news','world map','music','calendar 2027','recipes','photos','videos','reviews'];
     const names=[...visibleEngines(),...settings.shortcuts].map(item=>item.name);
     items.push(...[...words,...names].filter(matches),...words.slice(-3).map(word=>q+' '+word));
   }
@@ -120,7 +120,7 @@ async function receiveWish(now=new Date()){
     settings.wishDates.push(day);
     notifyAward(message+' · '+settings.wishDates.length+'/7');
     if (window.speechSynthesis){
-      const lang=locale==='ru'?'ru':'en';
+      const lang=locale.split('-')[0];
       const voice=speechSynthesis.getVoices().find(v=>v.localService && v.lang.toLowerCase().split('-')[0]===lang);
       const line=new SpeechSynthesisUtterance(message);
       if (voice) line.voice=voice;

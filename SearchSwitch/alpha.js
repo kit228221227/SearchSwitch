@@ -1,6 +1,6 @@
 'use strict';
 let bookmarkPhoto='',photoRevision=0,fontRevision=0,lastFont='',alphaFont;
-const alphaOptions=['boldText','squareBar','clockScale','calendarScale','weatherScale','aodEnabled','aodTime','aodWidgets','aodLarge','aodDelay','aodSize','aodColor','aodDim','aodMove'];
+const alphaOptions=['boldText','squareBar','clockScale','calendarScale','weatherScale','aodEnabled','aodTime','aodWidgets','aodLarge','aodDelay','aodSize','aodColor','adaptiveWidgets','aodMove'];
 let idleTimer,sleepTimer,sleepVideo;
 function visualFrame(callback){
   return $('sleepScreen').open ? -setTimeout(()=>callback(performance.now()),1000) : requestAnimationFrame(callback);
@@ -20,13 +20,13 @@ function sleepTick(){
   const time=$('sleepTime');
   time.textContent=timeLabel(new Date(),settings.timeFormat);
   const phase=Math.floor(Date.now()/60000);
-  time.style.translate=(phase%9-4)+'px '+(phase%7-3)+'px';
+  time.style.translate=sleepDraft?'none':(phase%9-4)+'px '+(phase%7-3)+'px';
 }
 function startSleep(){
   const panel=$('sleepScreen');
   if(panel.open||!settings.aodEnabled||document.hidden)return;
   document.documentElement.dataset.aod='on';
-  panel.style.backgroundImage=settings.aodDim?'linear-gradient(#000b,#000b),'+wallpaperValue(settings.wallpaper):'none';
+
   sleepVideo=$('motionLayer').querySelector('video:not([hidden])');
   if(sleepVideo?.paused)sleepVideo=null;
   sleepVideo?.pause();
@@ -39,11 +39,16 @@ function startSleep(){
   }
   panel.showModal();
   sleepTick();
+  layoutSleep();
   sleepTimer=setInterval(sleepTick,1000);
 }
 function wakeSleep(){
   if(!$('sleepScreen').open)return;
   clearInterval(sleepTimer);
+  for(const node of sleepItems()){
+    node.classList.remove('sleepSelected');
+    for(const prop of ['--sleep-scale','--sleep-x','--sleep-y'])node.style.removeProperty(prop);
+  }
   $('sleepScreen').close();
   delete document.documentElement.dataset.aod;
   placeWidgets();
@@ -103,17 +108,24 @@ function syncAlpha(){
   for(const button of $('frameCards').children)button.lastChild.textContent=Array.from($('accountFrame').options).find(o=>o.value===button.value).textContent;
 }
 function initAlpha(){
+  initSleepEditor();
+  addTicks();
+  $('aodOptions').onclick=()=>showSettingsPage($('aodOptions'));
   for(const event of ['pointermove','pointerdown','wheel','touchstart'])window.addEventListener(event,e=>{
     if($('sleepScreen').open){
-      if(event==='pointermove'&&settings.aodMove&&(e.movementX||e.movementY))wakeSleep();
+      if(!sleepDraft&&event==='pointermove'&&settings.aodMove&&(e.movementX||e.movementY))wakeSleep();
     }else checkIdle();
   },{passive:true,capture:true});
   $('settings').addEventListener('close',checkIdle);
-  $('sleepScreen').onclick=wakeSleep;
-  $('sleepScreen').oncancel=e=>{e.preventDefault();wakeSleep();};
+  $('sleepScreen').onclick=()=>{if(!sleepDraft)wakeSleep();};
+  $('sleepScreen').oncancel=e=>{e.preventDefault();sleepDraft?finishSleep(false):wakeSleep();};
   document.addEventListener('visibilitychange',checkIdle);
   window.addEventListener('keydown',e=>{
     if(!$('sleepScreen').open)return checkIdle();
+    if(sleepDraft){
+      if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finishSleep(false);}
+      return;
+    }
     e.preventDefault();e.stopImmediatePropagation();
     if(['Escape','Enter',' '].includes(e.key))wakeSleep();
   },true);
@@ -160,7 +172,21 @@ function initAlpha(){
   });
   $('fontClear').onclick=()=>{settings.fontData=settings.fontName='';syncAlpha();save();};
   $('releaseOpen').onclick=()=>{
-    $('releaseList').replaceChildren();
+    const list=$('releaseList');
+    list.replaceChildren();
+    const updates=[
+      ['◷','Always On Display','Настройте часы и виджеты на чёрном экране.'],
+      ['▦','Автоадаптация виджетов','Размеры подстраиваются под формат экрана.'],
+      ['◐','Интерфейс','Обновлены группы настроек и форма строки поиска.'],
+      ['☷','Отсечки на ползунках','Выбирайте значения по отметкам на шкале.'],
+      ['文','Язык','Добавлены языки стран СНГ.']
+    ];
+    for(const [icon,title,detail] of updates){
+      const row=el('div','newsItem');
+      row.append(el('b','',icon),el('span','',t(title)),el('small','',t(detail)));
+      list.append(row);
+    }
+    list.append(el('h3','previousRelease','Alpha 1.0'));
     for(const [i,label] of ['Новый интерфейс','Always On Display','Гибкие виджеты','Свои шрифты','Значки закладок','Рамки профиля','Десять ярлыков','Облачное сохранение'].entries()){
       const row=el('div','newsItem');
       row.style.animationDelay=i*65+'ms';

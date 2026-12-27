@@ -250,7 +250,10 @@ function placeWidgets(){
       $(settings.cornerClock?'clockCorner':'clockCenter') : $(side==='center'?'weatherCenter':'searchArea');
     if (node.parentNode!==parent) parent.append(node);
     node.dataset.side=side;
-    const scale=settings[key+'Scale']/100;
+    const ratio=innerWidth/Math.max(1,innerHeight);
+    const proportions=Math.min(ratio/(16/9),(16/9)/ratio);
+    const fit=settings.adaptiveWidgets?Math.max(.65,Math.min(1,Math.pow(proportions,.28),innerWidth/520,innerHeight/720)):1;
+    const scale=settings[key+'Scale']/100*fit;
     node.style.zoom=String(Math.min(scale,(innerWidth-24)/Math.max(1,node.offsetWidth), (innerHeight-40)/Math.max(1,node.offsetHeight)));
     node.style.left=point?point.x*100+'%':'';
     node.style.top=point?point.y*100+'%':'';

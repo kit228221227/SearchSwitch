@@ -82,7 +82,7 @@ const defaults = {
   language:'',
   theme:'system', boldText:false,squareBar:false,fontData:'',fontName:'',
   clockScale:100,weatherScale:100,calendarScale:100,
-  aodEnabled:false,aodDelay:120,aodWidgets:false,aodTime:true,aodDim:true,
+  aodEnabled:false,aodDelay:120,aodWidgets:false,aodTime:true,adaptiveWidgets:true,sleepLayout:{},
   aodLarge:true,aodSize:120,aodColor:'#ffffff',aodMove:false,
   accentColor:'', quoteColor:'', bookmarkColor:'',
   lightStart:'07:00',
@@ -922,7 +922,15 @@ let settingsScroll = 0;
 
 function showSettingsIndex(restoreFocus = true) {
   if (!activePage) return;
-  const {page,button} = activePage;
+  const {page,button,parent} = activePage;
+  if(parent && restoreFocus){
+    page.hidden=true;
+    activePage=parent;
+    parent.page.hidden=false;
+    settingsDialog.setAttribute('aria-labelledby',parent.page.id+'Title');
+    button.focus({preventScroll:true});
+    return;
+  }
   activePage = null;
   page.hidden = true;
   $('accountOpen').hidden=false;
@@ -939,7 +947,9 @@ function showSettingsIndex(restoreFocus = true) {
 function showSettingsPage(button) {
   const page = $(button.getAttribute('aria-controls'));
   settingsScroll = $('settingsIndex').scrollTop;
-  activePage = {page,button};
+  const parent=button.id==='aodOptions'?activePage:null;
+  if(parent)parent.page.hidden=true;
+  activePage = {page,button,parent};
   $('accountOpen').hidden=true;
   $('settingsIndex').hidden = true;
   $('settingsTitle').hidden = true;

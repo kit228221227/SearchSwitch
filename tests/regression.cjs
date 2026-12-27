@@ -92,6 +92,9 @@ async function run() {
   assert.equal(evaluate("initialRegion('uk-UA')"),'UA');
   assert.equal(evaluate("initialRegion('xx')"),'RU');
   assert.equal(evaluate("regionLocales.size"),193);
+  assert.ok(evaluate("cisCodes.every(code=>translations['Настройки'][code] && translations['Настройки'][code]!==translations['Настройки'].en)"));
+  assert.ok(evaluate("sanitize({sleepLayout:{sleepTime:{x:2,y:.2,scale:1}}}).sleepLayout.sleepTime===undefined"));
+  assert.ok(evaluate("sanitize({adaptiveWidgets:false}).adaptiveWidgets===false"));
   assert.ok(evaluate("excludedPrism.has('RU') && excludedPrism.has('IR') && !excludedPrism.has('CA')"));
   assert.ok(evaluate("sanitize({clockScale:1000,aodDelay:1}).aodDelay===120 && sanitize({fontData:'invalid!'}).fontData===''"));
   assert.ok(evaluate("sanitize({region:'XX',timeZone:'wrong',forecastDays:10,temperature:'K'}).forecastDays===3"));
@@ -145,7 +148,7 @@ async function run() {
   assert.ok(record.wallpaperImage);
   await evaluate("settings.animations=false;save()");
   assert.ok(!('wallpaperImage' in writes[1]));
-  assert.ok(evaluate("Object.keys(languages).length === 21 && Object.values(translations).every(row=>Object.keys(languages).every(lang=>lang==='ru'||row[lang]))"));
+  assert.ok(evaluate("Object.keys(languages).length === 27 && Object.values(translations).every(row=>Object.keys(languages).every(lang=>lang==='ru'||row[lang]))"));
   nodes.voice.click();
   nodes.dictate.click();
   assert.equal(session.lang,'ru-RU');

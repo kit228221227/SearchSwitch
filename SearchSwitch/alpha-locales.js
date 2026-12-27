@@ -553,3 +553,14 @@ for(const [key,value] of Object.entries({
  "Сохранить в облако": "حفظ في السحابة",
  "Выйти": "تسجيل الخروج"
 }))translations[key].ar=value;
+
+for(const [key,en,ar] of [
+ ['Ручная настройка','Manual layout','ضبط يدوي'],
+ ['Автоадаптация виджетов','Auto-fit widgets','تكييف الأدوات تلقائيًا'],
+ ['Настройте часы и виджеты на чёрном экране.','Arrange the clock and widgets on a black screen.','رتب الساعة والأدوات على شاشة سوداء.'],
+ ['Размеры подстраиваются под формат экрана.','Sizes adapt to the screen aspect ratio.','تتكيف الأحجام مع أبعاد الشاشة.'],
+ ['Обновлены группы настроек и форма строки поиска.','Settings groups and search bar corners have changed.','تحديث مجموعات الإعدادات وزوايا شريط البحث.'],
+ ['Отсечки на ползунках','Slider ticks','علامات التدريج'],
+ ['Выбирайте значения по отметкам на шкале.','Use the marks to choose a value.','استخدم العلامات لاختيار القيمة.'],
+ ['Добавлены языки стран СНГ.','New languages for CIS countries.','لغات جديدة لدول رابطة الدول المستقلة.']
+])translations[key]=Object.fromEntries(Object.keys(languages).map(k=>[k,k==='ru'?key:k==='ar'?ar:en]));

@@ -6,7 +6,7 @@ function accountSession(){
     return session?.token && session.key ? session : null;
   }catch{return null;}
 }
-const accountText=(ru,en)=>locale==='ar'?t(ru):!locale||locale==='ru'?ru:en;
+const accountText=(ru,en)=>translations[ru]?.[locale]??(!locale||locale==='ru'?ru:en);
 const notice=text=>$('accountNotice').textContent=text;
 const cloudLock=task=>navigator.locks.request('ss-profile',task);
 const encodeAccount=new TextEncoder();

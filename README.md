@@ -2,20 +2,43 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-Alpha%201.0-blue)
+![Version](https://img.shields.io/badge/version-Alpha%201.5-blue)
 ![Status](https://img.shields.io/badge/status-Alpha-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
 ![Price](https://img.shields.io/badge/price-Free-success)
 
 
-[Download Alpha 1.0 for Chrome](https://github.com/kit228221227/SearchSwitch/releases/download/alpha-1.0/SearchSwitch-2.0.0.zip) · [Release notes](releases/2.0.0.md) · [Privacy policy](PRIVACY.md)
+[Download Alpha 1.5 for Chrome](https://github.com/kit228221227/SearchSwitch/releases/download/SearchSwitch-Alpha1.5/SearchSwitch-Alpha1.5.zip) · [Release notes](releases/2.1.0.md) · [Privacy policy](PRIVACY.md)
 
 ## About SearchSwitch
 
 SearchSwitch puts web search, AI assistants and online services in one search bar on your Chrome new tab. Pick a provider for each query, organize shortcuts into folders and customize your page with widgets, music and animated wallpapers.
 
-## ✨ What’s new in Alpha 1.0
+## ✨ What’s new in Alpha 1.5
+
+### Always On Display
+
+The clock and enabled widgets now appear immediately on a solid black background. Wallpaper dimming has been removed. Open **Settings → Interface → Always On Display → AOD settings** to configure the timer and wake behaviour.
+
+Choose **Manual layout**. Select an item on the screen or in the toolbar, drag it to a new position and adjust its scale from 50% to 200%. Use **Save** at the upper left to exit, **Reset** for the initial arrangement or **Escape** to discard edits. Turn on Weather or Calendar in Widgets and enable Widgets in AOD to include them. The AOD layout is separate from the home page.
+
+### Layout and controls
+
+- **Auto-fit widgets** in Widgets adapts sizing to the screen shape. It is on by default and works with the individual size sliders.
+- Custom search engines now appear in the first settings group. New Year mode is in the second. Saved custom orders are preserved.
+- The rectangular search bar has rounded corners. Range controls have up to eight tick marks.
+- **What's new** shows Alpha 1.5 first, followed by Alpha 1.0. Both use square icon tiles.
+
+### Languages
+
+Azerbaijani, Kyrgyz, Tajik, Uzbek, Turkmen and Romanian are now available. The update also fills gaps in Belarusian, Kazakh, Armenian and Ukrainian. Translations are bundled locally.
+
+### Update
+
+Download **SearchSwitch-Alpha1.5.zip**. Copy the contents of the extracted SearchSwitch folder into the existing extension folder and reload it in Chrome. Chrome uses build 2.1.0. No new permissions.
+
+## Previous releases · Alpha 1.0
 
 Alpha 1.0 starts a new naming series. Chrome uses build 2.0.0 to upgrade from 1.22.0. Open **What's new** at the bottom of Settings for the animated tour.
 
@@ -609,7 +632,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch Alpha 1.0](releases/2.0.0.md) · [SearchSwitch 1.22.0 — Accounts and cloud backup](releases/1.22.0.md) · [SearchSwitch 1.21.0 — DeepSeek, quote colours and shortcuts](releases/1.21.0.md) · [SearchSwitch 1.20.0 — One-time Luna codes](releases/1.20.0.md) · [SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch Alpha 1.5](releases/2.1.0.md) · [SearchSwitch Alpha 1.0](releases/2.0.0.md) · [SearchSwitch 1.22.0 — Accounts and cloud backup](releases/1.22.0.md) · [SearchSwitch 1.21.0 — DeepSeek, quote colours and shortcuts](releases/1.21.0.md) · [SearchSwitch 1.20.0 — One-time Luna codes](releases/1.20.0.md) · [SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 

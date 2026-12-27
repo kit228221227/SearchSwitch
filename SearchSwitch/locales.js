@@ -3590,8 +3590,8 @@ const translations = {
     "rn": "Ibara ry’amajambo"
   },
   "Основной цвет": {
-    "uk": "Accent colour",
-    "en": "Основний колір",
+    "uk": "Основний колір",
+    "en": "Accent colour",
     "pl": "Kolor akcentu",
     "be": "Асноўны колер",
     "de": "Akzentfarbe",
@@ -3611,8 +3611,8 @@ const translations = {
     "rn": "Ibara nyamukuru"
   },
   "Техническая поддержка": {
-    "uk": "Technical support",
-    "en": "Технічна підтримка",
+    "uk": "Технічна підтримка",
+    "en": "Technical support",
     "pl": "Pomoc techniczna",
     "be": "Тэхнічная падтрымка",
     "de": "Technischer Support",
@@ -3632,8 +3632,8 @@ const translations = {
     "rn": "Imfashanyo mu vy’ubuhinga"
   },
   "Перетащите файл или вставьте его": {
-    "uk": "Drop a file or paste it here",
-    "en": "Перетягни або встав файл",
+    "uk": "Перетягни або встав файл",
+    "en": "Drop a file or paste it here",
     "pl": "Przeciągnij lub wklej plik",
     "be": "Перацягні або ўстаў файл",
     "de": "Datei hier ablegen oder einfügen",

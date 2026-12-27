@@ -37,6 +37,12 @@ function sanitize(old) {
   if(!/^#[a-f0-9]{6}$/i.test(data.aodColor))data.aodColor=defaults.aodColor;
   if(data.fontData.length>2800000||!/^[A-Za-z0-9+/]+=*$/.test(data.fontData))data.fontData=data.fontName='';
   data.fontName=data.fontName.slice(0,120);
+  for(const id of ['sleepTime','weatherWidget','calendarWidget']){
+    const point=old.sleepLayout?.[id];
+    if(point && [point.x,point.y].every(n=>Number.isFinite(n)&&n>=0&&n<=1)&&
+      Number.isFinite(point.scale)&&point.scale>=.5&&point.scale<=2)
+      data.sleepLayout[id]={x:point.x,y:point.y,scale:point.scale};
+  }
   if (!data.developerUnlocked) data.developerMode=false;
   if (Array.isArray(old.settingsOrder)) {
     data.settingsOrder=[...new Set(old.settingsOrder.filter(id=>sectionIds.includes(id)))];
