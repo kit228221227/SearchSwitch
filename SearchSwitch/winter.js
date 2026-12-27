@@ -119,7 +119,7 @@ function breakIce(event) {
       ctx.drawImage(texture,0,0);
       ctx.restore();
     }
-    requestAnimationFrame(draw);
+    visualFrame(draw);
   }
   draw(start);
 }

@@ -80,7 +80,10 @@ const defaults = {
   suggest:true, rememberQueries:false, recentQueries:[],
   wishDates:[], treeEnabled:true, newYearAward:false, forestAward:false,
   language:'',
-  theme:'system',
+  theme:'system', boldText:false,squareBar:false,fontData:'',fontName:'',
+  clockScale:100,weatherScale:100,calendarScale:100,
+  aodEnabled:false,aodDelay:120,aodWidgets:false,aodTime:true,aodDim:true,
+  aodLarge:true,aodSize:120,aodColor:'#ffffff',aodMove:false,
   accentColor:'', quoteColor:'', bookmarkColor:'',
   lightStart:'07:00',
   darkStart:'18:00',
@@ -198,6 +201,7 @@ function applyTheme(){
   document.documentElement.dataset.theme = scheduled ? scheduledTheme(clock,settings.lightStart,settings.darkStart) :
     settings.theme === 'system' ? (media.matches ? 'dark' : 'light') : settings.theme;
   applyAccent(settings.accentColor);
+  if(document.createTreeWalker && typeof syncAlpha==="function")syncAlpha();
   if ($('settings').open) renderBookmarkColor();
   clearTimeout(themeTimer);
   if (scheduled) themeTimer = setTimeout(applyTheme,60000-now.getSeconds()*1000-now.getMilliseconds());
@@ -855,7 +859,7 @@ settingsDialog.addEventListener('close',()=>{
 });
 
 function renderSettings(){
-  if(document.createTreeWalker)accountBadge();
+  if(document.createTreeWalker){accountBadge();syncAlpha();}
   $('bookmarksEnabled').checked=settings.bookmarksEnabled;
   renderBookmarkColor();
   renderExtras();

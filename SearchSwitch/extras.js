@@ -181,7 +181,7 @@ function initExtras(){
   $('wishTree').addEventListener('click',()=>receiveWish());
   window.speechSynthesis?.getVoices();
   setInterval(()=>{if(ready && !document.hidden) syncTree();},60000);
-  initTransfer();
+
   window.addEventListener('resize',paintLandscape);
   reducedMotion.addEventListener('change',paintLandscape);
   document.addEventListener('visibilitychange',()=>{if(ready){syncTree();paintLandscape();}});
@@ -202,11 +202,11 @@ function syncLandscape(){
 }
 let forestFrame=0,lastPaint=0,forestTrees;
 function cancelAnimationFrameIfNeeded(){
-  if(forestFrame) cancelAnimationFrame(forestFrame);
+  if(forestFrame) cancelVisualFrame(forestFrame);
   forestFrame=0;
 }
 function forestTick(now){
-  if(now-lastPaint<16){forestFrame=requestAnimationFrame(forestTick);return;}
+  if(now-lastPaint<16){forestFrame=visualFrame(forestTick);return;}
   lastPaint=now;
   forestFrame=0;
   paintLandscape();
@@ -298,7 +298,7 @@ function paintLandscape(){
   }
   if(settings.animations && !reducedMotion.matches && (winter || cloudy))
     if(winter) landscapeTimer=setTimeout(paintLandscape,30000);
-    else forestFrame=requestAnimationFrame(forestTick);
+    else forestFrame=visualFrame(forestTick);
 }
 
 
@@ -322,11 +322,15 @@ function encodeBlob(blob){
     reader.readAsDataURL(blob);
   });
 }
-async function generateTransfer(){
+async function generateTransfer(cloud=false){
   await pending;
   if (!ready) throw Error();
   const data=await load();
   delete data.recentQueries;
+  if(cloud){
+    await loadLuna();
+    data.lunaRecovery=lunaVault.records.map(r=>r.recovery).filter(k=>recoveryPattern.test(k));
+  }
   const compressed=new Blob([JSON.stringify(data)]).stream().pipeThrough(new CompressionStream('gzip'));
   const parts=[keyPrefix+await encodeBlob(await new Response(compressed).blob())];
   for(const [item,key] of mediaRefs(data)){
@@ -336,7 +340,7 @@ async function generateTransfer(){
   }
   return parts.join(':');
 }
-async function restoreTransfer(text){
+async function restoreTransfer(text,cloud=false){
   if (!text.startsWith(keyPrefix) || text.length>330000000) throw Error();
   const [header,...files]=text.slice(keyPrefix.length).split(':');
   if(header.length>23000000) throw Error();
@@ -351,6 +355,13 @@ async function restoreTransfer(text){
   const raw=JSON.parse(await new Blob(chunks).text());
   if(![5,6,7].includes(raw?.searchSettingsVersion) || !Array.isArray(raw.shortcuts) || !Array.isArray(raw.hiddenEngines) ||
     !Array.isArray(raw.custom) || !raw.theme || typeof raw.wallpaper!=='string') throw Error();
+  if(cloud&&Array.isArray(raw.lunaRecovery)){
+    for(const recovery of raw.lunaRecovery.slice(0,11)){
+      if(!recoveryPattern.test(recovery)||lunaVault.records.some(r=>r.recovery===recovery))continue;
+      const result=await redeemLuna(recovery,await recoveryHash(recovery),true);
+      if(!result.startsWith('✓')&&result!=='Обои уже получены')throw Error('Luna');
+    }
+  }
   const data=sanitize(raw),refs=mediaRefs(data);
   if(files.length!==refs.length || raw.shortcuts.length!==data.shortcuts.length || raw.custom.length!==data.custom.length) throw Error();
   await pending;
@@ -381,50 +392,6 @@ async function restoreTransfer(text){
     throw error;
   }
 }
-function initTransfer(){
-  const field=$('transferText'),file=$('keyFile'),status=$('transferStatus');
-  let generated='';
-  function clearKey(){
-    generated=field.value=file.value='';
-    $('saveKey').hidden=true;
-    status.textContent='';
-  }
-  $('settings').addEventListener('close',clearKey);
-  field.addEventListener('input',()=>{file.value='';$('saveKey').hidden=true;});
-  file.addEventListener('change',()=>{field.value='';$('saveKey').hidden=true;});
-  async function run(action){
-    if ($('loadKey').disabled) return;
-    $('loadKey').disabled=$('generateKey').disabled=true;
-    status.textContent='…';
-    try{await action();status.textContent='✓';}
-    catch{status.textContent=t('Ошибка переноса');}
-    finally{$('loadKey').disabled=$('generateKey').disabled=false;}
-  }
-  $('generateKey').addEventListener('click',()=>run(async()=>{
-    clearKey();
-    generated=await generateTransfer();
-    $('saveKey').hidden=false;
-    if (generated.length<1000000){field.value=generated;field.select();}
-  }));
-  $('saveKey').addEventListener('click',()=>{
-    const link=document.createElement('a');
-    link.download='SearchSwitch.txt';
-    link.href=URL.createObjectURL(new Blob([generated],{type:'text/plain'}));
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-  });
-  $('loadKey').addEventListener('click',()=>run(async()=>{
-    const source=file.files[0];
-    if (source?.size>330000000) throw Error();
-    const text=source?await source.text():field.value.trim();
-    if(!text.startsWith(keyPrefix)) throw Error();
-    if(!confirm(t('Ключ содержит личные данные и файлы. Не публикуйте его. Загрузка заменит настройки.'))) return;
-    await restoreTransfer(text);
-    location.reload();
-  }));
-}
-
-
 async function redeemPromo(value){
   const bytes=new TextEncoder().encode(value.trim().toUpperCase());
   const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));

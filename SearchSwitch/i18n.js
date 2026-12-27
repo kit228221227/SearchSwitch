@@ -40,6 +40,7 @@ function applyLanguage(preference) {
   }
   locale = next;
   document.documentElement.lang = locale;
+  document.documentElement.dir=locale==='ar'?'rtl':'ltr';
   labels.forEach(render => render());
   for(const caption of document.querySelectorAll('.drop-caption')) caption.textContent=t('Перетащите файл или вставьте его');
   $('language').value = locale;

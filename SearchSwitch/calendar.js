@@ -25,7 +25,9 @@ const regionalHolidays={
 };
 function holidayName(region,day){
   const entry=day==='01-01'?'01-01 Новый год|New Year':regionalHolidays[region]?.find(item=>item.startsWith(day+' '));
-  return entry?.slice(6).split('|')[locale==='ru'?0:1] || '';
+  const name=entry?.slice(6).split('|')[locale==='ru'?0:1] || '';
+  if(locale!=='ar')return name;
+  return {'New Year':'رأس السنة','Russia Day':'يوم روسيا','Unity Day':'يوم الوحدة','Independence Day':'يوم الاستقلال','Constitution Day':'يوم الدستور',Christmas:'عيد الميلاد','Boxing Day':'يوم الهدايا','German Unity Day':'يوم الوحدة الألمانية','Bastille Day':'يوم الباستيل','Armistice Day':'يوم الهدنة','Republic Day':'يوم الجمهورية','National Day':'اليوم الوطني','Labour Day':'عيد العمال','Portugal Day':'يوم البرتغال','Freedom Day':'يوم الحرية','National Foundation Day':'يوم التأسيس','Children’s Day':'يوم الطفل','Liberation Day':'يوم التحرير',Songkran:'سونغكران','Independence Movement Day':'يوم حركة الاستقلال','Victory Day':'يوم النصر','Heritage Day':'يوم التراث'}[name]||name;
 }
 function validEventDate(value){
   if (typeof value!=='string' || !/^[1-9]\d{3}-\d\d-\d\d$/.test(value)) return false;

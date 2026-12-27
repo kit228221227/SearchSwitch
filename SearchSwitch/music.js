@@ -18,7 +18,7 @@ function renderMusicControls(){
 
 function showSpectrum(){
   const canvas = $('spectrum');
-  cancelAnimationFrame(frame);
+  cancelVisualFrame(frame);
   canvas.hidden = !settings.visualizer || !settings.animations || reducedMotion.matches || player.paused || document.hidden;
   if (canvas.hidden) return;
   const data = new Uint8Array(analyser.frequencyBinCount);
@@ -32,7 +32,7 @@ function showSpectrum(){
       const height=2+Math.pow(data[bin]/255,2)*86;
       ctx.fillRect(i*12,90-height,7,height);
     }
-    frame=requestAnimationFrame(paint);
+    frame=visualFrame(paint);
   }
   paint();
 }

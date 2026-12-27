@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Новая вкладка</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="alpha.css">
 <link id="tabIcon" rel="icon" href="icons/32.png">
 </head>
 <body>
@@ -33,6 +34,7 @@
     <h2>Закладки</h2>
     <input id="bookmarkName" maxlength="160" placeholder="Название" aria-label="Название">
     <input id="bookmarkUrl" type="url" required placeholder="https://" aria-label="URL">
+    <div id="bookmarkPhotoRow"><button type="button" class="secondary fileTarget" id="bookmarkPick">Выбрать значок</button><img id="bookmarkPreview" width="28" height="28" alt="" hidden><button type="button" id="bookmarkClear" class="secondary">Сбросить</button><input type="file" id="bookmarkImage" accept="image/png,image/jpeg,image/webp,image/x-icon" hidden></div>
     <select id="bookmarkParent" aria-label="Папка"></select>
     <button class="primary" type="submit">Сохранить</button>
     <button class="secondary" type="button" data-close="bookmarkEditor">Отмена</button>
@@ -163,7 +165,7 @@
         <label>Регион аккаунта<select id="accountRegion"></select></label>
         <label>Лицензионный ключ<input id="accountInvite" autocomplete="off" maxlength="48" placeholder="SS-…"></label>
       </div>
-      <p class="setting-help">После входа настройки, адреса и файлы сохраняются в облаке в зашифрованном виде. История запросов и Luna остаются на устройстве. Восстановления пароля нет.</p>
+      <p class="setting-help">После входа настройки, адреса и файлы сохраняются в облаке в зашифрованном виде. Ключи Luna входят в копию. История запросов остаётся на устройстве. Восстановления пароля нет.</p>
       <button class="primary" id="accountSubmit" type="submit">Войти</button>
       <button class="secondary" id="accountMode" type="button">Регистрация</button>
     </form>
@@ -171,11 +173,11 @@
       <button type="button" id="accountAvatar" class="accountPhoto" aria-label="Выбрать фото"></button>
       <input type="file" id="accountFile" hidden accept="image/jpeg,image/png,image/webp">
       <label>Username<input id="profileName" required pattern="[A-Za-z0-9_]{3,32}" maxlength="32" autocomplete="username"></label>
-      <label>ID<input id="profileId" required readonly maxlength="9" pattern="[A-Za-z]{2}[0-9]{7}"></label>
+      <label>ID<input id="profileId" required readonly ></label>
       <label>Описание профиля<textarea id="profileBio" maxlength="300" rows="3"></textarea></label>
       <div id="profileExtras" hidden>
-        <label>Обводка профиля<select id="accountFrame"><option value="">Выкл.</option><option value="color">Цвет</option><option value="rainbow">Радужное переливание</option><option value="white">Белое переливание</option></select></label>
-        <input id="frameColor" type="color" aria-label="Цвет обводки" hidden>
+        <label>Обводка профиля<select id="accountFrame" hidden><option value="">Выкл.</option><option value="color">Цвет</option><option value="rainbow">Радужное переливание</option><option value="white">Белое переливание</option></select></label>
+        <div id="frameCards"></div><input id="frameColor" type="color" aria-label="Цвет обводки" hidden>
       </div>
       <button class="primary" type="submit">Сохранить</button>
       <div class="setting"><span>Регион аккаунта</span><strong id="profileRegion"></strong></div>
@@ -187,12 +189,12 @@
   </section>
   <div id="settingsIndex">
 
-  <button type="button" class="prefs section-heading" style="--tile:#737985" aria-controls="generalPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg><span>Основные</span></button>
-  <button type="button" class="prefs section-heading" style="--tile:#8551dc" aria-controls="appearancePage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 3v18m3-16v14m3-12v10"/></svg><span>Интерфейс</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#737985" aria-controls="generalPage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" stroke-width="2.6"/></svg><span>Основные</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#8551dc" aria-controls="appearancePage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Интерфейс</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#2868d9" aria-controls="providersPage" id="visibilityHeading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><span>Поисковые системы</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#ef8b21" aria-controls="customProvidersPage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg><span>Свои поисковые системы</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#7056dd" aria-controls="linksPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Ярлыки</span></button>
-  <button type="button" class="prefs section-heading" style="--tile:#0298bc" aria-controls="widgetsPage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>Виджеты</span></button>
+  <button type="button" class="prefs section-heading" style="--tile:#0298bc" aria-controls="widgetsPage"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Виджеты</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#4775ec" aria-controls="servicesPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Сервисы</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#e94a60" aria-controls="audioPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-3v12M9 9l11-3M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>Музыка</span></button>
   <button type="button" class="prefs section-heading" style="--tile:#219969" aria-controls="backgroundPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l5-5 4 4 4-6 5 7M7 8h1"/></svg><span>Обои</span></button>
@@ -204,21 +206,15 @@
     <button id="resetSectionOrder" class="secondary" type="button" hidden>По умолчанию</button>
     <button id="editOrder" type="button" class="secondary" hidden aria-pressed="false" aria-label="Порядок разделов" title="Порядок разделов">✎</button>
   </div>
-  <button type="button" id="version" class="privacy">SearchSwitch 1.22.0</button>
+  <button id="releaseOpen" type="button" aria-controls="releasePage"><span>Список изменений</span> · Alpha 1.0</button>
+  <button type="button" id="version" class="privacy">SearchSwitch Alpha 1.0</button>
   </div>
+  <section class="prefs-body" id="releasePage" hidden><h3 id="releasePageTitle">Alpha 1.0</h3><div id="releaseList"></div></section>
   <section class="prefs-body" id="generalPage" aria-labelledby="generalPageTitle" hidden>
     <h3 id="generalPageTitle">Основные</h3>
     <label class="setting"><span>Недавние запросы (локально)</span><input id="rememberQueries" class="switch" type="checkbox" role="switch"></label>
     <button class="secondary" type="button" id="clearQueries">Очистить запросы</button>
-    <details id="transfer"><summary>Перенос настроек</summary>
-      <p class="privacy">Ключ содержит личные данные и файлы. Не публикуйте его. Загрузка заменит настройки.</p>
-      <textarea id="transferText" aria-label="Ключ настроек" spellcheck="false"></textarea>
-      <button type="button" class="secondary" id="generateKey">Создать ключ</button>
-      <button type="button" class="secondary" id="saveKey" hidden>Скачать</button>
-      <input type="file" id="keyFile" accept=".txt">
-      <button type="button" class="secondary" id="loadKey">Загрузить настройки</button>
-      <p id="transferStatus" role="status"></p>
-    </details>
+
     <label class="setting" id="developerRow" hidden><span>Режим разработчика</span><input id="developerMode" type="checkbox" class="switch" role="switch"></label>
   <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Язык</span></span><select id="language"></select></label>
     <label class="setting"><span>Регион</span><select id="region"></select></label>
@@ -238,6 +234,9 @@
   </section>
   <section class="prefs-body" id="widgetsPage" aria-labelledby="widgetsPageTitle" hidden>
     <h3 id="widgetsPageTitle">Виджеты</h3>
+    <label class="setting"><span>Часы</span><input type="range" min="50" max="175" id="clockScale"><output id="clockScaleOut"></output></label>
+<label class="setting"><span>Погода</span><input type="range" min="50" max="175" id="weatherScale"><output id="weatherScaleOut"></output></label>
+<label class="setting"><span>Календарь</span><input type="range" min="50" max="175" id="calendarScale"><output id="calendarScaleOut"></output></label>
     <button class="primary" type="button" id="editLayout">Изменить положение</button>
     <label class="setting"><span>Календарь</span><input id="calendarEnabled" type="checkbox" class="switch" role="switch"></label>
     <div id="calendarControls" hidden>
@@ -289,6 +288,24 @@
   </section>
   <section class="prefs-body" id="appearancePage" aria-labelledby="appearancePageTitle" hidden>
     <h3 id="appearancePageTitle">Интерфейс</h3>
+    <div id="themeCards"><button type="button" data-choice="light"><i></i><span>Светлая</span></button><button type="button" data-choice="dark"><i></i><span>Тёмная</span></button><button type="button" data-choice="oled"><i></i><span>OLED</span></button></div>
+  <div class="setting"><label for="theme" class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 2v20M15 5v14M18 7v10"/></svg><span>Интерфейс</span></label><select id="theme"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option><option value="oled">OLED — чёрная</option><option value="schedule">По расписанию</option></select></div>
+  <div id="scheduleFields" hidden>
+    <label class="setting"><span>Светлая</span><input id="lightStart" type="time" required></label>
+    <label class="setting"><span>Тёмная</span><input id="darkStart" type="time" required></label>
+  </div>
+    <label class="setting"><span>Прямоугольная строка поиска</span><input class="switch" role="switch" type="checkbox" id="squareBar"></label>
+    <label class="setting"><span>Always On Display</span><input class="switch" role="switch" type="checkbox" id="aodEnabled"></label>
+    <details id="aodOptions" hidden><summary>Настройки AOD</summary>
+    <label class="setting"><span>Ожидание</span><input type="range" min="30" max="600" id="aodDelay"><output id="aodDelayOut"></output></label>
+    <label class="setting"><span>Минуты</span><input type="number" step="any" min=".5" max="10" id="aodMinutes"></label>
+    <label class="setting"><span>Виджеты</span><input class="switch" role="switch" type="checkbox" id="aodWidgets"></label><label class="setting"><span>Время</span><input class="switch" role="switch" type="checkbox" id="aodTime"></label><label class="setting"><span>Затемнение обоев</span><input class="switch" role="switch" type="checkbox" id="aodDim"></label><label class="setting"><span>Большие часы</span><input class="switch" role="switch" type="checkbox" id="aodLarge"></label>
+    <label class="setting"><span>Размер часов</span><input type="range" min="32" max="260" id="aodSize"><output id="aodSizeOut"></output></label>
+    <label class="setting"><span>Цвет часов</span><input type="color" id="aodColor"></label>
+    <label class="setting"><span>Выход по движению мыши</span><input class="switch" role="switch" type="checkbox" id="aodMove"></label>
+    <p class="setting-help">Нажмите на экран для выхода.</p></details>
+    <div class="alphaFiles"><button type="button" id="fontPick" class="secondary fileTarget">Загрузить шрифт</button><input id="fontUpload" type="file" accept=".woff2,.woff,.ttf,.otf" hidden><button class="secondary" type="button" id="fontClear">Сбросить</button></div>
+    <small id="fontStatus" role="status"></small>
     <label class="setting"><span>Панель закладок</span><input id="bookmarksEnabled" type="checkbox" class="switch" role="switch"></label>
     <div id="bookmarkColorControls" hidden>
       <div class="setting">
@@ -303,11 +320,7 @@
   <div class="setting"><label for="accentColor">Основной цвет</label><input id="accentColor" type="color" value="#287ee6"><button type="button" class="secondary" id="resetAccent">Сбросить</button></div>
   <div class="setting"><label for="quoteColor">Цвет цитат</label><input id="quoteColor" type="color" value="#808080"><button type="button" class="secondary" id="resetQuoteColor">Сбросить</button></div>
   <div id="swatches"></div>
-  <div class="setting"><label for="theme" class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 2v20M15 5v14M18 7v10"/></svg><span>Интерфейс</span></label><select id="theme"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option><option value="oled">OLED — чёрная</option><option value="schedule">По расписанию</option></select></div>
-  <div id="scheduleFields" hidden>
-    <label class="setting"><span>Светлая</span><input id="lightStart" type="time" required></label>
-    <label class="setting"><span>Тёмная</span><input id="darkStart" type="time" required></label>
-  </div>
+
   <div class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c4 0-1-6 4-6h2c6 0 4-12-6-12M6 12h1m1-4h1m3-2h1m3 3h1"/></svg><span>Официальные темы Chrome</span></span><button id="openChromeThemes" class="secondary inline-button" type="button">Открыть</button></div>
   <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h16v3M12 5v14m-4 0h8"/></svg><span>Подпись под логотипом</span></span><select id="captionMode">
     <option value="default">Слоган</option><option value="custom">Свой текст</option>
@@ -329,7 +342,7 @@
   <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 16h8"/></svg><span>Показывать подсказки снизу</span></span><input id="showHints" class="switch" type="checkbox" role="switch"></label>
   <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l11 7-11 7zM3 8h4m-6 4h6m-4 4h4"/></svg><span>Анимации интерфейса</span></span><input id="animations" class="switch" type="checkbox" role="switch"></label>
   <label class="setting"><span class="setting-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h12v12H3zM9 9h12v12H9z"/></svg><span>Прозрачность интерфейса</span></span><input id="transparency" class="switch" type="checkbox" role="switch"></label>
-  <p class="setting-help">Полупрозрачные панели с размытием фона. При отключении панели становятся непрозрачными.</p>
+  <p class="setting-help">Полупрозрачные панели с размытием фона. При отключении панели становятся непрозрачными.</p><label class="setting"><span>Жирный текст</span><input class="switch" role="switch" type="checkbox" id="boldText"></label>
 
   </section>
   <section class="prefs-body" id="backgroundPage" aria-labelledby="backgroundPageTitle" hidden>
@@ -512,7 +525,9 @@
     <div id="lunaKeys"></div>
   </details>
 </dialog>
+<dialog id="sleepScreen" aria-label="Always On Display"><time id="sleepTime"></time><div id="sleepWidgets"></div></dialog>
 <script src="locales.js"></script>
+<script src="alpha-locales.js"></script>
 <script src="i18n.js"></script>
 <script src="settings.js"></script>
 <script src="media.js"></script>
@@ -535,5 +550,6 @@
 <script src="voice.js"></script>
 <script src="assistant.js"></script>
 <script src="account.js"></script>
+<script src="alpha.js"></script>
 </body>
 </html>

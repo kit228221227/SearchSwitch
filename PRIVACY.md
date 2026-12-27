@@ -1,8 +1,8 @@
 # SearchSwitch — Privacy Policy
 
-**Extension version 1.22.0**
+**Alpha 1.0 (Chrome build 2.0.0)**
 
-Last updated: December 24, 2026
+Last updated: December 27, 2026
 
 ## 1. General Information
 
@@ -147,7 +147,7 @@ Luna uses the locally stored forecast coordinates and device time for an approxi
 
 When you register, the extension sends your username, selected region, one-time invitation, random salt and password-derived authentication proof over HTTPS to searchswitch-luna.searchswitch-luna-cloud.workers.dev. The extension derives authentication and backup keys locally with PBKDF2-SHA-256 (600,000 iterations). The password itself is not sent. D1 stores a hashed verifier, salt, invitation hash, role, account ID, region, username, optional biography, avatar, border choice and login retry state. Profile fields are readable by the service operator. Photos are resized. An uploaded developer GIF is stored as supplied and may contain metadata.
 
-Signing in automatically backs up preferences, custom URLs, bookmarks, city coordinates, calendar events, wallpaper uploads, audio and other transfer-key media. The extension encrypts the backup locally with AES-GCM. Recent searches, Luna codes and receipts are excluded. Opening a new tab may retry a pending upload. A device with newer local changes cannot automatically overwrite a newer cloud revision. Cancelling a download at login pauses uploads until you choose a copy.
+Signing in automatically backs up preferences, custom URLs, bookmarks, city coordinates, calendar events, wallpaper uploads, audio, custom fonts, bookmark images and Luna recovery keys. The extension encrypts the backup locally with AES-GCM. Recent searches, original activation codes, device identifiers and signed receipts are excluded. Restoring a saved Luna key contacts the licensing endpoint for a new device receipt. Opening a new tab may retry a pending upload. A device with newer local changes cannot automatically overwrite a newer cloud revision. Cancelling a download at login pauses uploads until you choose a copy.
 
 The browser stores the session token, encryption key and profile preview locally while signed in. Server sessions use hashed tokens and expire after 30 days. Sign out before sharing your device. Signing out clears local account credentials and attempts to revoke the session. It leaves local preferences, files and server data intact. Uninstalling or resetting preferences does not delete the account. Incomplete uploads may remain until the next upload. The service retains the profile and latest backup until deletion. Contact the maintainer to arrange deletion privately. Do not post passwords or keys on GitHub.
 
@@ -159,11 +159,16 @@ SearchSwitch works without Luna activation. When you enter a Luna code, SearchSw
 
 Cloudflare processes network metadata such as IP addresses to serve and protect the endpoint. See https://www.cloudflare.com/privacypolicy/. Contact the maintainer for support without posting your code or recovery key publicly.
 
-Signed receipts, a random installation ID and recovery keys stay locally in the browser profile. Pending claims retain a code hash and recovery secret so interrupted requests can be retried. Opening a new tab does not check licences online. Preference reset keeps the licence store. Uninstalling or deleting the browser profile can remove it. Anyone with a recovery key may use it on another device.
+Signed receipts and the random installation ID stay local. Recovery keys are also included in encrypted account backups for signed-in users. Pending claims retain a code hash and recovery secret so interrupted requests can be retried. Opening a new tab does not check licences online. Preference reset keeps the licence store. Uninstalling or deleting the browser profile can remove it. Anyone with a recovery key may use it on another device.
 
 ### Settings transfer
 
-An optional transfer key holds unencrypted preferences including city coordinates, URLs, custom search templates, bookmarks, wallpaper folders, uploaded media, folder covers, calendar events, wish progress and awards. Recent queries, Luna licences and recovery secrets are excluded. Export and import run locally. Keep key files and clipboard copies private. Imported settings can enable network features including weather and change the selected search service. Only import a trusted key.
+Settings transfer uses an account. Legacy configuration key import and export controls were removed. Previously exported files remain unencrypted. Keep them private.
+
+### Regional catalogue and idle display
+
+The chosen region controls two built-in wallpapers locally. The catalogue excludes Russia, Belarus and member states listed on the [Human Dignity Trust map](https://www.humandignitytrust.org/lgbt-the-law/map-of-criminalisation/) at release preparation. This is a catalogue preference, not an assessment of wallpaper legality. AOD detects activity inside the tab. It does not record or transmit keystrokes or pointer positions.
+
 Browser history and information retained by third-party services are managed separately and may need to be deleted through the browser or the relevant service.
 
 ## 9. Limited Use

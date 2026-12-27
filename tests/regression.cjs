@@ -9,7 +9,7 @@ async function run() {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size, ids.length);
   const manifest = JSON.parse(fs.readFileSync('manifest.json','utf8'));
-  assert.ok(html.includes('SearchSwitch '+manifest.version+'</button>'));
+  assert.ok(html.includes('SearchSwitch '+manifest.version_name+'</button>'));
   assert.ok(html.includes('id="accentColor" type="color"'));
   assert.deepEqual(manifest.permissions,['storage','search','favicon']);
   assert.deepEqual(manifest.optional_host_permissions,['https://*/*']);
@@ -46,7 +46,7 @@ async function run() {
   const ctx = vm.createContext({setInterval:()=>0,setTimeout:()=>0,clearTimeout(){},CSS:{supports:()=>false},SpeechRecognition,chrome,URL,structuredClone,matchMedia:element,
     navigator:{language:'ru',locks:{request:(key,fn)=>fn()}},
     location:{assign:url=>calls.push(url)},window:element(),console:{error(){}},
-    TextEncoder,TextDecoder,
+    TextEncoder,TextDecoder,innerWidth:1440,innerHeight:900,
     document:{...element(),hidden:false,documentElement:element(),createElement:element,
       querySelectorAll:()=>[],getElementById:id=>nodes[id]}});
   const evaluate = code=>vm.runInContext(code,ctx);
@@ -88,10 +88,12 @@ async function run() {
   assert.equal(evaluate("shortcutIcon({url:'https://user@example.com/'})"),'');
   delete chrome.runtime;
   assert.equal(evaluate("initialRegion('en-US')"),'US');
-  assert.equal(evaluate("initialRegion('fr-CA')"),'FR');
+  assert.equal(evaluate("initialRegion('fr-CA')"),'CA');
   assert.equal(evaluate("initialRegion('uk-UA')"),'UA');
   assert.equal(evaluate("initialRegion('xx')"),'RU');
-  assert.equal(evaluate("regionLocales.size"),20);
+  assert.equal(evaluate("regionLocales.size"),193);
+  assert.ok(evaluate("excludedPrism.has('RU') && excludedPrism.has('IR') && !excludedPrism.has('CA')"));
+  assert.ok(evaluate("sanitize({clockScale:1000,aodDelay:1}).aodDelay===120 && sanitize({fontData:'invalid!'}).fontData===''"));
   assert.ok(evaluate("sanitize({region:'XX',timeZone:'wrong',forecastDays:10,temperature:'K'}).forecastDays===3"));
   assert.ok(evaluate("sanitize({timeZone:'wrong'}).timeZone==='' && sanitize({temperature:'K'}).temperature===''"));
   assert.ok(evaluate("!settings.weatherEnabled && settings.clockEnabled"));
@@ -121,7 +123,7 @@ async function run() {
   ctx.q = 'тест +&#% 😃';
   assert.ok(evaluate("sanitize({searchSettingsVersion:5,hiddenEngines:[]}).hiddenEngines.includes('vkmusic')"));
   assert.ok(evaluate("!sanitize({searchSettingsVersion:6,hiddenEngines:[]}).hiddenEngines.includes('vkmusic')"));
-  assert.ok(evaluate("[...regionLocales.keys()].every(region=>regionalHolidays[region]?.length>=2)"));
+  assert.ok(evaluate("Object.keys(regionalHolidays).length>=20 && Object.keys(regionalHolidays).every(region=>regionalHolidays[region]?.length>=2)"));
   assert.ok(evaluate("validEventDate('2028-02-29') && !validEventDate('2027-02-29')"));
   assert.ok(evaluate("sanitize({calendarEvents:[null,{date:'2027-02-29',title:'bad'}]}).calendarEvents.length===0"));
   assert.ok(evaluate("builtin.every(e=>imageLogoPaths[e.id] || vectorLogos[e.id])"));
@@ -143,7 +145,7 @@ async function run() {
   assert.ok(record.wallpaperImage);
   await evaluate("settings.animations=false;save()");
   assert.ok(!('wallpaperImage' in writes[1]));
-  assert.ok(evaluate("Object.keys(languages).length === 20 && Object.values(translations).every(row=>Object.keys(languages).every(lang=>lang==='ru'||row[lang]))"));
+  assert.ok(evaluate("Object.keys(languages).length === 21 && Object.values(translations).every(row=>Object.keys(languages).every(lang=>lang==='ru'||row[lang]))"));
   nodes.voice.click();
   nodes.dictate.click();
   assert.equal(session.lang,'ru-RU');

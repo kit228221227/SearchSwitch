@@ -31,6 +31,12 @@ function sanitize(old) {
   for (const key of Object.keys(data)) {
     if (typeof old[key] === typeof data[key] && typeof data[key] !== 'object') data[key] = old[key];
   }
+  for(const [key,min,max] of [['clockScale',50,175],['weatherScale',50,175],['calendarScale',50,175],['aodDelay',30,600],['aodSize',32,260]]){
+    if(!Number.isFinite(data[key])||data[key]<min||data[key]>max)data[key]=defaults[key];
+  }
+  if(!/^#[a-f0-9]{6}$/i.test(data.aodColor))data.aodColor=defaults.aodColor;
+  if(data.fontData.length>2800000||!/^[A-Za-z0-9+/]+=*$/.test(data.fontData))data.fontData=data.fontName='';
+  data.fontName=data.fontName.slice(0,120);
   if (!data.developerUnlocked) data.developerMode=false;
   if (Array.isArray(old.settingsOrder)) {
     data.settingsOrder=[...new Set(old.settingsOrder.filter(id=>sectionIds.includes(id)))];

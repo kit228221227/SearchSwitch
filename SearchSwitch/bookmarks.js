@@ -6,6 +6,8 @@ function cleanBookmarks(list){
     if(!entry || typeof entry.id!=='string' || !assetId.test(entry.id) || seen.has(entry.id) ||
       typeof entry.name!=='string' || (entry.url!=='' && !validHttps(entry.url))) continue;
     const item={id:entry.id,name:entry.name.slice(0,160),url:entry.url,parent:typeof entry.parent==='string'?entry.parent:''};
+    if(typeof entry.icon==='string' && entry.icon.length<=150000 &&
+      /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(entry.icon))item.icon=entry.icon;
     if(typeof entry.siteIcon==='string' && entry.siteIcon.length<=150000 &&
       /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(entry.siteIcon)) item.siteIcon=entry.siteIcon;
     out.push(item);seen.add(item.id);
@@ -131,6 +133,7 @@ function renderBookmarks(){
 function editBookmark(item,parent,folder){
   $('bookmarkPopup').hidePopover();
   bookmarkDraft={item,folder};
+  resetBookmarkPhoto(item?.icon||'',folder);
   $('bookmarkName').value=item?.name||'';
   $('bookmarkName').required=folder;
   $('bookmarkUrl').hidden=$('bookmarkUrl').disabled=folder;
@@ -260,12 +263,13 @@ function initBookmarks(){
     }
     const submit=e.target.querySelector('[type=submit]');
     submit.disabled=true;
-    const siteIcon=folder||bundledShortcut(url)?'':item?.url===url&&item.siteIcon?item.siteIcon:await downloadSiteIcon(url);
+    const siteIcon=bookmarkPhoto||folder||bundledShortcut(url)?'':item?.url===url&&item.siteIcon?item.siteIcon:await downloadSiteIcon(url);
     submit.disabled=false;
     if(!$('bookmarkEditor').open || draft!==bookmarkDraft || (item && !settings.bookmarks.includes(item)))return;
     changeBookmarks(()=>{
       const entry=item||{id:crypto.randomUUID()};
       Object.assign(entry,{name,url,parent});
+      if(bookmarkPhoto)entry.icon=bookmarkPhoto;else delete entry.icon;
       if(siteIcon)entry.siteIcon=siteIcon;
       else delete entry.siteIcon;
       if(!item)settings.bookmarks.push(entry);

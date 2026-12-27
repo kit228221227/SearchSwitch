@@ -1,3 +1,37 @@
+# SearchSwitch Alpha 1.0
+
+**One bar. Any search.**
+
+Alpha 1.0 starts a new naming series. Chrome uses build 2.0.0 to upgrade from 1.22.0. Open **What's new** at the bottom of Settings for the animated tour.
+
+### ◐ Interface
+
+Settings now groups related rows with dividers and coloured icons. Preview Light, Dark and OLED at the top of Interface. System and scheduled switching remain available. Try bold text, square search corners or drop a TTF, OTF, WOFF or WOFF2 font up to 2 MiB into Interface. Use fonts you have permission to back up.
+
+### ◷ Always On Display
+
+Enable AOD under Interface. Choose a delay from 30 seconds to 10 minutes, set the clock size and colour, show weather and calendar widgets, dim your wallpaper and choose click or pointer movement to wake. Escape also works. AOD pauses CSS animations and wallpaper video and throttles visual callbacks to once a second. It operates inside the new tab. It cannot lock the computer, prevent system sleep or control the monitor refresh rate.
+
+### ▦ Your layout
+
+Resize the clock, weather and calendar independently from 50% to 175%, subject to available space. Wide screens fit ten shortcuts per row. Labels on the dashboard resist accidental text selection. Click or drop an image in the bookmark editor to override the site icon.
+
+### ◎ Profiles and backups
+
+Preview profile borders before saving. Developers can use text, spaces and emoji in their ID. IDs must remain unique and nonblank. Other accounts retain their assigned ID.
+
+Sign in for encrypted settings transfer. This release removes the old configuration key controls. Encrypted account backups now include Luna recovery keys. Save a fresh cloud copy on your original device before switching devices. Activations remain single-use. Keep your separate Luna recovery keys in case you lose account access.
+
+### 🌍 Languages and regions
+
+Arabic joins the language list with right-to-left layout. All 193 UN member states are available in General and at registration. Weather and calendar content still varies by region. The two built-in rainbow backgrounds follow the regional catalogue described in [Privacy](https://github.com/kit228221227/SearchSwitch/blob/main/PRIVACY.md).
+
+### Installation
+
+Extract the release ZIP. Load the **SearchSwitch** folder containing manifest.json. To upgrade, copy the contents into your existing installation folder and reload the extension in Chrome. No additional Chrome permissions.
+
+## Previous releases
+
 # 🔍 SearchSwitch 1.22.0 — Accounts and cloud backup
 
 **One bar. Any search.**

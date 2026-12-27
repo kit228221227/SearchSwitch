@@ -1,6 +1,15 @@
 'use strict';
 
 const regionLocales = new Map(Object.values(languages).map(([,tag])=>[tag.split('-')[1],tag]));
+// UN member states. Preserve the existing locale overrides for clocks and numbers.
+for(const country of 'AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CR CI HR CU CY CZ KP CD DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PA PG PY PE PH PL PT QA KR MD RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TJ TH TL TG TO TT TN TR TM TV UG UA AE GB TZ US UY UZ VU VE VN YE ZM ZW'.split(' ')){
+  if(!regionLocales.has(country)){
+    const tag=new Intl.Locale('und-'+country).maximize();
+    regionLocales.set(country,tag.language+'-'+country);
+  }
+}
+// Human Dignity Trust map plus the maintainer's RU/BY rule.
+const excludedPrism=new Set('RU BY AF BD BN ID IR IQ KW LB MY MV MM OM PK PS QA SA LK SY TM AE UZ YE DZ BF BI CM TD KM EG ER SZ ET GH GN KE LR LY MW ML MR MA NE NG SN SL SO SS SD TZ GM TG TN UG ZM ZW GD GY JM VC KI PG WS SB TO TV'.split(' '));
 const zones = ['UTC',...Intl.supportedValuesOf('timeZone')];
 function initialRegion(tag) {
   try {
@@ -46,7 +55,7 @@ function sanitizeWidgets(data,old) {
 function availableWallpaper(item) {
   if (item.moon!==undefined) return lunaUnlocked.has(item.moon);
   if (item.award) return settings[item.award];
-  return !item.regional || !['RU','BY'].includes(settings.region);
+  return !item.regional || !excludedPrism.has(settings.region);
 }
 
 const regionalLocale = () => regionLocales.get(settings.region);

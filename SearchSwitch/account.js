@@ -6,7 +6,7 @@ function accountSession(){
     return session?.token && session.key ? session : null;
   }catch{return null;}
 }
-const accountText=(ru,en)=>!locale||locale==='ru'?ru:en;
+const accountText=(ru,en)=>locale==='ar'?t(ru):!locale||locale==='ru'?ru:en;
 const notice=text=>$('accountNotice').textContent=text;
 const cloudLock=task=>navigator.locks.request('ss-profile',task);
 const encodeAccount=new TextEncoder();
@@ -65,7 +65,7 @@ async function uploadBackup(s){
   persistAccount(s);
   localStorage.removeItem('ss-dirty');
   notice('↑ …');
-  const text=await generateTransfer();
+  const text=await generateTransfer(true);
   if(text.length>324500000)throw Error('size');
   const key=await backupKey(s);
   const parts=Math.ceil(text.length/590000);
@@ -95,7 +95,7 @@ async function downloadBackup(s,p){
       additionalData:encodeAccount.encode(rev+':'+i+':'+parts)},key,bytes.slice(12))));
   }
   s.paused=true;persistAccount(s);
-  await restoreTransfer(files.join(''));
+  await restoreTransfer(files.join(''),true);
   s.base=rev;s.paused=false;s.dirty=false;
   localStorage.removeItem('ss-dirty');
   persistAccount(s);
@@ -114,6 +114,7 @@ function frameChoice(){
   return $('accountFrame').value==='color'?$('frameColor').value:$('accountFrame').value;
 }
 function previewAvatar(){
+  if(typeof syncFrames==="function")syncFrames();
   $('frameColor').hidden=$('accountFrame').value!=='color';
   renderAvatar($('accountAvatar'),avatarDraft,frameChoice(),$('profileName').value);
 }
@@ -214,7 +215,7 @@ function initAccount(){
     accountAction(async()=>{
       const s=accountSession();
       const p=await accountApi('profile',{token:s.token,name:$('profileName').value.trim(),bio:$('profileBio').value,
-        public_id:$('profileId').value.toUpperCase(),avatar:avatarDraft,frame:frameChoice()});
+        public_id:$('profileId').value,avatar:avatarDraft,frame:frameChoice()});
       setProfile(s,p);notice('✓');
     });
   });

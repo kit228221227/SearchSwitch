@@ -6137,7 +6137,7 @@ for(const [label,en] of Object.entries({
   "Пароль (12–128)": "Password (12–128)",
   "Регион аккаунта": "Account region",
   "Лицензионный ключ": "Licence key",
-  "После входа настройки, адреса и файлы сохраняются в облаке в зашифрованном виде. История запросов и Luna остаются на устройстве. Восстановления пароля нет.": "Signing in saves encrypted settings, addresses and files in the cloud. Search history and Luna stay local. Password recovery is unavailable.",
+  "После входа настройки, адреса и файлы сохраняются в облаке в зашифрованном виде. Ключи Luna входят в копию. История запросов остаётся на устройстве. Восстановления пароля нет.": "Signing in saves encrypted settings, addresses and files in the cloud. Luna keys are included. Search history stays local. Password recovery is unavailable.",
   "Выбрать фото": "Choose photo",
   "Описание профиля": "Bio",
   "Обводка профиля": "Profile border",

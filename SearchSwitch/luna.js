@@ -66,7 +66,10 @@ async function lunaRequest(path,data){
   if(!res.ok)throw Error('offline');
   return res.json();
 }
-async function redeemLuna(value,hash){
+async function recoveryHash(value){
+  return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))).toHex();
+}
+async function redeemLuna(value,hash,fromCloud=false){
   const code=value.trim().toUpperCase(),restore=recoveryPattern.test(code);
   if(!restore && !/^[A-F0-9]{4}(?:-[A-F0-9]{4}){4,7}$/.test(code))return 'Неверный промокод';
   return navigator.locks.request('searchswitch-promo',async()=>{
@@ -96,6 +99,7 @@ async function redeemLuna(value,hash){
     vault.records=vault.records.filter(item=>item.edition!==edition);
     vault.records.push({payload:result.payload,signature:result.signature,edition,recovery,hash});
     await storeLuna(vault);
+    if(!fromCloud)scheduleBackup();
     showLunaKeys();
     $('lunaBackup').open=true;
     renderWallpaperGrid();

@@ -241,6 +241,7 @@ function initDashboard(){
 const widgetKeys=['clock','weather','calendar'];
 let layoutDraft=null,dragWidget=null;
 function placeWidgets(){
+  if(document.documentElement.dataset.aod==='on')return;
   const layout=layoutDraft || settings;
   for (const key of widgetKeys){
     const node=$(key+'Widget'),point=layout[key+'Position'];
@@ -249,6 +250,8 @@ function placeWidgets(){
       $(settings.cornerClock?'clockCorner':'clockCenter') : $(side==='center'?'weatherCenter':'searchArea');
     if (node.parentNode!==parent) parent.append(node);
     node.dataset.side=side;
+    const scale=settings[key+'Scale']/100;
+    node.style.zoom=String(Math.min(scale,(innerWidth-24)/Math.max(1,node.offsetWidth), (innerHeight-40)/Math.max(1,node.offsetHeight)));
     node.style.left=point?point.x*100+'%':'';
     node.style.top=point?point.y*100+'%':'';
     node.style.transform=point?'translate('+(-100*point.x)+'%,'+(-100*point.y)+'%)':'';
@@ -263,8 +266,8 @@ function shiftWidget(key,left,top){
   const space=$('floatingWidgets');
   const ratio=(n,total)=>Math.max(0,Math.min(1,n/Math.max(1,total)));
   layoutDraft[key+'Position']={
-    x:ratio(left-space.offsetLeft,space.clientWidth-node.offsetWidth),
-    y:ratio(top-space.offsetTop,space.clientHeight-node.offsetHeight)
+    x:ratio(left-space.offsetLeft,space.clientWidth-node.getBoundingClientRect().width),
+    y:ratio(top-space.offsetTop,space.clientHeight-node.getBoundingClientRect().height)
   };
   placeWidgets();
 }
