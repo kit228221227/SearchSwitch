@@ -52,7 +52,7 @@ function renderCalendar(){
   if(panel.hidden) return;
   const today=dateLabel(new Date(),'iso');
   const date=new Date(today+'T12:00Z');
-  const format=new Intl.DateTimeFormat(regionalLocale(),{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'});
+  const format=new Intl.DateTimeFormat(widgetLocale(),{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'});
   panel.dataset.winter=String(settings.calendarWinter);
   panel.replaceChildren();
   const days=el('div','calendar-days');
@@ -86,8 +86,8 @@ function renderCalendarSettings(){
   fillChoices('calendarDays',Array.from({length:7},(_,i)=>[i+1,i+1]));
   const weekdays=$('calendarWeekdays');
   weekdays.replaceChildren();
-  const names=new Intl.DateTimeFormat(regionalLocale(),{weekday:'short',timeZone:'UTC'});
-  const full=new Intl.DateTimeFormat(regionalLocale(),{weekday:'long',timeZone:'UTC'});
+  const names=new Intl.DateTimeFormat(widgetLocale(),{weekday:'short',timeZone:'UTC'});
+  const full=new Intl.DateTimeFormat(widgetLocale(),{weekday:'long',timeZone:'UTC'});
   const first=new Intl.Locale(regionalLocale()).getWeekInfo?.().firstDay ?? 1;
   for(let i=0;i<7;i++){
     const n=(first+i)%7,date=new Date(Date.UTC(2023,0,n+1));

@@ -32,17 +32,14 @@
 #themeCards button:last-child i:before{background-color:#000}
 #themeCards button:after,#frameCards button:after{content:"";width:19px;height:19px;border-radius:50%;border:1px solid var(--rule)}
 #themeCards button[aria-pressed=true]:after,#frameCards button[aria-pressed=true]:after{content:"✓";color:white;background:var(--choice,#087ff5);font-weight:700}
-#frameCards{grid-template-columns:repeat(4,minmax(0,1fr))}
+#frameCards{grid-template-columns:repeat(3,minmax(0,1fr))}
 #frameCards .accountPhoto{width:clamp(38px,10vw,58px);height:auto;aspect-ratio:1}
 #frameCards small{font-size:11px}
 .alphaFiles,#bookmarkPhotoRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .fileTarget{flex:1;min-height:54px;border:1px dashed var(--accent);margin-block:10px}
 .fileTarget.receiving{outline:2px solid var(--accent)}
 #fontStatus{overflow-wrap:anywhere}
-#releaseOpen,#settings #releasePage h3{background:linear-gradient(105deg,#ff5c91,#ffb840,#42d5aa,#5ca9ff,#b890ff,#ff5c91);background-size:300%;animation:iridescent 6s linear infinite}
 #releaseOpen{width:100%;border:0;padding:2px;border-radius:18px;min-height:50px;font-size:16px;font-weight:750;color:#151528;cursor:pointer}
-#releasePage{background:radial-gradient(ellipse at 15% 0,#61406a,transparent 60%),linear-gradient(155deg,#231f40,#101521);border-radius:22px;color:#fff;padding:20px!important}
-#settings #releasePage h3{font-size:clamp(32px,8vw,64px);text-align:center;background-clip:text;color:transparent;letter-spacing:-.045em;padding:16px 0}
 .newsItem{border:1px solid #ffffff23;background:#ffffff0d;border-radius:16px;display:grid;grid-template-columns:38px 1fr;gap:4px 10px;padding:13px;margin-bottom:9px;animation:news-in .45s both}
 .newsItem b{display:grid;place-items:center;grid-row:span 2;font-size:22px;color:#8cead7}
 .newsItem:nth-child(even) b{color:#ffcf86}
@@ -90,8 +87,82 @@
 .newsItem b{height:38px;width:38px;border-radius:10px;background:linear-gradient(145deg,#399ffb,#3951bb);color:white!important;align-self:center}
 .newsItem:nth-child(3n+2) b{background:linear-gradient(145deg,#bf68fc,#773acb)}
 .newsItem:nth-child(3n) b{background:linear-gradient(145deg,#24baa3,#007674)}
-#settings #releasePage .previousRelease{margin-top:22px;font-size:34px}
 
 #sleepTools select{color:white;background:#343438;max-width:46vw;border-radius:12px;padding:8px}
 #sleepScreen #sleepWidgets>*{min-width:0}
 #sleepTools input{accent-color:#459cff}
+
+/* Alpha 2 · Keep native file drops and explicit reorder handles. */
+img,svg,a:not([draggable=true]){-webkit-user-drag:none;user-select:none}
+:root[data-theme=oled]{--input:#050505;--surface:#090909;--line:#39393c;--hover:#212124}
+:root[data-theme=oled]:not([data-has-wallpaper=yes]) body{background:#000}
+:root{--panel:var(--surface);--field:var(--input)}
+:root[data-transparency=on]:not([data-theme=oled]){
+  --panel:color-mix(in srgb,var(--surface) 93%,transparent);
+  --field:color-mix(in srgb,var(--input) 94%,transparent)
+}
+:root[data-theme] #searchForm{background:var(--field);color:var(--fg);border-color:var(--line)}
+:root[data-theme] #searchForm:focus-within{border-color:var(--accent)}
+:root[data-theme] :is(#weatherWidget,#calendarWidget,#settingsOpen,#servicesOpen){
+  background-color:var(--panel);color:var(--fg);border:1px solid var(--line)
+}
+:root[data-theme] :is(#settingsOpen,#servicesOpen,.engine-button,.quiet):hover{background-color:var(--hover);color:var(--fg)}
+:root[data-has-wallpaper=yes] #clockWidget{background:var(--panel);padding:10px 18px;border-radius:20px;width:fit-content;max-width:100%;text-shadow:none}
+:root[data-theme] #clockDate{color:inherit}
+:root[data-theme] .searchbar .quiet{color:var(--fg)}
+#settings #accountOpen.developer,#settings #accountProfile.developer{
+  background:linear-gradient(112deg,var(--card) 20%,color-mix(in srgb,#ff293e 26%,var(--card)),var(--card) 80%);
+  background-size:250% 100%;animation:iridescent 6s ease-in-out infinite alternate;
+  box-shadow:inset 0 0 0 1px #ff354455
+}
+#accountProfile.developer{padding:14px}
+.accountPhoto[data-frame=shine]::before{
+  content:"";position:absolute;inset:-25%;z-index:-1;
+  background:conic-gradient(var(--ring),white 16%,var(--ring) 31%,var(--ring) 57%,white 70%,var(--ring) 85%);
+  animation:account-spin 4s linear infinite
+}
+#releaseOpen,#settings #releasePage h3,.edition h4{
+  background:linear-gradient(110deg,var(--glow,#ff4559),#fff6ed,var(--glow,#ff4559));
+  background-size:230%;animation:iridescent 5s ease-in-out infinite alternate
+}
+#settings #releasePage{color:#fff;background:#09090b;border-radius:22px;padding:14px!important}
+#settings #releasePage h3,.edition h4{background-clip:text;color:transparent;font-size:24px;margin:6px 0 16px}
+.edition{
+  --glow:#ff4559;border-radius:20px;padding:14px;margin-bottom:16px;
+  border:1px solid color-mix(in srgb,var(--glow) 52%,transparent);border-inline-start:4px solid var(--glow);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--glow) 13%,#101013),#101013 60%)
+}
+.edition.gold{--glow:#ffce55}
+.edition.spectrum{--glow:#ad90ff}
+.edition.spectrum h4{background-image:linear-gradient(100deg,#fc75c2,#ffc356,#44dfbd,#71bcff,#fc75c2)}
+.edition h4{display:flex;align-items:center;gap:12px}
+.edition h4:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px var(--glow)}
+.edition h4 span{color:var(--glow);border:1px solid;border-radius:18px;padding:4px 11px;font-size:13px;letter-spacing:.1em}
+.edition .newsItem{background:#08080ac9;padding:12px;overflow-wrap:anywhere}
+.edition .newsItem:last-child{margin:0}
+.air{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.air i{position:absolute;animation:drift calc(var(--duration) / var(--speed)) linear calc(var(--offset) / var(--speed)) infinite}
+#leaf i{
+  top:-60px;width:calc(10px * var(--size));aspect-ratio:.6;border-radius:90% 0;
+  background:linear-gradient(60deg,#db5618 47%,#873618 49%,#ffb134 53%);opacity:.84
+}
+#leaf i:nth-child(3n){filter:hue-rotate(25deg)}
+#leaf i:nth-child(4n){filter:hue-rotate(-19deg)}
+#gust i{
+  right:-65vw;width:calc(19vw * var(--size));height:calc(9px * var(--size));border-radius:50%;
+  border-top:2px solid light-dark(#6086ae66,#d0edff73);animation-name:gust
+}
+@keyframes drift{
+  45%{transform:translate3d(calc(var(--drift) + 6vw),48vh,0) rotate(195deg) rotateY(145deg)}
+  to{transform:translate3d(var(--drift),calc(100vh + 120px),0) rotate(470deg) rotateY(360deg)}
+}
+@keyframes gust{
+  from{transform:translateX(0) rotate(-6deg)}
+  52%{transform:translate(-85vw,var(--drift)) rotate(4deg)}
+  to{transform:translate(-170vw,0) rotate(-3deg)}
+}
+[data-aod=on] .air i{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  #settings .developer,.edition h4,#settings #releasePage h3,#releaseOpen{animation:none!important}
+  .air{display:none}
+}

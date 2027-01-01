@@ -102,10 +102,10 @@ html[data-animations="off"] #snow { display:none }
 
 
 
-:is(#snowControls,#rainControls) {padding:8px 0 16px}
-:is(#snowControls,#rainControls) label {display:flex;justify-content:space-between;font-size:14px;gap:12px}
-:is(#snowControls,#rainControls) output {font-variant-numeric:tabular-nums;color:var(--muted)}
-:is(#snowControls,#rainControls) input[type=range] {display:block;width:100%;margin:8px 0 16px;accent-color:var(--choice,#287ee6)}
+:is(#snowControls,#rainControls,#leafControls,#gustControls) {padding:8px 0 16px}
+:is(#snowControls,#rainControls,#leafControls,#gustControls) label {display:flex;justify-content:space-between;font-size:14px;gap:12px}
+:is(#snowControls,#rainControls,#leafControls,#gustControls) output {font-variant-numeric:tabular-nums;color:var(--muted)}
+:is(#snowControls,#rainControls,#leafControls,#gustControls) input[type=range] {display:block;width:100%;margin:8px 0 16px;accent-color:var(--choice,#287ee6)}
 #assistantReply {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
 #assistantLink[data-recording=true]{background:#b92936;color:white}
 

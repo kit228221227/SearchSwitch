@@ -87,8 +87,10 @@ function notifyAward(message){
   noticeTimer=setTimeout(()=>node.hidden=true,7000);
 }
 function checkForestAward(now=new Date()){
-  if (settings.forestAward || now>=new Date(2027,5,1) || !settings.snowEnabled || !settings.snowAccumulation ||
-    !settings.rainEnabled || !settings.thunder || settings.snowSize!==300 || settings.snowSpeed!==400 ||
+  if (settings.forestAward || now>=new Date(2027,5,1) || !settings.snowEnabled ||
+    !['leaf','gust'].every(id=>settings[id+'Enabled'] && settings[id+'Count']===150 &&
+      settings[id+'Size']===300 && settings[id+'Speed']===400) ||
+    !settings.rainEnabled || settings.snowSize!==300 || settings.snowSpeed!==400 ||
     settings.rainSpeed!==800 || settings.rainSize!==300 || settings.snowCount!==150 || settings.rainCount!==150) return;
   settings.forestAward=true;
   notifyAward('Limited · '+t('Весенний лес'));
@@ -353,7 +355,7 @@ async function restoreTransfer(text,cloud=false){
     chunks.push(chunk);
   }
   const raw=JSON.parse(await new Blob(chunks).text());
-  if(![5,6,7].includes(raw?.searchSettingsVersion) || !Array.isArray(raw.shortcuts) || !Array.isArray(raw.hiddenEngines) ||
+  if(![5,6,7,8].includes(raw?.searchSettingsVersion) || !Array.isArray(raw.shortcuts) || !Array.isArray(raw.hiddenEngines) ||
     !Array.isArray(raw.custom) || !raw.theme || typeof raw.wallpaper!=='string') throw Error();
   if(cloud&&Array.isArray(raw.lunaRecovery)){
     for(const recovery of raw.lunaRecovery.slice(0,11)){

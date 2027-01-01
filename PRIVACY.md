@@ -1,6 +1,6 @@
 # SearchSwitch — Privacy Policy
 
-**Alpha 1.5 (Chrome build 2.1.0)**
+**Alpha 2.0 (Chrome build 2.2.0)**
 
 Last updated: December 27, 2026
 
@@ -30,7 +30,7 @@ SearchSwitch uses local browser storage to retain:
 - Region, time zone, display formats, clock and weather preferences, the main and optional separate forecast city names and their coordinates rounded to two decimal places. A local forecast cache stores the latest response and uses it for up to 30 minutes.
 - Custom tab icons, service order, wallpapers and background preferences.
 - Uploaded GIFs and videos are stored locally in IndexedDB. The original video may include an audio track. Playback is muted. Uploading another wallpaper keeps older files and previews in the local library. Removing an upload deletes its stored file. Removing a folder retains the files. Selecting a built-in wallpaper keeps the upload for reuse.
-- Theme schedule, snow and frost preferences, background music selection, volume and playback speed.
+- Theme schedule, atmosphere and frost preferences, background music selection, volume and playback speed.
 - One uploaded music file and its name are stored locally. Replacing or removing it deletes the stored audio. The visualizer analyzes playback on the device and does not use the microphone.
 - Animation settings.
 - Interface transparency settings.
@@ -51,6 +51,8 @@ SearchSwitch does not send the query to a developer-operated intermediary server
 - Yahoo
 
 ### Artificial Intelligence Services
+- DNS (optional). Product queries go to https://www.dns-shop.ru/search/ in the URL.
+- GigaChat (optional). On confirmation, SearchSwitch writes the query to the system clipboard and opens https://giga.chat/ without including the query in the URL. Paste it yourself to share it with GigaChat. The clipboard may be visible to other apps and clipboard history even in private mode. Cancelling leaves the clipboard unchanged.
 - DeepSeek (optional). Selecting DeepSeek sends the query in the URL to https://chat.deepseek.com/ and requests web search.
 - ChatGPT
 - Claude

@@ -43,9 +43,10 @@ function persistAccount(s){
 }
 function accountBadge(){
   const s=accountSession();
+  for(const id of ['accountOpen','accountProfile'])$(id).classList.toggle('developer',!!s?.dev);
   $('accountTitle').textContent=s?s.name:accountText('Войти или зарегистрироваться','Sign in or register');
   $('accountState').textContent=!s?'SearchSwitch':s.paused?accountText('Синхронизация приостановлена','Sync paused'):
-    s.dirty?accountText('Ожидает сохранения','Backup pending'):accountText('Аккаунт','Account');
+    s.dirty?accountText('Ожидает сохранения','Backup pending'):t('Аккаунт')+' SearchSwitch';
   renderAvatar($('accountMini'),s?.avatar,s?.frame,s?.name);
 }
 function scheduleBackup(){
@@ -102,7 +103,9 @@ async function downloadBackup(s,p){
   location.reload();
 }
 function renderAvatar(node,src,frame,name){
-  node.dataset.frame=frame||'';
+  const shine=/^shine#[a-f0-9]{6}$/i.test(frame);
+  node.dataset.frame=shine?'shine':frame||'';
+  if(shine)frame=frame.slice(5);
   node.style.setProperty('--ring',/^#[a-f0-9]{6}$/i.test(frame)?frame:'transparent');
   const face=el('span','accountFace',name?.[0]?.toUpperCase()||'＋');
   if(src){
@@ -111,11 +114,14 @@ function renderAvatar(node,src,frame,name){
   node.replaceChildren(face);
 }
 function frameChoice(){
-  return $('accountFrame').value==='color'?$('frameColor').value:$('accountFrame').value;
+  return frameValue($('accountFrame').value);
+}
+function frameValue(mode){
+  return mode==='shine'?'shine'+$('frameColor').value:mode==='color'?$('frameColor').value:mode;
 }
 function previewAvatar(){
   if(typeof syncFrames==="function")syncFrames();
-  $('frameColor').hidden=$('accountFrame').value!=='color';
+  $('frameColor').hidden=!['color','shine'].includes($('accountFrame').value);
   renderAvatar($('accountAvatar'),avatarDraft,frameChoice(),$('profileName').value);
 }
 async function selectAvatar(file){
@@ -149,8 +155,8 @@ function setProfile(s,p){
   $('profileId').readOnly=!p.dev;
   $('profileExtras').hidden=!p.dev;
   $('accountFile').accept='image/jpeg,image/png,image/webp'+(p.dev?',image/gif':'');
-  $('accountFrame').value=p.frame.startsWith('#')?'color':p.frame;
-  $('frameColor').value=p.frame.startsWith('#')?p.frame:'#468aff';
+  $('accountFrame').value=p.frame.startsWith('#')?'color':p.frame.startsWith('shine#')?'shine':p.frame;
+  $('frameColor').value=p.frame.includes('#')?p.frame.slice(-7):'#468aff';
   $('profileRegion').textContent=p.dev?'🇺🇳 World':countryFlag(p.region)+' '+new Intl.DisplayNames([locale||'ru'],{type:'region'}).of(p.region);
   avatarDraft=p.avatar;
   previewAvatar();
@@ -163,7 +169,7 @@ function accountView(){
   $('accountRegistration').hidden=!registering;
   $('accountInvite').required=registering;
   $('accountPassword').autocomplete=registering?'new-password':'current-password';
-  $('accountPageTitle').textContent=signed?accountText('Аккаунт','Account'):registering?accountText('Регистрация','Register'):accountText('Войти','Sign in');
+  $('accountPageTitle').textContent=signed?t('Аккаунт')+' SearchSwitch':registering?accountText('Регистрация','Register'):accountText('Войти','Sign in');
   $('accountSubmit').textContent=$('accountPageTitle').textContent;
   $('accountMode').textContent=registering?accountText('Войти','Sign in'):accountText('Регистрация','Register');
 }

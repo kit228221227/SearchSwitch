@@ -132,7 +132,13 @@ async function run() {
   assert.ok(evaluate("builtin.every(e=>imageLogoPaths[e.id] || vectorLogos[e.id])"));
   assert.ok(evaluate("moonEditions.length===11 && typeof moonKeys==='undefined'"));
   assert.ok(evaluate("moonSky(Date.UTC(2024,3,8,18),null).lit<.01 && moonSky(Date.UTC(2024,2,25,7),null).lit>.99"));
-  assert.equal(evaluate('new Set(builtin.map(e=>e.id)).size'),22);
+  assert.equal(evaluate('new Set(builtin.map(e=>e.id)).size'),24);
+  for(const id of ['gigachat','dns']){
+    assert.ok(evaluate("sanitize({searchSettingsVersion:7,hiddenEngines:[]}).hiddenEngines.includes('"+id+"')"));
+    assert.ok(!evaluate("sanitize({searchSettingsVersion:8,hiddenEngines:[]}).hiddenEngines.includes('"+id+"')"));
+  }
+  assert.equal(evaluate("searchUrl(builtin.find(e=>e.id==='gigachat'),'private')"),'https://giga.chat/');
+  assert.equal(evaluate("sanitize({leafCount:900,gustSpeed:-100}).leafCount"),36);
   assert.ok(evaluate("defaults.showShortcuts && defaults.shortcuts.length===0"));
   assert.ok(evaluate("sanitize({searchSettingsVersion:6,hiddenEngines:[]}).hiddenEngines.includes('deepseek')"));
   assert.ok(evaluate("!sanitize({searchSettingsVersion:7,hiddenEngines:[]}).hiddenEngines.includes('deepseek')"));
@@ -141,7 +147,7 @@ async function run() {
   assert.ok(evaluate("sanitize({searchSettingsVersion:4,hiddenEngines:[]}).hiddenEngines.includes('steam')"));
   assert.ok(evaluate("!sanitize({searchSettingsVersion:5,hiddenEngines:[]}).hiddenEngines.includes('steam')"));
   assert.ok(evaluate("!sanitize({recentQueries:['private']}).recentQueries.length"));
-  assert.ok(evaluate('builtin.slice(1).every(e=>e.id==="spotify" ? decodeURIComponent(new URL(searchUrl(e,q)).pathname)==="/search/"+q : [...new URL(searchUrl(e,q)).searchParams.values()].includes(q))'));
+  assert.ok(evaluate('builtin.slice(1).filter(e=>e.id!=="gigachat").every(e=>e.id==="spotify" ? decodeURIComponent(new URL(searchUrl(e,q)).pathname)==="/search/"+q : [...new URL(searchUrl(e,q)).searchParams.values()].includes(q))'));
   record.settings.showHints = false;
   await evaluate("settings.theme='dark';save()");
   assert.equal(record.settings.showHints,false);
@@ -218,6 +224,22 @@ async function run() {
   evaluate('privateSearch=true');
   await submit();
   assert.equal(calls.length,0);
+  let copied;
+  ctx.navigator.clipboard={writeText:async text=>{copied=text;}};
+  ctx.confirm=()=>true;
+  evaluate("settings.hiddenEngines=settings.hiddenEngines.filter(id=>id!=='gigachat');active='gigachat';privateSearch=true");
+  allowed=false;
+  await submit();
+  assert.equal(copied,undefined);
+  evaluate('privateSearch=false');
+  ctx.confirm=()=>false;
+  await submit();
+  assert.equal(copied,undefined);
+  assert.equal(calls.length,0);
+  ctx.confirm=()=>true;
+  await submit();
+  assert.equal(copied,ctx.q);
+  assert.equal(calls.pop(),'https://giga.chat/');
   record.settings.theme='oled';
   await evaluate("settings.theme='light';save()");
   assert.equal(record.settings.theme,'oled');

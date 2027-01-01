@@ -16,6 +16,7 @@ function validTemplate(raw) {
 }
 
 function searchUrl(engine, query) {
+  if(engine.id==='gigachat') return 'https://giga.chat/';
   if (!validTemplate(engine.url)) throw Error('Invalid template');
   const result = engine.url.replaceAll('%s', () => encodeURIComponent(query));
   const destination = new URL(result);
@@ -26,7 +27,7 @@ function searchUrl(engine, query) {
 
 function sanitize(old) {
   if (!old || typeof old !== 'object' || Array.isArray(old) ||
-      (old.searchSettingsVersion ?? 1) > 7) throw Error('Unknown settings');
+      (old.searchSettingsVersion ?? 1) > 8) throw Error('Unknown settings');
   const data = structuredClone(defaults);
   for (const key of Object.keys(data)) {
     if (typeof old[key] === typeof data[key] && typeof data[key] !== 'object') data[key] = old[key];
@@ -59,7 +60,8 @@ function sanitize(old) {
     data.lightStart = defaults.lightStart;
     data.darkStart = defaults.darkStart;
   }
-  for (const [key,min,max] of [['rainCount',1,150],['rainSize',50,300],['rainSpeed',25,800],['strikeInterval',5,120],
+  for (const [key,min,max] of [['leafCount',1,150],['leafSize',50,300],['leafSpeed',25,400],
+    ['gustCount',1,150],['gustSize',50,300],['gustSpeed',25,400],['rainCount',1,150],['rainSize',50,300],['rainSpeed',25,800],['strikeInterval',5,120],
     ['snowSpeed',25,400],['volume',0,100],['rate',50,200]]) {
     if (!Number.isInteger(data[key]) || data[key]<min || data[key]>max) data[key] = defaults[key];
   }
@@ -79,8 +81,9 @@ function sanitize(old) {
     ...((old.searchSettingsVersion ?? 1) < 4 ? musicServices : []),
     ...((old.searchSettingsVersion ?? 1) < 5 ? ['steam'] : []),
     ...((old.searchSettingsVersion ?? 1) < 6 ? ['vkmusic'] : []),
-    ...((old.searchSettingsVersion ?? 1) < 7 ? ['deepseek'] : [])])];
-  data.searchSettingsVersion = 7;
+    ...((old.searchSettingsVersion ?? 1) < 7 ? ['deepseek'] : []),
+    ...((old.searchSettingsVersion ?? 1) < 8 ? ['gigachat','dns'] : [])])];
+  data.searchSettingsVersion = 8;
   sanitizeCalendar(data,old);
   sanitizeLibrary(data,old);
   data.bookmarks=cleanBookmarks(old.bookmarks);

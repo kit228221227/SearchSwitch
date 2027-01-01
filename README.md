@@ -2,20 +2,49 @@
 
 One bar. Any search.
 
-![Version](https://img.shields.io/badge/version-Alpha%201.5-blue)
+![Version](https://img.shields.io/badge/version-Alpha%202.0-blue)
 ![Status](https://img.shields.io/badge/status-Alpha-orange)
 ![Platform](https://img.shields.io/badge/platform-Chrome-green)
 ![Manifest](https://img.shields.io/badge/manifest-V3-blue)
 ![Price](https://img.shields.io/badge/price-Free-success)
 
 
-[Download Alpha 1.5 for Chrome](https://github.com/kit228221227/SearchSwitch/releases/download/SearchSwitch-Alpha1.5/SearchSwitch-Alpha1.5.zip) · [Release notes](releases/2.1.0.md) · [Privacy policy](PRIVACY.md)
+[Download Alpha 2.0 for Chrome](https://github.com/kit228221227/SearchSwitch/releases/download/alpha-2.0/SearchSwitch-Alpha2.0.zip) · [Release notes](releases/2.2.0.md) · [Privacy policy](PRIVACY.md)
 
 ## About SearchSwitch
 
 SearchSwitch puts web search, AI assistants and online services in one search bar on your Chrome new tab. Pick a provider for each query, organize shortcuts into folders and customize your page with widgets, music and animated wallpapers.
 
-## ✨ What’s new in Alpha 1.5
+## ✨ What’s new in Alpha 2.0
+
+### 🍂 Atmosphere
+
+Choose **Settings → Atmosphere** to combine snow, falling leaves, rain and hurricane gusts. Each effect has independent count, size and speed controls and a reset button. Snow accumulation, blizzards, lightning and thunder remain available.
+
+To unlock **Spring Forest** before **1 June 2027**, switch on all four effects and move all twelve count, size and speed sliders to the right. Thunder and snow accumulation are optional. Existing unlocks stay available.
+
+### 🔎 GigaChat and DNS
+
+Enable either provider under **Search engines**. DNS opens product search. GigaChat asks before copying your query to the system clipboard and opening the chat. Paste and send it there. Cancel to leave the clipboard untouched. Clipboard contents may remain available outside Chrome, including after a private search.
+
+Both providers start disabled. Their icons are bundled from [GigaChat](https://giga.chat/icons/gigachat/favicon-96x96.png) and [DNS](https://www.dns-shop.ru/favicon.ico).
+
+### ◐ Themes and widgets
+
+- Search, buttons and widgets follow the active theme, including OLED.
+- With Russian selected, the clock, calendar and weather use Russian dates, weekday names and wind units across regions.
+- Logos stay in place when dragged. You can still reorder shortcuts, folders, bookmarks and services.
+- Each release has its own card in **What's new**. Alpha 2.0 glows red and Alpha 1.5 glows gold.
+
+### ◎ SearchSwitch account
+
+Developer accounts have a red shimmer and a new colour picker for animated profile borders. The selected border syncs with your profile. Existing frames still work.
+
+### Update
+
+Download **SearchSwitch-Alpha2.0.zip**. Copy the contents of the extracted SearchSwitch folder into the existing extension folder and reload it in Chrome. Chrome uses build 2.2.0. No new permissions.
+
+## Previous releases · Alpha 1.5
 
 ### Always On Display
 
@@ -33,10 +62,6 @@ Choose **Manual layout**. Select an item on the screen or in the toolbar, drag i
 ### Languages
 
 Azerbaijani, Kyrgyz, Tajik, Uzbek, Turkmen and Romanian are now available. The update also fills gaps in Belarusian, Kazakh, Armenian and Ukrainian. Translations are bundled locally.
-
-### Update
-
-Download **SearchSwitch-Alpha1.5.zip**. Copy the contents of the extracted SearchSwitch folder into the existing extension folder and reload it in Chrome. Chrome uses build 2.1.0. No new permissions.
 
 ## Previous releases · Alpha 1.0
 
@@ -74,7 +99,7 @@ Extract the release ZIP. Load the **SearchSwitch** folder containing manifest.js
 
 Open **Settings → Sign in or register**. Accounts are optional. Registration requires a one-use invitation, a username (3–32 Latin letters, digits or underscores), a password (12–128 characters) and a permanent account region. Save your password securely. There is no password recovery in this version.
 
-Click the avatar or drop a JPEG, PNG or WebP photo on it. Change your username or biography and save the profile. Your ID starts with your region code followed by seven digits. The developer invitation assigns 🇺🇳 World automatically and allows editing the ID, using a GIF up to 750 KiB and choosing a solid, rainbow or white animated border. The existing developer settings switch does not grant these privileges.
+Click the avatar or drop a JPEG, PNG or WebP photo on it. Change your username or biography and save the profile. Your ID starts with your region code followed by seven digits. The developer invitation assigns 🇺🇳 World automatically and allows editing the ID, using a GIF up to 750 KiB and choosing a solid, rainbow, white or custom animated border. The existing developer settings switch does not grant these privileges.
 
 ### ☁️ Take your settings with you
 
@@ -206,7 +231,7 @@ On **31 December 2026**, click the tree after collecting all seven wishes. If th
 
 ### 🌱 Spring Forest
 
-Before **1 June 2027**, enable rain, thunderstorm, snow and snow accumulation together. Set all six sliders for drop and snowflake count, size and speed to their maximum values. The lightning interval and sound do not matter.
+See **Atmosphere** above for the current Spring Forest unlock requirements.
 
 Select **Spring Forest** in **Wallpaper**. It follows current conditions for your forecast city, independently of time of day. With the widget off, selecting the wallpaper asks for confirmation before using Open-Meteo. Without a city or forecast, the forest shows a neutral sky. Both earned wallpapers remain available after their deadlines.
 
@@ -226,7 +251,7 @@ No additional extension permissions.
 
 ### 🌧️ Rain and lightning
 
-Open **Settings → Wallpaper → Rain** to adjust the number, size and speed of drops. Wind sends the rain diagonally from the upper right. Rain starts at 200% speed and goes up to 800%. It does not accumulate.
+Open **Settings → Atmosphere → Rain** to adjust the number, size and speed of drops. Wind sends the rain diagonally from the upper right. Rain starts at 200% speed and goes up to 800%. It does not accumulate.
 
 Enable **Thunderstorm** to see a branching bolt and a soft glow across the sky immediately. Lightning then strikes every 10 seconds, with an adjustable interval of 5 to 120 seconds. This update fixes an issue that kept the bolt hidden even while the animation was running.
 
@@ -426,7 +451,7 @@ Open the microphone menu and choose **Voice conversation · Gemini Nano** when a
 
 ### ❄️ Snow controls
 
-Under **Settings → New Year mode**, enable snow. Adjust the sliders to preview changes. Select **Restore defaults** to reset all three sliders.
+Under **Settings → Atmosphere**, enable snow. Adjust the sliders to preview changes. Select **Restore defaults** to reset all three sliders.
 
 | Setting | Range | Default |
 | --- | --- | --- |
@@ -488,6 +513,8 @@ Bing| Web Search
 Brave Search| Web Search
 Yahoo| Web Search
 DeepSeek | AI search (optional)
+GigaChat | AI chat with confirmed clipboard handoff (optional)
+DNS | Product search (optional)
 ChatGPT| AI
 Gemini| AI
 Grok| AI
@@ -632,7 +659,7 @@ Use GitHub Issues to report problems, request improvements or share your suggest
 
 ## 📦 Releases
 
-[SearchSwitch Alpha 1.5](releases/2.1.0.md) · [SearchSwitch Alpha 1.0](releases/2.0.0.md) · [SearchSwitch 1.22.0 — Accounts and cloud backup](releases/1.22.0.md) · [SearchSwitch 1.21.0 — DeepSeek, quote colours and shortcuts](releases/1.21.0.md) · [SearchSwitch 1.20.0 — One-time Luna codes](releases/1.20.0.md) · [SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
+[SearchSwitch Alpha 2.0](releases/2.2.0.md) · [SearchSwitch Alpha 1.5](releases/2.1.0.md) · [SearchSwitch Alpha 1.0](releases/2.0.0.md) · [SearchSwitch 1.22.0 — Accounts and cloud backup](releases/1.22.0.md) · [SearchSwitch 1.21.0 — DeepSeek, quote colours and shortcuts](releases/1.21.0.md) · [SearchSwitch 1.20.0 — One-time Luna codes](releases/1.20.0.md) · [SearchSwitch 1.19.0 — Luna, bookmarks and wallpaper folders](releases/1.19.0.md) · [SearchSwitch 1.18.0 — Calendar, folders and search controls](releases/1.18.0.md) · [SearchSwitch 1.17.0 — Search suggestions and Limited wallpapers](releases/1.17.0.md) · [SearchSwitch 1.16.0 — Rain, settings and shortcut folders](releases/1.16.0.md) · [SearchSwitch 1.15.0 — Custom services and shortcut folders](releases/1.15.0.md) · [SearchSwitch 1.14.3 — Service icons and weather locations](releases/1.14.3.md) · [SearchSwitch 1.14.2 — Widget layouts, privacy and services](releases/1.14.2.md) · [SearchSwitch 1.14.1 — Clock, weather and regional settings](releases/1.14.1.md) · [SearchSwitch 1.14.0 — Shortcut controls](releases/1.14.0.md) · [SearchSwitch 1.13.1 — Settings navigation and effect controls](releases/1.13.1.md) · [1.13.0](releases/1.13.0.md) · [1.12.0](releases/1.12.0.md) · [1.11.0](releases/1.11.0.md) · [1.10.0](releases/1.10.0.md) · [1.9.0](releases/1.9.0.md)
 Visit the Releases page for downloads, previous versions and detailed changelogs.
 [View all releases](https://github.com/kit228221227/SearchSwitch/releases)
 

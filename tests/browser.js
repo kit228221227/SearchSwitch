@@ -4,6 +4,10 @@ async function verifyMoonEdition(expect){
   const photo=new Image();
   photo.src=imageLogoPaths.vkmusic;
   await photo.decode();
+  for(const key of ['gigachat','dns']){
+    photo.src=imageLogoPaths[key];
+    await photo.decode();
+  }
   photo.src=imageLogoPaths.deepseek;
   await photo.decode();
   const keys=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
@@ -92,13 +96,19 @@ const heartbeat = setInterval(() => {}, 4);
   const bytes=Uint8Array.fromBase64(parts[0]);
   const decrypted=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:encodeAccount.encode('test-rev:0:1')},await backupKey(accountSession()),bytes.slice(12));
   expect(new TextDecoder().decode(decrypted).startsWith(keyPrefix),'encrypted backup');
+  setProfile(accountSession(),{dev:true,name:'Example',bio:'',public_id:'Alpha',frame:'shine#e12345',avatar:''});
+  expect($('accountOpen').classList.contains('developer') && frameChoice()==='shine#e12345' &&
+    $('accountMini').dataset.frame==='shine' && !$('frameColor').hidden,'developer frame');
   persistAccount(null);
+  expect(!$('accountOpen').classList.contains('developer'),'remove developer glow');
   window.fetch=realAccountFetch;
   $('settings').close();
   }
   openSettings();
   $('releaseOpen').click();
-  expect(!$('releasePage').hidden && $('releaseList').children.length===14,'release notes');
+  expect(!$('releasePage').hidden && $('releaseList').children.length===3 &&
+    document.querySelectorAll('.edition .newsItem').length===18 &&
+    $('releaseList').firstChild.classList.contains('ruby'),'release notes');
   $('settingsBack').click();
   change('aodEnabled',true);
   change('aodMinutes','0.5');
@@ -160,6 +170,18 @@ const heartbeat = setInterval(() => {}, 4);
   await pending;
   expect(ready && $('snow').childElementCount === 36,'startup');
   expect(!$('clockWidget').hidden && $('clockDigits').textContent && $('weatherWidget').hidden,'widget defaults');
+  const beforeTheme=settings.theme;
+  for(const mode of ['light','dark','oled','system']){
+    settings.theme=mode;
+    applyTheme();
+    for(const animation of $('settingsOpen').getAnimations())if(animation instanceof CSSTransition)animation.finish();
+    const fg=getComputedStyle(document.body).color;
+    expect(['searchForm','weatherWidget','calendarWidget','settingsOpen'].every(id=>getComputedStyle($(id)).color===fg),
+      'theme '+mode+' '+fg+' '+['searchForm','weatherWidget','calendarWidget','settingsOpen'].map(id=>getComputedStyle($(id)).color));
+  }
+  settings.theme=beforeTheme;
+  applyTheme();
+  expect(getComputedStyle($('brandLink')).webkitUserDrag==='none','fixed brand');
   const realFetch=window.fetch;
   let weatherCalls=0,forecastCoords;
   window.fetch=async url=>{
@@ -233,6 +255,10 @@ const heartbeat = setInterval(() => {}, 4);
   $('resetServices').click();
   expect($('serviceGrid').childElementCount===6,'reset apps');
   change('region','GB');
+  const previousLanguage=locale;
+  applyLanguage('ru');
+  expect(/январ/.test(dateLabel(new Date('2026-01-15T12:00Z'),'long')),'Russian widget date');
+  applyLanguage(previousLanguage);
   await document.fonts.load('16px CountryFlags','🇬🇧');
   expect($('region').selectedOptions[0].textContent.startsWith('🇬🇧') && $('timeZone').querySelector('[value="Europe/London"]').textContent.startsWith('🇬🇧'),'country flags');
   expect(document.querySelector('[data-wallpaper="rainbow"]'),'regional backgrounds');
@@ -559,6 +585,16 @@ const heartbeat = setInterval(() => {}, 4);
   $('editOrder').click();
   change('developerMode',false);
   expect($('editOrder').hidden && $('settingsIndex').firstElementChild===sections[0],'reset order');
+  for(const id of ['leaf','gust']){
+    change(id+'Enabled',true);
+    change(id+'Count',71);
+    change(id+'Speed',400);
+    await pending;
+    expect((await load())[id+'Speed']===400 && (reducedMotion.matches || $(id).childElementCount===71),id+' particles');
+    $(id+'Reset').click();
+    expect(settings[id+'Count']===defaults[id+'Count'],id+' reset');
+    change(id+'Enabled',false);
+  }
   change('rainEnabled',true);
   change('rainCount',68);
   change('rainWind',true);
@@ -688,7 +724,7 @@ const heartbeat = setInterval(() => {}, 4);
   const video = $('motionLayer').querySelector('video');
   expect(video?.muted && video.loop,'video playback');
   await video.play();
-  expect($('version').textContent.includes('Alpha 1.5'),'version');
+  expect($('version').textContent.includes('Alpha 2.0'),'version');
   change('theme','schedule');
   expect(!$('scheduleFields').hidden && $('lightStart').value==='07:00','schedule');
   change('blizzard',true);
@@ -772,6 +808,9 @@ const heartbeat = setInterval(() => {}, 4);
   await receiveWish(new Date(2026,11,31));
   expect(settings.newYearAward,'tree award');
   Object.assign(settings,{rainEnabled:true,rainCount:150,rainSize:300,rainSpeed:800,thunder:true,snowEnabled:true,snowCount:150,snowSize:300,snowSpeed:400,snowAccumulation:true});
+  checkForestAward(new Date(2027,4,31));
+  expect(!settings.forestAward,'retired unlock');
+  Object.assign(settings,{leafEnabled:true,leafCount:150,leafSize:300,leafSpeed:400,gustEnabled:true,gustCount:150,gustSize:300,gustSpeed:400});
   checkForestAward(new Date(2027,5,1));
   expect(!settings.forestAward,'forest deadline');
   checkForestAward(new Date(2027,4,31));

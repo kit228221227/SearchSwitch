@@ -86,7 +86,7 @@ async function installFont(data){
 function syncFrames(){
   for(const button of $('frameCards').children){
     button.setAttribute('aria-pressed',String(button.value===$('accountFrame').value));
-    renderAvatar(button.firstChild,'',button.value==='color'?$('frameColor').value:button.value,$('profileName').value);
+    renderAvatar(button.firstChild,'',frameValue(button.value),$('profileName').value);
   }
 }
 function syncAlpha(){
@@ -174,6 +174,27 @@ function initAlpha(){
   $('releaseOpen').onclick=()=>{
     const list=$('releaseList');
     list.replaceChildren();
+    function edition(number,tone){
+      const panel=el('section','edition '+tone);
+      const heading=el('h4','');
+      heading.append(el('span','','ALPHA'),document.createTextNode(number));
+      panel.append(heading);
+      list.append(panel);
+      return panel;
+    }
+    const current=edition('2.0','ruby');
+    for(const [icon,title,detail] of [
+      ['≋','Атмосфера','Сочетайте снег, листопад, дождь и ураган.'],
+      ['♧','Весенний лес','Установите количество, размер и скорость всех четырёх эффектов на максимум.'],
+      ['⌕','GigaChat · DNS','Копируйте запрос для чата или ищите товары в DNS.'],
+      ['◐','Интерфейс','Темы для поиска и виджетов, русские даты и защита логотипов от перетаскивания.'],
+      ['◎','Рамки профиля','Выберите цвет переливания в профиле разработчика.']
+    ]){
+      const row=el('div','newsItem');
+      row.append(el('b','',icon),el('span','',t(title)),el('small','',t(detail)));
+      current.append(row);
+    }
+    const previous=edition('1.5','gold');
     const updates=[
       ['◷','Always On Display','Настройте часы и виджеты на чёрном экране.'],
       ['▦','Автоадаптация виджетов','Размеры подстраиваются под формат экрана.'],
@@ -184,14 +205,14 @@ function initAlpha(){
     for(const [icon,title,detail] of updates){
       const row=el('div','newsItem');
       row.append(el('b','',icon),el('span','',t(title)),el('small','',t(detail)));
-      list.append(row);
+      previous.append(row);
     }
-    list.append(el('h3','previousRelease','Alpha 1.0'));
+    const first=edition('1.0','spectrum');
     for(const [i,label] of ['Новый интерфейс','Always On Display','Гибкие виджеты','Свои шрифты','Значки закладок','Рамки профиля','Десять ярлыков','Облачное сохранение'].entries()){
       const row=el('div','newsItem');
       row.style.animationDelay=i*65+'ms';
       row.append(el('b','',['◐','◷','▦','Aa','★','◎','⠿','☁'][i]),el('span','',t(label)),el('small','',t('news'+i)));
-      $('releaseList').append(row);
+      first.append(row);
     }
     showSettingsPage($('releaseOpen'));
   };

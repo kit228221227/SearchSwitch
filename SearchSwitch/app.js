@@ -3,6 +3,8 @@ const $ = (id) => document.getElementById(id);
 
 const imageLogoPaths = {
   browser: 'logos/chrome.png',
+  gigachat:'logos/gigachat.png',
+  dns:'logos/dns.ico',
   deepseek:'logos/deepseek.ico',
   vkmusic:'logos/vkmusic.ico',
   steam:'logos/steam.ico',
@@ -37,6 +39,8 @@ const builtin = [
   {id:'bing',name:'Bing',color:'#008373',url:'https://www.bing.com/search?q=%s'},
   {id:'brave',name:'Brave Search',color:'#FB542B',url:'https://search.brave.com/search?q=%s'},
   {id:'perplexity',name:'Perplexity',color:'#168B91',url:'https://www.perplexity.ai/search?q=%s'},
+  {id:'gigachat',name:'GigaChat',mark:'G',color:'#385afa',url:'https://giga.chat/'},
+  {id:'dns',name:'DNS',mark:'DNS',color:'#fc8507',url:'https://www.dns-shop.ru/search/?q=%s'},
   {id:'deepseek',name:'DeepSeek',mark:'DS',color:'#4d6bfe',url:'https://chat.deepseek.com/?q=%s&search=1&autosend=1'},
   {id:'chatgpt',name:'ChatGPT',color:'#10A37F',url:'https://chatgpt.com/?q=%s'},
   {id:'gemini',name:'Gemini',color:'#4F46E5',url:'https://gemini.google.com/app?q=%s'},
@@ -70,11 +74,11 @@ const wallpapers = [
 ];
 
 const musicServices = ['vkmusic','spotify','applemusic','yamusic'];
-const optionalEngines = ['deepseek','steam',...musicServices,'claude','youtube','wikipedia','ozon','kinopoisk'];
+const optionalEngines = ['gigachat','dns','deepseek','steam',...musicServices,'claude','youtube','wikipedia','ozon','kinopoisk'];
 const defaults = {
   ...widgetDefaults,
   ...dashboardDefaults,
-  searchSettingsVersion: 7,
+  searchSettingsVersion: 8,
   bookmarksEnabled:false, bookmarks:[], albums:[], gallery:[], activeUpload:'',
   calendarEvents:[], calendarWeekdays:[1,2,3,4,5,6,0],
   suggest:true, rememberQueries:false, recentQueries:[],
@@ -92,6 +96,8 @@ const defaults = {
   developerUnlocked:false,
   developerMode:false,
   settingsOrder:[],
+  leafEnabled:false,leafCount:36,leafSize:100,leafSpeed:100,
+  gustEnabled:false,gustCount:24,gustSize:100,gustSpeed:150,
   rainEnabled:false,
   rainWind:false,
   rainCount:90,
@@ -1322,14 +1328,23 @@ $('searchForm').addEventListener('submit', async (event) => {
   try {
     const browser = engine.id === 'browser';
     const url = browser ? null : searchUrl(engine, query);
+    if (incognito && (!globalThis.chrome?.windows?.create || !(await isIncognitoAllowed()))) {
+      $('searchError').textContent = t('Включи «Разрешить в режиме инкогнито». Запрос не отправлен.');
+      return;
+    }
+    if(engine.id==='gigachat'){
+      if(!confirm(t('Скопировать запрос в системный буфер обмена и открыть GigaChat? Вставьте текст в чате.')))return;
+      try{await navigator.clipboard.writeText(query);}
+      catch{
+        $('query').select();
+        $('searchError').textContent=t('Не удалось скопировать запрос. Скопируйте его вручную.');
+        return;
+      }
+    }
     if (!incognito) {
       await rememberQuery(query);
       if (browser) await chrome.search.query({text:query, disposition:'CURRENT_TAB'});
       else location.assign(url);
-      return;
-    }
-    if (!globalThis.chrome?.windows?.create || !(await isIncognitoAllowed())) {
-      $('searchError').textContent = t('Включи «Разрешить в режиме инкогнито». Запрос не отправлен.');
       return;
     }
     if (browser) {

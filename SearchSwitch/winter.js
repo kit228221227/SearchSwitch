@@ -228,7 +228,52 @@ function syncStorm(preview){
   else strikeTimer=setTimeout(tick,interval);
 }
 
+const airEffects=['leaf','gust'];
+function renderAir(id){
+  const layer=$(id);
+  const enabled=settings[id+'Enabled'];
+  $(id+'Enabled').checked=enabled;
+  $(id+'Controls').hidden=!enabled;
+  for(const key of ['Count','Size','Speed']){
+    const value=settings[id+key];
+    $(id+key).value=value;
+    $(id+key+'Label').value=value+(key==='Count'?'':'%');
+  }
+  layer.hidden=!enabled || !settings.animations || reducedMotion.matches || document.hidden;
+  if(layer.hidden)return;
+  layer.style.setProperty('--speed',settings[id+'Speed']/100);
+  layer.style.setProperty('--size',settings[id+'Size']/100);
+  const count=settings[id+'Count'];
+  while(layer.childElementCount>count)layer.lastElementChild.remove();
+  while(layer.childElementCount<count){
+    const particle=document.createElement('i');
+    const duration=(id==='leaf'?8:2)*(0.65+Math.random());
+    particle.style[id==='leaf'?'left':'top']=Math.random()*100+'%';
+    particle.style.setProperty('--duration',duration+'s');
+    particle.style.setProperty('--offset',-Math.random()*duration+'s');
+    particle.style.setProperty('--drift',(Math.random()-.5)*24+'vw');
+    layer.append(particle);
+  }
+}
+function initAir(id){
+  for(const suffix of ['Enabled','Count','Size','Speed']){
+    const key=id+suffix;
+    const update=()=>{
+      settings[key]=suffix==='Enabled'?$(key).checked:Number($(key).value);
+      renderAir(id);
+    };
+    if(suffix!=='Enabled')$(key).addEventListener('input',update);
+    $(key).addEventListener('change',()=>{update();save();});
+  }
+  $(id+'Reset').onclick=()=>{
+    for(const key of ['Count','Size','Speed'])settings[id+key]=defaults[id+key];
+    renderAir(id);
+    save();
+  };
+}
+
 function renderRain(preview=false){
+  airEffects.forEach(renderAir);
   const layer=$('rain');
   for (const key of rainSwitches) $(key).checked=settings[key];
   for (const key of rainOptions){
@@ -255,6 +300,7 @@ function renderRain(preview=false){
   }
 }
 function initRain(){
+  airEffects.forEach(initAir);
   for (const event of ['pointerdown','keydown','click']) document.addEventListener(event,enableThunderAudio);
   for (const key of [...rainOptions,...rainSwitches]){
     function updateRain(){

@@ -495,3 +495,20 @@ for(const [key,be,kk,hy,uk] of [
   ["Добавлены языки стран СНГ.","Дададзеныя мовы краін СНД.","ТМД елдерінің тілдері қосылды.","Ավելացվել են ԱՊՀ երկրների լեզուները։","Додано мови країн СНД."],
   ["Username (A–Z, 0–9, _)","Імя карыстальніка (A–Z, 0–9, _)","Пайдаланушы аты (A–Z, 0–9, _)","Օգտանուն (A–Z, 0–9, _)","Ім’я користувача (A–Z, 0–9, _)"]
 ])Object.assign(translations[key],{be,kk,hy,uk});
+
+for(const [ru,en] of [
+  ['Атмосфера','Atmosphere'],['Снег','Snow'],['Листопад','Falling leaves'],['Ураган','Hurricane'],
+  ['Количество листьев','Leaf count'],['Размер листьев','Leaf size'],
+  ['Количество порывов','Gust count'],['Размер порывов','Gust size'],
+  ['Цветное переливание','Custom shimmer'],
+  ['Скопировать запрос в системный буфер обмена и открыть GigaChat? Вставьте текст в чате.','Copy the query to the system clipboard and open GigaChat? Paste it in the chat.'],
+  ['Не удалось скопировать запрос. Скопируйте его вручную.','Could not copy the query. Copy it manually.'],
+  ['Сочетайте снег, листопад, дождь и ураган.','Combine snow, falling leaves, rain and wind.'],
+  ['Установите количество, размер и скорость всех четырёх эффектов на максимум.','Max out count, size and speed for all four effects.'],
+  ['Копируйте запрос для чата или ищите товары в DNS.','Copy a prompt for chat or search for products on DNS.'],
+  ['Темы для поиска и виджетов, русские даты и защита логотипов от перетаскивания.','Themed search and widgets, Russian dates and drag protection for logos.'],
+  ['Выберите цвет переливания в профиле разработчика.','Choose a shimmer colour in your developer profile.']
+]){
+  translations[ru]??={};
+  for(const code of Object.keys(languages))if(code!=='ru')translations[ru][code]??=en;
+}

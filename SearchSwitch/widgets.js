@@ -58,6 +58,7 @@ function availableWallpaper(item) {
   return !item.regional || !excludedPrism.has(settings.region);
 }
 
+const widgetLocale = () => locale==='ru'?'ru-RU':regionalLocale();
 const regionalLocale = () => regionLocales.get(settings.region);
 const zone = () => settings.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone;
 const degrees = () => settings.temperature || (settings.region==='US'?'F':'C');
@@ -66,10 +67,10 @@ function dateLabel(date,format) {
     const parts = new Intl.DateTimeFormat('sv-SE',{timeZone:zone(),year:'numeric',month:'2-digit',day:'2-digit'});
     return parts.format(date);
   }
-  return new Intl.DateTimeFormat(regionalLocale(),{timeZone:zone(),dateStyle:format || 'full'}).format(date);
+  return new Intl.DateTimeFormat(widgetLocale(),{timeZone:zone(),dateStyle:format || 'full'}).format(date);
 }
 function timeLabel(date,format) {
-  return new Intl.DateTimeFormat(regionalLocale(),{timeZone:zone(),hour:'2-digit',minute:'2-digit',
+  return new Intl.DateTimeFormat(widgetLocale(),{timeZone:zone(),hour:'2-digit',minute:'2-digit',
     hourCycle:format ? (format==='12'?'h12':'h23') : undefined}).format(date);
 }
 function countryFlag(code){
@@ -203,7 +204,7 @@ function drawForecast(daily) {
   const fmt=new Intl.NumberFormat(settings.numberFormat || regionalLocale(),{maximumFractionDigits:1});
   const number=n=>Number.isFinite(n)?fmt.format(n):'–';
   const temp=n=>number(degrees()==='F' && Number.isFinite(n)?n*1.8+32:n)+'°'+degrees();
-  const day=new Intl.DateTimeFormat(regionalLocale(),{weekday:'short',timeZone:'UTC'});
+  const day=new Intl.DateTimeFormat(widgetLocale(),{weekday:'short',timeZone:'UTC'});
   daily.time.slice(0,settings.forecastDays).forEach((date,i)=>{
     const card=el('div','forecast-day');
     card.append(el('span','',day.format(new Date(date+'T12:00Z'))),el('span','sky',weatherSymbol(daily.weather_code[i])),
@@ -211,7 +212,7 @@ function drawForecast(daily) {
     if (settings.showLow) card.append(el('span','',temp(daily.temperature_2m_min[i])));
     for (const [enabled,label,value] of [
       [settings.showRain,'Вероятность осадков','💧 '+number(daily.precipitation_probability_max[i])+'%'],
-      [settings.showWind,'Ветер','➜ '+number(daily.wind_speed_10m_max[i])+' km/h']
+      [settings.showWind,'Ветер','➜ '+number(daily.wind_speed_10m_max[i])+(locale==='ru'?' км/ч':' km/h')]
     ]) if (enabled) {
       const field=el('small','',value);
       field.title=t(label);
@@ -291,7 +292,7 @@ function initWidgets() {
       renderWidgets();
     });
   }
-  $('settings').addEventListener('close',resetCitySearch);
+  $('settings').addEventListener('close',()=>{if(!$('settings').open)resetCitySearch();});
   for (const prefix of ['city','weatherLocation']) {
     $(prefix+'Form').addEventListener('submit',searchCities);
     $(prefix+'Input').addEventListener('input',resetCitySearch);

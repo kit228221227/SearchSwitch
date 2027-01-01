@@ -1,6 +1,35 @@
-# SearchSwitch Alpha 1.5
+# SearchSwitch Alpha 2.0
 
 **One bar. Any search.**
+
+### 🍂 Atmosphere
+
+Choose **Settings → Atmosphere** to combine snow, falling leaves, rain and hurricane gusts. Each effect has independent count, size and speed controls and a reset button. Snow accumulation, blizzards, lightning and thunder remain available.
+
+To unlock **Spring Forest** before **1 June 2027**, switch on all four effects and move all twelve count, size and speed sliders to the right. Thunder and snow accumulation are optional. Existing unlocks stay available.
+
+### 🔎 GigaChat and DNS
+
+Enable either provider under **Search engines**. DNS opens product search. GigaChat asks before copying your query to the system clipboard and opening the chat. Paste and send it there. Cancel to leave the clipboard untouched. Clipboard contents may remain available outside Chrome, including after a private search.
+
+Both providers start disabled. Their icons are bundled from [GigaChat](https://giga.chat/icons/gigachat/favicon-96x96.png) and [DNS](https://www.dns-shop.ru/favicon.ico).
+
+### ◐ Themes and widgets
+
+- Search, buttons and widgets follow the active theme, including OLED.
+- With Russian selected, the clock, calendar and weather use Russian dates, weekday names and wind units across regions.
+- Logos stay in place when dragged. You can still reorder shortcuts, folders, bookmarks and services.
+- Each release has its own card in **What's new**. Alpha 2.0 glows red and Alpha 1.5 glows gold.
+
+### ◎ SearchSwitch account
+
+Developer accounts have a red shimmer and a new colour picker for animated profile borders. The selected border syncs with your profile. Existing frames still work.
+
+### Update
+
+Download **SearchSwitch-Alpha2.0.zip**. Copy the contents of the extracted SearchSwitch folder into the existing extension folder and reload it in Chrome. Chrome uses build 2.2.0. No new permissions.
+
+# Previous releases · Alpha 1.5
 
 ### Always On Display
 
@@ -18,10 +47,6 @@ Choose **Manual layout**. Select an item on the screen or in the toolbar, drag i
 ### Languages
 
 Azerbaijani, Kyrgyz, Tajik, Uzbek, Turkmen and Romanian are now available. The update also fills gaps in Belarusian, Kazakh, Armenian and Ukrainian. Translations are bundled locally.
-
-### Update
-
-Download **SearchSwitch-Alpha1.5.zip**. Copy the contents of the extracted SearchSwitch folder into the existing extension folder and reload it in Chrome. Chrome uses build 2.1.0. No new permissions.
 
 # SearchSwitch Alpha 1.0
 
@@ -65,7 +90,7 @@ Extract the release ZIP. Load the **SearchSwitch** folder containing manifest.js
 
 Open **Settings → Sign in or register**. Accounts are optional. Registration requires a one-use invitation, a username (3–32 Latin letters, digits or underscores), a password (12–128 characters) and a permanent account region. Save your password securely. There is no password recovery in this version.
 
-Click the avatar or drop a JPEG, PNG or WebP photo on it. Change your username or biography and save the profile. Your ID starts with your region code followed by seven digits. The developer invitation assigns 🇺🇳 World automatically and allows editing the ID, using a GIF up to 750 KiB and choosing a solid, rainbow or white animated border. The existing developer settings switch does not grant these privileges.
+Click the avatar or drop a JPEG, PNG or WebP photo on it. Change your username or biography and save the profile. Your ID starts with your region code followed by seven digits. The developer invitation assigns 🇺🇳 World automatically and allows editing the ID, using a GIF up to 750 KiB and choosing a solid, rainbow, white or custom animated border. The existing developer settings switch does not grant these privileges.
 
 ### ☁️ Take your settings with you
 
@@ -207,7 +232,7 @@ On **31 December 2026**, click the tree after collecting all seven wishes. If th
 
 ### 🌱 Spring Forest
 
-Before **1 June 2027**, enable rain, thunderstorm, snow and snow accumulation together. Set all six sliders for drop and snowflake count, size and speed to their maximum values. The lightning interval and sound do not matter.
+See **Atmosphere** above for the current Spring Forest unlock requirements.
 
 Select **Spring Forest** in **Wallpaper**. It follows current conditions for your forecast city, independently of time of day. With the widget off, selecting the wallpaper asks for confirmation before using Open-Meteo. Without a city or forecast, the forest shows a neutral sky. Both earned wallpapers remain available after their deadlines.
 
@@ -229,7 +254,7 @@ No additional extension permissions.
 
 ### 🌧️ Rain and lightning
 
-Open **Settings → Wallpaper → Rain** to adjust the number, size and speed of drops. Wind sends the rain diagonally from the upper right. Rain starts at 200% speed and goes up to 800%. It does not accumulate.
+Open **Settings → Atmosphere → Rain** to adjust the number, size and speed of drops. Wind sends the rain diagonally from the upper right. Rain starts at 200% speed and goes up to 800%. It does not accumulate.
 
 Enable **Thunderstorm** to see a branching bolt and a soft glow across the sky immediately. Lightning then strikes every 10 seconds, with an adjustable interval of 5 to 120 seconds. This update fixes an issue that kept the bolt hidden even while the animation was running.
 
@@ -375,7 +400,7 @@ Each of the eight settings categories now opens on its own screen. Use the back 
 
 ### ❄️ Snow accumulation
 
-Under **Settings → New Year snow**, turn off **Snow accumulation** to keep falling snow without a snowbank at the bottom of the tab.
+Under **Settings → Atmosphere**, turn off **Snow accumulation** to keep falling snow without a snowbank at the bottom of the tab.
 
 ### 🎵 Music visualizer
 
@@ -461,7 +486,7 @@ Open the microphone menu and choose **Voice conversation · Gemini Nano** when a
 
 ### ❄️ Snow controls
 
-Under **Settings → Wallpaper**, enable New Year snow. Adjust the sliders to preview changes. Select **Restore defaults** to reset both sliders.
+Under **Settings → Atmosphere**, enable snow. Adjust the sliders to preview changes. Select **Restore defaults** to reset both sliders.
 
 | Setting | Range | Default |
 | --- | --- | --- |
